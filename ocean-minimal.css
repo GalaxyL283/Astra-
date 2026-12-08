@@ -837,7 +837,7 @@ html{background:var(--navy)} body{background:var(--navy);color:var(--cream);font
   display:block;
   width:108px;
   height:108px;
-  background:url('../assets/entry-frame-corner-white.png') center/100% 100% no-repeat;
+  background:url('entry-frame-corner-white.png') center/100% 100% no-repeat;
 }
 .auth-frame-corner-tl{top:7px;left:7px;}
 .auth-frame-corner-tr{top:7px;right:7px;transform:scaleX(-1);}
@@ -966,7 +966,7 @@ html{background:var(--navy)} body{background:var(--navy);color:var(--cream);font
   content:"";
   position:absolute;
   inset:0;
-  background-image:url('../assets/entry-frame-star-reference.svg');
+  background-image:url('entry-frame-star-reference.svg');
   background-position:center;
   background-repeat:no-repeat;
   background-size:100% 100%;
