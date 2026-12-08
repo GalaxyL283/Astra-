@@ -1,0 +1,4 @@
+# This project config is used when deploying Supabase Edge Functions with the CLI.
+# The function verifies the username and password itself through Supabase Auth.
+[functions.username-login]
+verify_jwt = false

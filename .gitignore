@@ -1,0 +1,17 @@
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+supabase/.temp/
+*.sqlite
+*.db
+private-data/
+local-config.js
+
+# Local-only account administration material. Never publish these files.
+admin-tools/.env
+admin-tools/accounts.csv
+admin-tools/node_modules/
+private-output/
+admin-tools/ROSTER_REVIEW.md

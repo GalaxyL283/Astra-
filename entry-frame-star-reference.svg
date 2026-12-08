@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="none">
+  <g fill="none" stroke="#D5DEEC" stroke-width="1.35" stroke-linecap="round" opacity=".72">
+    <!-- Fine top and bottom rules, kept well clear of the page content. -->
+    <path d="M92 52 H1508 M92 848 H1508"/>
+    <!-- Broken side rules echo the supplied reference. -->
+    <path d="M52 112 V365 M52 535 V788 M1548 112 V365 M1548 535 V788"/>
+  </g>
+  <g fill="#D5DEEC" opacity=".78">
+    <!-- Four principal stars sit directly on the outer edges. -->
+    <path d="M52 18 C56 35 63 42 80 46 C63 50 56 57 52 74 C48 57 41 50 24 46 C41 42 48 35 52 18Z"/>
+    <path d="M1548 18 C1552 35 1559 42 1576 46 C1559 50 1552 57 1548 74 C1544 57 1537 50 1520 46 C1537 42 1544 35 1548 18Z"/>
+    <path d="M52 826 C56 843 63 850 80 854 C63 858 56 865 52 882 C48 865 41 858 24 854 C41 850 48 843 52 826Z"/>
+    <path d="M1548 826 C1552 843 1559 850 1576 854 C1559 858 1552 865 1548 882 C1544 865 1537 858 1520 854 C1537 850 1544 843 1548 826Z"/>
+    <!-- Small, restrained stars and dots fill the side gaps. -->
+    <path d="M52 132 C54 141 58 145 67 147 C58 149 54 153 52 162 C50 153 46 149 37 147 C46 145 50 141 52 132Z"/>
+    <circle cx="52" cy="103" r="2.2"/><circle cx="52" cy="177" r="2.2"/>
+    <path d="M1548 132 C1550 141 1554 145 1563 147 C1554 149 1550 153 1548 162 C1546 153 1542 149 1533 147 C1542 145 1546 141 1548 132Z"/>
+    <circle cx="1548" cy="103" r="2.2"/><circle cx="1548" cy="177" r="2.2"/>
+    <circle cx="52" cy="382" r="2.3"/><circle cx="52" cy="398" r="2.3"/>
+    <circle cx="1548" cy="382" r="2.3"/><circle cx="1548" cy="398" r="2.3"/>
+    <path d="M52 738 C54 747 58 751 67 753 C58 755 54 759 52 768 C50 759 46 755 37 753 C46 751 50 747 52 738Z"/>
+    <circle cx="52" cy="797" r="2.2"/><circle cx="52" cy="813" r="2.2"/>
+    <path d="M1548 738 C1550 747 1554 751 1563 753 C1554 755 1550 759 1548 768 C1546 759 1542 755 1533 753 C1542 751 1546 747 1548 738Z"/>
+    <circle cx="1548" cy="797" r="2.2"/><circle cx="1548" cy="813" r="2.2"/>
+  </g>
+</svg>
