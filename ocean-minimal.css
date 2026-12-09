@@ -1429,3 +1429,63 @@ body{font-weight:500;}
 
 .full-periodic-grid{grid-template-rows:repeat(10,78px);}
 @media(max-width:760px){.full-periodic-grid{grid-template-columns:repeat(9,minmax(40px,1fr));grid-template-rows:auto;}.full-periodic-grid .periodic-element{grid-column:auto!important;grid-row:auto!important;}}
+
+
+/* ASTRA NØVA · Student ID / Focus dial / game presentation refinements */
+#app-shell .dashboard-identity-hero{grid-template-columns:minmax(210px,30%) minmax(0,1fr);gap:clamp(16px,2.4vw,30px);padding:18px 22px;}
+#app-shell .dashboard-identity-hero .dashboard-hero-clock .watch-face{width:min(260px,100%);}
+#app-shell .dashboard-identity-hero .dashboard-hero-clock .watch-card{align-items:center;}
+#app-shell .dashboard-identity-hero .watch-date{max-width:210px;}
+#app-shell .student-id-card{min-width:0;position:relative;overflow:hidden;padding:16px 18px 13px;border:1px solid #C8B98F;border-radius:13px;background:linear-gradient(135deg,#fff9ed 0%,#efe3ca 100%);box-shadow:inset 0 0 0 4px rgba(194,160,93,.12),0 8px 22px rgba(18,35,54,.10);color:#14263b;}
+#app-shell .student-id-card:after{content:"";position:absolute;right:-40px;top:-72px;width:210px;height:210px;border:1px solid rgba(181,143,70,.2);border-radius:50%;box-shadow:0 0 0 12px rgba(181,143,70,.045),0 0 0 26px rgba(181,143,70,.035);pointer-events:none;}
+#app-shell .student-id-header,#app-shell .student-id-footer{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;font:800 9px/1.4 "DM Mono",monospace;letter-spacing:.16em;color:#40536a;}
+#app-shell .student-id-chip{padding:5px 8px;border-radius:999px;background:#172b43;color:#f6ebd3;font-size:8px;letter-spacing:.09em;}
+#app-shell .student-id-main{position:relative;z-index:1;display:grid;grid-template-columns:100px minmax(0,1fr);gap:18px;align-items:start;margin:15px 0 12px;}
+#app-shell .student-id-photo{width:100px;height:118px;display:grid;place-items:center;overflow:hidden;border:2px solid #c5a66b;border-radius:9px;background:#dfd2b8;color:#182d45;font-size:26px;font-weight:900;box-shadow:0 5px 12px rgba(18,35,54,.15);}
+#app-shell .student-id-photo img{width:100%;height:100%;object-fit:cover;object-position:center;}
+#app-shell .student-id-info h2{margin:0 0 3px;font-size:clamp(18px,2vw,25px);line-height:1.15;font-weight:900;letter-spacing:-.035em;color:#13243a;}
+#app-shell .student-id-username{margin-bottom:12px;font:600 11px "DM Mono",monospace;color:#627080;}
+#app-shell .student-id-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;}
+#app-shell .student-id-grid>div{min-width:0;display:grid;gap:3px;}
+#app-shell .student-id-grid small{font:800 8px "DM Mono",monospace;letter-spacing:.11em;color:#7c6a4c;}
+#app-shell .student-id-grid b{overflow-wrap:anywhere;font-size:11px;line-height:1.35;color:#152a40;}
+#app-shell .student-id-footer{padding-top:10px;border-top:1px solid rgba(108,93,65,.22);}
+#app-shell .student-id-footer>span{color:#8c6b35;}
+#app-shell .student-id-footer .btn{padding:6px 10px;}
+#app-shell .festival-month-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid rgba(215,207,190,.12);}
+#app-shell .festival-month-row:last-child{border-bottom:0;}
+#app-shell .festival-month-date{min-width:55px;padding:5px 7px;text-align:center;border-radius:6px;background:rgba(201,166,90,.15);color:var(--gold2);font:700 10px "DM Mono",monospace;}
+#app-shell .attendance-dashboard-card{border-color:rgba(201,166,90,.34);}
+#app-shell .attendance-dashboard-card .list-row{padding:7px 0;}
+#app-shell .dashboard-identity-hero .dashboard-hero-clock .nova-art-clock text{dominant-baseline:middle;}
+#app-shell .focus-console{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:clamp(20px,4vw,46px);align-items:center;padding:8px 5px 16px;}
+#app-shell .focus-dial-wrap{position:relative;width:min(100%,290px);aspect-ratio:1;margin:auto;isolation:isolate;}
+#app-shell .focus-dial-face{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 20px rgba(0,0,0,.24));}
+#app-shell .focus-dial-needle{position:absolute;z-index:2;left:50%;top:11%;width:4px;height:39%;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#f5e4b9,#c9a65a 60%,#f4e2b0);box-shadow:0 0 9px rgba(234,196,111,.55);transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.75,.25,1);}
+#app-shell .focus-dial-needle:before{content:"";position:absolute;top:-7px;left:-3px;width:10px;height:12px;background:#e9d39b;clip-path:polygon(50% 0,100% 100%,0 100%);}
+#app-shell .focus-dial-hub{position:absolute;z-index:3;left:50%;top:50%;width:15px;height:15px;transform:translate(-50%,-50%);border:3px solid #e3c47e;border-radius:50%;background:#132b43;box-shadow:0 0 12px rgba(226,190,111,.4);}
+#app-shell .focus-console-readout{min-width:0;}
+#app-shell .focus-console-readout .time-large-readout{font-size:clamp(42px,6vw,70px);margin:10px 0;}
+#app-shell .focus-dial-count{margin:8px 0 14px;color:var(--gold2);font:700 11px "DM Mono",monospace;letter-spacing:.12em;}
+#app-shell .focus-break-count{margin-top:14px;color:#b9c6d1;font:600 10px "DM Mono",monospace;letter-spacing:.06em;}
+#app-shell .focus-break-count b{color:var(--gold2);margin-right:10px;}
+#app-shell .time-focus-section{overflow:hidden;}
+#app-shell .cradle-launch{min-height:170px;}
+#app-shell .cradle-launch img{width:160px;height:160px;object-fit:contain;image-rendering:auto;}
+#app-shell .game-grid{gap:18px;}
+#app-shell .game-card{position:relative;isolation:isolate;overflow:hidden;min-height:220px;padding:22px;border:1px solid rgba(201,166,90,.26);border-radius:16px;background:radial-gradient(circle at 85% 15%,rgba(104,151,180,.28),transparent 38%),linear-gradient(145deg,#203b58 0%,#11263d 58%,#0b1a2b 100%);box-shadow:0 12px 28px rgba(0,0,0,.18);transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;}
+#app-shell .game-card:before{content:"";position:absolute;z-index:-1;inset:-70% auto auto -40%;width:70%;height:240%;transform:rotate(28deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);transition:left .45s ease;}
+#app-shell .game-card:hover{transform:translateY(-5px);border-color:rgba(226,194,127,.7);box-shadow:0 18px 36px rgba(0,0,0,.28);}
+#app-shell .game-card:hover:before{left:120%;}
+#app-shell .game-icon{display:grid;place-items:center;width:58px;height:58px;border:1px solid rgba(224,193,131,.44);border-radius:15px;background:rgba(7,19,33,.55);color:#f1d79b;font-size:27px;box-shadow:inset 0 0 18px rgba(216,180,108,.12);animation:astraGameFloat 3.2s ease-in-out infinite;}
+#app-shell .game-card:nth-child(2n) .game-icon{animation-delay:.5s;}
+#app-shell .game-card h3{margin:18px 0 7px;color:#f4ead5;font-size:20px;font-weight:900;}
+#app-shell .game-card p{max-width:310px;color:#b7c5d2;line-height:1.6;font-size:12px;}
+#app-shell .runner-canvas{max-height:none;border:1px solid rgba(220,190,126,.5);border-radius:14px;box-shadow:0 12px 26px rgba(0,0,0,.24),inset 0 0 20px rgba(255,255,255,.04);}
+#app-shell .snake-canvas{border:1px solid rgba(220,190,126,.5);border-radius:12px;box-shadow:0 12px 26px rgba(0,0,0,.24);}
+#app-shell .chat-person-action{align-items:flex-start;}
+#app-shell .chat-person-copy{min-width:0;display:grid;gap:5px;}
+#app-shell .chat-person-copy .btn{justify-self:start;padding:4px 7px;font-size:9px;}
+@keyframes astraGameFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+@media(max-width:900px){#app-shell .dashboard-identity-hero{grid-template-columns:minmax(190px,30%) minmax(0,1fr);gap:14px;padding:14px;}#app-shell .student-id-main{grid-template-columns:82px minmax(0,1fr);gap:12px;}#app-shell .student-id-photo{width:82px;height:100px;}#app-shell .student-id-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:700px){#app-shell .dashboard-identity-hero{grid-template-columns:1fr;}#app-shell .dashboard-identity-hero .dashboard-hero-clock .watch-face{width:min(210px,62vw);}#app-shell .student-id-card{padding:13px;}#app-shell .focus-console{grid-template-columns:1fr;}#app-shell .focus-dial-wrap{width:min(240px,72vw);}#app-shell .student-id-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
