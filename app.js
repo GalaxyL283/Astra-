@@ -45,22 +45,8 @@
   function showAuth(msg=''){
     bootScreen.classList.add('hidden'); app.classList.add('hidden'); authScreen.classList.remove('hidden');
     $('#login-card')?.classList.remove('hidden');
-    $('#password-recovery-card')?.classList.add('hidden');
     const message=$('#auth-message');
     if(message){message.textContent=msg||'';message.classList.toggle('hidden',!msg);}
-  }
-  function showPasswordRecovery(user){
-    if(!user)return;
-    bootScreen.classList.add('hidden'); app.classList.add('hidden'); authScreen.classList.remove('hidden');
-    $('#login-card')?.classList.add('hidden');
-    $('#password-recovery-card')?.classList.remove('hidden');
-    const message=$('#password-recovery-message');
-    if(message){message.textContent='';message.classList.add('hidden');}
-  }
-  function isPasswordRecoveryUrl(){
-    const hash=new URLSearchParams((window.location.hash||'').replace(/^#/,''));
-    const query=new URLSearchParams(window.location.search||'');
-    return hash.get('type')==='recovery'||query.get('mode')==='recovery';
   }
   async function sendPasswordSetupLink(){
     if(!sb){showAuth('ASTRA is not connected to Supabase yet. Please contact your ASTRA administrator.');return;}
@@ -68,37 +54,16 @@
     if(!email||!$('#login-email').checkValidity()){showAuth('Enter the valid email address registered with your ASTRA account first.');$('#login-email').focus();return;}
     const btn=$('#password-setup-button');btn.disabled=true;btn.textContent='Sending email…';
     try{
-      const redirectUrl=new URL(window.location.href);
+      // The email's secure recovery link opens a dedicated password page.
+      const redirectUrl=new URL('set-password.html',window.location.href);
       redirectUrl.search='';redirectUrl.hash='';
-      // Explicit marker lets ASTRA distinguish a password-recovery return from an ordinary visit.
-      redirectUrl.searchParams.set('mode','recovery');
       const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:redirectUrl.toString()});
       if(error)throw error;
-      showAuth('Check your email inbox (and spam folder) for a secure ASTRA password setup link.');
+      showAuth('Password setup email sent. Open the secure link in that email to create your ASTRA password.');
     }catch(err){
       console.warn('ASTRA password setup email failed:',err);
       showAuth('We could not send the password setup email. Check the address and ask your ASTRA administrator to verify the Supabase email settings.');
     }finally{btn.disabled=false;btn.textContent='First time here? Set / reset password by email';}
-  }
-  async function savePasswordRecovery(e){
-    e.preventDefault();
-    const next=$('#password-reset-new').value,confirmNext=$('#password-reset-confirm').value;
-    const message=$('#password-recovery-message');
-    if(next.length<12){message.textContent='Choose a password with at least 12 characters.';message.classList.remove('hidden');return;}
-    if(next!==confirmNext){message.textContent='The passwords do not match. Try again.';message.classList.remove('hidden');return;}
-    const btn=$('#password-recovery-form button[type=submit]');btn.disabled=true;btn.textContent='Saving…';
-    try{
-      const {data,error}=await sb.auth.updateUser({password:next});
-      if(error)throw error;
-      const user=data?.user;
-      if(!user)throw new Error('Supabase did not return the updated account.');
-      history.replaceState({},document.title,window.location.pathname);
-      await startSession(user);
-    }catch(err){
-      console.warn('ASTRA password update failed:',err);
-      message.textContent='Your password could not be updated. The email link may have expired; request a new one and try again.';
-      message.classList.remove('hidden');
-    }finally{btn.disabled=false;btn.textContent='Save password ↗';}
   }
   function showApp(){ bootScreen.classList.add('hidden'); authScreen.classList.add('hidden'); app.classList.remove('hidden'); }
   function toast(message,type='success'){
@@ -473,29 +438,16 @@
     startLoginClock();
     $('#login-form').addEventListener('submit',login);
     $('#password-setup-button')?.addEventListener('click',sendPasswordSetupLink);
-    $('#password-recovery-form')?.addEventListener('submit',savePasswordRecovery);
     $('#demo-button')?.addEventListener('click',startDemo);$('#logout-button').addEventListener('click',logout);$('#mobile-menu').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
     const configured=cfg.SUPABASE_URL&&cfg.SUPABASE_PUBLISHABLE_KEY&&window.supabase?.createClient;
     if(configured){try{
       sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-      let recoveryUser=null;
-      sb.auth.onAuthStateChange((event,nextSession)=>{
-        if(event==='PASSWORD_RECOVERY'&&nextSession?.user){
-          recoveryUser=nextSession.user;
-          showPasswordRecovery(nextSession.user);
-        }
-      });
       const {data,error:sessionError}=await sb.auth.getSession();
       if(sessionError)throw sessionError;
-      if(recoveryUser){showPasswordRecovery(recoveryUser);return;}
-      if(isPasswordRecoveryUrl()){
-        if(data.session){showPasswordRecovery(data.session.user);return;}
-        showAuth('This password link could not be verified. Request a fresh link and open it in the same browser where you requested it.');
-        return;
-      }
       if(data.session){await startSession(data.session.user);return;}
     }catch(err){console.error('ASTRA Supabase initialisation failed:',err);}}
-    showAuth();
+    const passwordUpdated=new URLSearchParams(window.location.search).get('password-updated')==='1';
+    showAuth(passwordUpdated?'Your password has been set. Sign in with your email and new password.':'');
   }
   initialise();
 })();
