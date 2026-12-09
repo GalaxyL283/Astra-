@@ -1319,18 +1319,33 @@ html{background:var(--navy)} body{background:var(--navy);color:var(--cream);font
   stroke:#081826 !important;
 }
 
-/* ASTRA NØVA final workspace polish */
-.boot-screen{background:radial-gradient(ellipse at 50% 42%,#10263d 0%,#081826 52%,#050f1b 100%);gap:25px}
-.boot-screen img{width:min(393px,82vw);filter:drop-shadow(0 12px 32px rgba(0,0,0,.32))}
-.boot-screen p{font:700 clamp(15px,2vw,19px) 'Space Grotesk',Manrope,sans-serif;letter-spacing:.20em;color:#e7d7ad;margin:3px 0 0}
-.boot-pulse{width:min(190px,42vw);height:3px}
-.brand{width:64px;min-width:64px;height:64px;display:flex;align-items:center;justify-content:center}
-.brand img{width:54px;height:54px;max-height:54px;object-fit:contain}
 
-.cradle-trigger{width:100%;border:0;background:transparent;color:#8b6a2c;display:flex;flex-direction:column;align-items:center;gap:7px;padding:0 0 12px;font:700 9px 'DM Mono',monospace;letter-spacing:.12em}
-.cradle-trigger img{width:min(250px,78%);height:112px;object-fit:contain;transition:transform .35s ease,filter .35s ease}
-.cradle-trigger:hover img,.cradle-trigger.cradle-active img{transform:translateY(-4px) scale(1.04);filter:drop-shadow(0 8px 12px rgba(201,166,90,.25))}
-
-.calendar-day .dot.festival-dot{background:#e4a4bf;width:7px;height:7px}.calendar-day .dot.exam-dot{background:#6e9bc7;width:7px;height:7px}
-.game-stage button,.game-arena button,.snake-canvas{touch-action:manipulation}
-.profile-photo{width:148px;height:148px;object-fit:cover}
+/* ASTRA NØVA web repair: restrained 3-second boot, emblem-only branding. */
+#boot-screen.boot-screen{background:#081826!important;background-image:none!important;gap:18px;}
+#boot-screen.boot-screen img{width:min(393px,62vw);height:auto;max-height:220px;object-fit:contain;filter:drop-shadow(0 12px 22px rgba(0,0,0,.22));}
+#boot-screen.boot-screen p{font-size:16px;letter-spacing:.24em;color:#e3d2a3;font-weight:700;margin:2px 0 0;}
+#boot-screen .boot-pulse{width:154px;background:linear-gradient(90deg,transparent,#d3b66d,transparent);}
+.brand{height:52px!important;min-width:58px!important;width:58px!important;display:flex;align-items:center;justify-content:flex-start;padding:0!important;}
+.brand img{width:48px!important;height:48px!important;max-height:48px!important;object-fit:contain!important;object-position:center!important;}
+.nav-group:hover>.nav-submenu{display:grid;gap:2px;}
+.nav-group[data-group="FUN"]:hover>.nav-submenu{display:grid;}
+.cradle-launch-card{text-align:center;padding:18px;}
+.cradle-launch{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:10px;margin:auto;color:var(--gold2);font:800 10px 'DM Mono',monospace;letter-spacing:.18em;cursor:pointer;}
+.cradle-launch img{width:min(440px,80vw);height:150px;object-fit:contain;background:#0d1d2e;border:1px solid rgba(211,182,109,.35);border-radius:12px;padding:12px;}
+.cradle-launch:hover img{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(211,182,109,.1);}
+.calendar-legend{display:flex;gap:15px;flex-wrap:wrap;margin-top:12px;color:#d8cfbd;font-size:10px;}
+.calendar-legend span{display:flex;align-items:center;gap:6px;}
+.calendar-legend .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#d3b66d;}
+.calendar-legend .exam-dot,.calendar-day .exam-dot{background:#4f86bd;}
+.calendar-legend .festival-dot,.calendar-day .festival-dot{background:#b87b92;}
+.calendar-day .dot{background:#d3b66d;}
+.album-tile{overflow:hidden;}
+.album-remove{position:absolute;right:6px;top:6px;border:0;border-radius:50%;width:25px;height:25px;background:rgba(8,24,38,.82);color:#fff;font-size:18px;line-height:1;}
+.runner-canvas{display:block;width:100%;height:auto;max-height:300px;background:#0b1828;border:1px solid #324860;border-radius:12px;margin:12px 0;touch-action:manipulation;}
+.runner-hud{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--cream);font-size:12px;}
+.runner-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0;}
+.snake-pad{display:grid;justify-items:center;gap:4px;margin:12px auto;}
+.snake-pad>div{display:flex;gap:5px;}
+.snake-pad button{width:44px;height:38px;border-radius:8px;border:1px solid #536b82;background:#243a52;color:#f2ead9;font-weight:800;}
+.nav-submenu .nav-link{white-space:normal;}
+@media(max-width:760px){#boot-screen.boot-screen img{width:min(240px,58vw);max-height:180px;}#boot-screen.boot-screen p{font-size:12px;}.brand{width:40px!important;min-width:40px!important;height:40px!important;}.brand img{width:38px!important;height:38px!important;}.nav-group:hover>.nav-submenu{display:none;}.nav-group[open]>.nav-submenu{display:grid;}}
