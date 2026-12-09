@@ -1,22 +1,21 @@
-ASTRA NØVA — NEWTON’S CRADLE & FULL-SCREEN CALCULATOR PATCH
+ASTRA NØVA — Dashboard proportions and scientific calculator enhancement
 
-Replace these two existing files in the root of the GitHub repository:
+Replace these two files in your GitHub repository root:
 - app.js
 - ocean-minimal.css
 
-Also include newtons_cradle.gif in the repository root (this copy is included
-in this ZIP; overwrite the existing file with the same name).
+The existing newtons_cradle.gif asset is not changed. Keep it in the repository root.
 
 WHAT CHANGED
-- Adds a large Newton’s Cradle GIF widget to the dashboard; clicking anywhere
-  on it opens the calculator.
-- Calculator page is now a dedicated full-screen calculator view with no
-  cradle-launch card, page heading, topbar, or footer. The main navigation
-  remains available.
-- Desktop layout reserves 3.5/5 for the calculator, 1/5 for history and
-  0.5/5 as a dark-navy gutter. Calculator starts at the top-left.
-- Calculation history is scrollable and saved expressions can be reused.
-- Authentication markup and login function are not changed.
-- Supabase config, database schema, policies, and existing data are not changed.
+- Newton’s Cradle dashboard widget is smaller in both width and height; its GIF scales down while preserving its animation and aspect ratio.
+- Scientific calculator supports long expressions (up to 512 characters), multi-digit and decimal numbers, scientific notation, implicit multiplication, powers, factorials, percentages, parentheses, constants, and common scientific functions.
+- Calculator keypad includes additional scientific operations. Enter and the equals button use the same calculation routine.
+- Calculation history consistently stores and restores the expression.
+- Dashboard art clock dial is larger.
+- ID-card profile photo is larger, while card padding and vertical spacing are reduced to keep the card compact beside the clock.
 
-After committing, refresh the site with Ctrl+F5.
+PROTECTION
+- Login form, login function, Supabase configuration, database schema, and existing data are not changed.
+- No SQL setup is required.
+
+After committing, refresh the deployed site with Ctrl+F5.

@@ -1604,3 +1604,82 @@ body{font-weight:500;}
   #app-shell .calculator-navy-gutter{display:none;}
   #app-shell .cradle-dashboard-widget{min-height:230px;}
 }
+
+
+/* ASTRA NØVA — dashboard proportions and compact Newton launcher refinement.
+   Scoped to the authenticated workspace; login screen styles remain unchanged. */
+#app-shell .dashboard-identity-hero{
+  grid-template-columns:minmax(320px,38%) minmax(0,1fr);
+  gap:clamp(18px,2.2vw,32px);
+  align-items:center;
+  padding:14px 18px;
+}
+#app-shell .dashboard-identity-hero .dashboard-hero-clock .watch-card{
+  min-height:0;padding:0;gap:5px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;background:transparent;border:0;box-shadow:none;
+}
+#app-shell .dashboard-identity-hero .dashboard-hero-clock .watch-face{
+  width:min(330px,100%);height:auto;aspect-ratio:1;
+}
+#app-shell .dashboard-identity-hero .dashboard-hero-clock .watch-readout{
+  min-width:0;gap:3px;text-align:center;justify-items:center;
+}
+#app-shell .dashboard-identity-hero .dashboard-hero-clock .watch-digital{
+  font-size:clamp(23px,2.4vw,32px);text-align:center;
+}
+#app-shell .dashboard-identity-hero .dashboard-hero-clock .watch-date{
+  max-width:290px;text-align:center;font-size:10px;
+}
+#app-shell .dashboard-identity-hero .student-id-card{
+  padding:9px 13px 8px;
+}
+#app-shell .dashboard-identity-hero .student-id-header{
+  font-size:8px;letter-spacing:.13em;
+}
+#app-shell .dashboard-identity-hero .student-id-main{
+  grid-template-columns:128px minmax(0,1fr);
+  gap:14px;align-items:center;margin:7px 0 6px;
+}
+#app-shell .dashboard-identity-hero .student-id-photo{
+  width:128px;height:148px;border-radius:10px;
+}
+#app-shell .dashboard-identity-hero .student-id-info h2{
+  font-size:clamp(18px,1.8vw,23px);margin-bottom:2px;
+}
+#app-shell .dashboard-identity-hero .student-id-username{
+  margin-bottom:7px;font-size:10px;
+}
+#app-shell .dashboard-identity-hero .student-id-grid{
+  gap:6px 11px;
+}
+#app-shell .dashboard-identity-hero .student-id-grid small{font-size:7px;}
+#app-shell .dashboard-identity-hero .student-id-grid b{font-size:10px;line-height:1.25;}
+#app-shell .dashboard-identity-hero .student-id-footer{
+  padding-top:6px;font-size:8px;
+}
+#app-shell .cradle-dashboard-widget{
+  width:min(100%,350px);height:182px;min-height:182px;max-height:182px;
+  align-self:start;padding:10px 13px 9px;gap:4px;
+  grid-template-rows:auto minmax(0,1fr) auto;
+}
+#app-shell .cradle-dashboard-widget img{
+  width:min(100%,190px);height:96px;min-height:0;max-height:96px;
+  justify-self:center;object-fit:contain;
+}
+#app-shell .cradle-widget-kicker{font-size:8px;}
+#app-shell .cradle-widget-caption{font-size:9px;letter-spacing:.045em;}
+#app-shell .cradle-widget-caption b{font-size:8px;}
+@media(max-width:1000px){
+  #app-shell .dashboard-identity-hero{grid-template-columns:minmax(260px,36%) minmax(0,1fr);gap:14px;padding:12px;}
+  #app-shell .dashboard-identity-hero .dashboard-hero-clock .watch-face{width:min(290px,100%);}
+  #app-shell .dashboard-identity-hero .student-id-main{grid-template-columns:112px minmax(0,1fr);gap:10px;}
+  #app-shell .dashboard-identity-hero .student-id-photo{width:112px;height:132px;}
+  #app-shell .dashboard-identity-hero .student-id-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:700px){
+  #app-shell .dashboard-identity-hero{grid-template-columns:1fr;gap:10px;}
+  #app-shell .dashboard-identity-hero .dashboard-hero-clock .watch-face{width:min(320px,78vw);}
+  #app-shell .dashboard-identity-hero .student-id-main{grid-template-columns:116px minmax(0,1fr);}
+  #app-shell .dashboard-identity-hero .student-id-photo{width:116px;height:138px;}
+  #app-shell .cradle-dashboard-widget{width:min(100%,330px);height:174px;min-height:174px;max-height:174px;}
+}

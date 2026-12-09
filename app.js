@@ -482,15 +482,88 @@
   function updateAlarm(){if(!alarmState.time||alarmState.fired)return;const d=new Date(),now=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;if(now===alarmState.time){alarmState.fired=true;persistAlarm();toast('Your ASTRA alarm is ringing.','success');if('Notification'in window&&Notification.permission==='granted')new Notification('ASTRA NØVA Alarm',{body:alarmState.label||'Your reminder is due.'});try{const C=window.AudioContext||window.webkitAudioContext;if(C){const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.08;o.start();setTimeout(()=>{o.stop();c.close();},700);}}catch{}}}
   if(window._astraAlarmTicker)clearInterval(window._astraAlarmTicker);window._astraAlarmTicker=setInterval(updateAlarm,1000);
 
-  // Safe arithmetic parser: no eval(), Function(), or arbitrary JavaScript execution.
-  function evaluateExpression(input){let s=String(input).replace(/×/g,'*').replace(/÷/g,'/').replace(/π/g,'pi').replace(/−/g,'-').replace(/√/g,'sqrt');let i=0;const names={pi:Math.PI,e:Math.E,sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,sqrt:Math.sqrt,abs:Math.abs,log:Math.log10,ln:Math.log,round:Math.round,floor:Math.floor,ceil:Math.ceil};
-    const ws=()=>{while(/\s/.test(s[i]||'')&&i<s.length)i++;};const eat=c=>{ws();if(s[i]===c){i++;return true;}return false;};
-    function expr(){let v=term();for(;;){if(eat('+'))v+=term();else if(eat('-'))v-=term();else return v;}}
-    function term(){let v=power();for(;;){if(eat('*'))v*=power();else if(eat('/')){const n=power();if(n===0)throw Error('Division by zero');v/=n;}else if(eat('%'))v%=power();else return v;}}
-    function power(){let v=unary();if(eat('^'))v=Math.pow(v,power());return v;}
-    function unary(){if(eat('+'))return unary();if(eat('-'))return -unary();return primary();}
-    function primary(){ws();if(eat('(')){const v=expr();if(!eat(')'))throw Error('Missing closing bracket');return v;}const start=i;while(/[0-9.]/.test(s[i]||'')&&i<s.length)i++;if(i>start){const n=Number(s.slice(start,i));if(!Number.isFinite(n))throw Error('Invalid number');return n;}while(/[a-z]/i.test(s[i]||'')&&i<s.length)i++;if(i>start){const name=s.slice(start,i).toLowerCase(),fn=names[name];if(fn===undefined)throw Error('Unknown function or constant');if(typeof fn==='number')return fn;if(!eat('('))throw Error(`${name} needs parentheses`);const arg=expr();if(!eat(')'))throw Error('Missing closing bracket');return fn(arg);}throw Error('Check the expression');}
-    const result=expr();ws();if(i<s.length)throw Error(`Unexpected character: ${s[i]}`);if(!Number.isFinite(result))throw Error('Result is not finite');return result;}
+  // Safe scientific expression parser. Supports long multi-term expressions,
+  // implicit multiplication, scientific notation, powers, factorials and functions.
+  // It deliberately avoids eval(), Function() and arbitrary JavaScript execution.
+  function evaluateExpression(input){
+    let source=String(input??'').trim()
+      .replace(/[×·]/g,'*').replace(/[÷]/g,'/').replace(/[−–]/g,'-')
+      .replace(/π/g,'pi').replace(/√/g,'sqrt');
+    if(!source)throw Error('Enter an expression first.');
+    if(source.length>512)throw Error('Expression is too long. Use up to 512 characters.');
+    const tokens=[];const tokenRe=/\s+|(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?|[a-zA-Z]+|[()+\-*/%^!,]/gy;
+    let pos=0;
+    while(pos<source.length){
+      tokenRe.lastIndex=pos;const m=tokenRe.exec(source);
+      if(!m)throw Error(`Invalid character: ${source[pos]}`);
+      pos=tokenRe.lastIndex;if(/^\s+$/.test(m[0]))continue;
+      tokens.push(m[0]);if(tokens.length>256)throw Error('Expression contains too many parts.');
+    }
+    let i=0;
+    const peek=()=>tokens[i];
+    const take=()=>tokens[i++];
+    const eat=t=>{if(peek()===t){i++;return true;}return false;};
+    const isNumber=t=>typeof t==='string'&&/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(t);
+    const startsPrimary=t=>t==='('||isNumber(t)||(typeof t==='string'&&/^[a-z]+$/i.test(t));
+    const constants={pi:Math.PI,e:Math.E};
+    const functions={
+      sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,
+      sqrt:Math.sqrt,abs:Math.abs,log:Math.log10,ln:Math.log,round:Math.round,
+      floor:Math.floor,ceil:Math.ceil,exp:Math.exp,
+      min:Math.min,max:Math.max,pow:Math.pow,hypot:Math.hypot
+    };
+    function factorial(n){
+      if(!Number.isInteger(n)||n<0)throw Error('Factorial needs a whole number from 0 to 170.');
+      if(n>170)throw Error('Factorial is too large. Maximum is 170!.');
+      let out=1;for(let k=2;k<=n;k++)out*=k;return out;
+    }
+    function expression(){return additive();}
+    function additive(){let v=multiplicative();for(;;){if(eat('+'))v+=multiplicative();else if(eat('-'))v-=multiplicative();else return v;}}
+    function multiplicative(){
+      let v=unary();
+      for(;;){
+        if(eat('*'))v*=unary();
+        else if(eat('/')){const d=unary();if(d===0)throw Error('Division by zero.');v/=d;}
+        else if(eat('%')){const d=unary();if(d===0)throw Error('Division by zero.');v%=d;}
+        else if(startsPrimary(peek()))v*=unary(); // e.g. 2pi, 3(4+5), 2sin(pi/2)
+        else return v;
+      }
+    }
+    function unary(){if(eat('+'))return unary();if(eat('-'))return -unary();return power();}
+    function power(){let v=postfix();if(eat('^'))v=Math.pow(v,unary());return v;}
+    function postfix(){
+      let v=primary();
+      for(;;){if(eat('!'))v=factorial(v);else if(eat('%'))v/=100;else return v;}
+    }
+    function primary(){
+      if(eat('(')){const v=expression();if(!eat(')'))throw Error('Missing closing bracket.');return v;}
+      const t=peek();
+      if(isNumber(t)){take();const n=Number(t);if(!Number.isFinite(n))throw Error('Invalid number.');return n;}
+      if(typeof t==='string'&&/^[a-z]+$/i.test(t)){
+        take();const name=t.toLowerCase();
+        if(Object.prototype.hasOwnProperty.call(constants,name))return constants[name];
+        const fn=functions[name];if(!fn)throw Error(`Unknown function or constant: ${name}`);
+        if(!eat('('))throw Error(`${name} needs parentheses.`);
+        const args=[];if(!eat(')')){do{args.push(expression());}while(eat(','));if(!eat(')'))throw Error('Missing closing bracket.');}
+        if(!args.length)throw Error(`${name} needs at least one value.`);
+        if(['pow','hypot'].includes(name)&&args.length!==2)throw Error(`${name} needs exactly two values.`);
+        if(!['min','max','pow','hypot'].includes(name)&&args.length!==1)throw Error(`${name} needs exactly one value.`);
+        if(name==='sqrt'&&args[0]<0)throw Error('Square root of a negative number is not real.');
+        if(name==='log'&&args[0]<=0||name==='ln'&&args[0]<=0)throw Error('Logarithms need a positive value.');
+        return fn(...args);
+      }
+      throw Error('Check the expression and brackets.');
+    }
+    const result=expression();
+    if(i<tokens.length)throw Error(`Unexpected input: ${tokens.slice(i).join(' ')}`);
+    if(!Number.isFinite(result))throw Error('Result is not finite.');
+    return result;
+  }
+  function formatCalcResult(value){
+    if(Object.is(value,-0))return '0';
+    if(Number.isInteger(value)&&Math.abs(value)<1e15)return String(value);
+    return Number(value.toPrecision(13)).toString();
+  }
   async function renderCalculator(){
     const history=await selectRows('calculator_history',{filters:{user_id:currentId()},order:'created_at',ascending:false,limit:30}).catch(()=>[]);
     calcHistory=history.map(x=>({expr:x.expression,result:x.result,id:x.id}));
@@ -499,9 +572,9 @@
       <div class="calculator-main-card">
         <div class="calculator-titlebar"><div><div class="eyebrow">ASTRA NØVA · PRECISION TOOL</div><h1>Scientific Calculator</h1></div><span class="calculator-live-mark">READY</span></div>
         <label class="calculator-expression-label" for="calc-expression">EXPRESSION</label>
-        <input id="calc-expression" class="control calculator-expression" placeholder="Enter an expression" autocomplete="off" inputmode="decimal" spellcheck="false">
+        <input id="calc-expression" class="control calculator-expression" placeholder="e.g. (125 × 24) + 3.5² − 48" autocomplete="off" inputmode="text" maxlength="512" spellcheck="false">
         <div class="calculator-result-wrap"><span>RESULT</span><output id="calc-result" class="calculator-result" aria-live="polite">0</output></div>
-        <div class="calculator-keypad" id="calc-keys">${['AC','⌫','(',')','÷','7','8','9','×','sin(','4','5','6','−','cos(','1','2','3','+','tan(','0','.','pi','^','='].map(k=>`<button class="btn ${['=','AC'].includes(k)?'btn-primary':'btn-secondary'} ${k==='='?'calc-equals':''}" data-key="${k}">${k}</button>`).join('')}${['sqrt(','log(','ln(','abs(','%'].map(k=>`<button class="btn btn-secondary" data-key="${k}">${k}</button>`).join('')}</div>
+        <div class="calculator-keypad" id="calc-keys">${['AC','⌫','(',')','÷','7','8','9','×','sin(','4','5','6','−','cos(','1','2','3','+','tan(','0','.','pi','^','='].map(k=>`<button class="btn ${['=','AC'].includes(k)?'btn-primary':'btn-secondary'} ${k==='='?'calc-equals':''}" data-key="${k}">${k}</button>`).join('')}${['sqrt(','log(','ln(','abs(','%','!','e','exp(','asin(','acos(','atan(','round(','floor(','ceil(','min(','max(','pow('].map(k=>`<button class="btn btn-secondary" data-key="${k}">${k}</button>`).join('')}</div>
         <div class="calculator-footnote">Radians · sin · cos · tan · √ · log · ln · powers</div>
       </div>
       <aside class="calculator-history-panel"><div class="calculator-history-head"><div class="eyebrow">YOUR WORK</div><h2>History</h2><span>${calcHistory.length} SAVED</span></div><div id="calc-history" class="calc-history-list">${historyHtml}</div></aside>
@@ -510,6 +583,19 @@
     $('#calc-expression')?.focus({preventScroll:true});
   }
   let calcHistory=[];
+  async function runCalculatorExpression(){
+    const input=$('#calc-expression'),output=$('#calc-result');if(!input||!output)return;
+    const expression=input.value.trim();if(!expression){output.textContent='Enter an expression';input.focus();return;}
+    try{
+      const result=evaluateExpression(expression),shown=formatCalcResult(result);
+      output.textContent=shown;
+      calcHistory.unshift({expr:expression,result:shown});calcHistory=calcHistory.slice(0,100);
+      const list=$('#calc-history');if(list)list.innerHTML=calcHistory.map(x=>`<div class="list-row calc-history-row"><div class="list-main"><b>${esc(x.expr)}</b><small>${esc(x.result)}</small></div><button class="btn btn-quiet small" data-action="calc-use" data-value="${esc(x.expr)}" title="Reuse expression">Use</button></div>`).join('');
+      try{await insertRow('calculator_history',{user_id:currentId(),expression,result:shown});}
+      catch(err){console.warn('Calculation succeeded but history could not sync:',err.message);toast('Calculated successfully; history could not be synced.','error');}
+    }catch(err){output.textContent=err.message||'Unable to calculate';}
+    input.focus();
+  }
   async function getFormulaLibrary(){
     const saved=await selectRows('formulas',{order:'category',limit:1000});
     const seen=new Set(saved.map(f=>`${String(f.title).toLowerCase()}|${String(f.expression).toLowerCase()}`));
@@ -694,14 +780,14 @@
     else if(form.id==='dailylog-form'){if(!isStaff())throw Error('Only authorised staff can publish daily logs.');const f=$('#dailylog-file').files[0];if(!f)throw Error('Choose an attachment.');if(f.size>10*1024*1024)throw Error('Choose a file smaller than 10 MB.');if(isDemo)throw Error('Connect Supabase to publish shared daily logs.');const ext=f.type==='application/pdf'?'pdf':f.type==='image/png'?'png':f.type==='image/webp'?'webp':'jpg',path=`daily/${currentId()}/${uid()}.${ext}`;const {error}=await sb.storage.from('astra-daily-logs').upload(path,f,{contentType:f.type});if(error)throw error;await insertRow('daily_logs',{teacher_id:currentId(),log_date:$('#dailylog-date').value,title:$('#dailylog-title').value.trim(),caption:$('#dailylog-caption').value.trim(),storage_path:path});toast('Daily log published.');await renderDailyLogs();}
     else if(form.id==='album-form'){const existingPhotos=await selectRows('album_items',{filters:{user_id:currentId()},limit:65});if(existingPhotos.length>=65)throw Error('Your album is full. Remove a photo before uploading another.');const f=$('#album-file').files[0];if(!f)throw Error('Choose an image.');if(f.size>10*1024*1024)throw Error('Choose an image smaller than 10 MB.');if(isDemo)throw Error('Connect Supabase to use private album storage.');const ext=f.type==='image/png'?'png':f.type==='image/webp'?'webp':'jpg',path=`${currentId()}/${uid()}.${ext}`;const {error}=await sb.storage.from('astra-albums').upload(path,f,{contentType:f.type});if(error)throw error;await insertRow('album_items',{user_id:currentId(),file_path:path,caption:$('#album-caption').value.trim()});toast('Photo uploaded to your private album.');await renderAlbum();}
   }catch(err){dataError(err);}});
-  document.addEventListener('keydown',async e=>{if(e.target?.id==='calc-expression'&&e.key==='Enter'){e.preventDefault();try{const result=evaluateExpression(e.target.value);$('#calc-result').textContent=Number(result.toPrecision(11)).toString();calcHistory.unshift({expr:e.target.value,result});await insertRow('calculator_history',{user_id:currentId(),expression:e.target.value,result:String(result)});toast('Calculation saved.');}catch(err){$('#calc-result').textContent=err.message;}}});
+  document.addEventListener('keydown',async e=>{if(e.target?.id==='calc-expression'&&e.key==='Enter'){e.preventDefault();await runCalculatorExpression();}});
   document.addEventListener('change',async e=>{if(e.target.id==='profile-photo'){try{await saveProfilePhoto(e.target.files[0]);}catch(err){dataError(err);}}else if(e.target.id==='group-room-select'){selectedGroupRoom=e.target.value;await renderGroupChat();}else if(e.target.id==='timetable-class-view'){selectedTimetableClass=e.target.value;await renderTimetable();}});
   document.addEventListener('input',e=>{
     if(e.target.id==='formula-search'){getFormulaLibrary().then(rows=>{const q=e.target.value.toLowerCase();$('#formula-list').innerHTML=formulaListHtml(rows.filter(x=>`${x.title} ${x.expression} ${x.category} ${x.explanation}`.toLowerCase().includes(q)));});}
     if(e.target.id==='people-search'){const q=e.target.value.toLowerCase();$$('.chat-person').forEach(el=>el.classList.toggle('hidden',!el.textContent.toLowerCase().includes(q)));}
   });
   document.addEventListener('click',async e=>{
-    const k=e.target.closest('[data-key]');if(k){const inp=$('#calc-expression');if(!inp)return;const key=k.dataset.key;if(key==='AC')inp.value='';else if(key==='⌫')inp.value=inp.value.slice(0,-1);else if(key==='='){try{const result=evaluateExpression(inp.value);$('#calc-result').textContent=Number(result.toPrecision(11)).toString();calcHistory.unshift({expr:inp.value,result});$('#calc-history').innerHTML=calcHistory.slice(0,30).map(x=>`<div class="list-row"><div class="list-main"><b>${esc(x.expr)}</b><small>${esc(x.result)}</small></div><button class="btn btn-quiet small" data-action="calc-use" data-value="${esc(x.result)}">Use</button></div>`).join('');try{await insertRow('calculator_history',{user_id:currentId(),expression:inp.value,result:String(result)});}catch(err){console.warn('Could not save calculator history:',err.message);toast('Calculated successfully; history could not be synced.','error');}}catch(err){$('#calc-result').textContent=err.message;}}else inp.value+=key;inp.focus();}
+    const k=e.target.closest('[data-key]');if(k){const inp=$('#calc-expression');if(!inp)return;const key=k.dataset.key;if(key==='AC')inp.value='';else if(key==='⌫')inp.value=inp.value.slice(0,-1);else if(key==='='){await runCalculatorExpression();return;}else{const insertion=key==='pi'?'pi':key==='e'?'e':key;const start=inp.selectionStart??inp.value.length,end=inp.selectionEnd??inp.value.length;inp.value=inp.value.slice(0,start)+insertion+inp.value.slice(end);const cursor=start+insertion.length;inp.setSelectionRange(cursor,cursor);}inp.focus();}
     const use=e.target.closest('[data-action="calc-use"]');if(use){$('#calc-expression').value=use.dataset.value;$('#calc-expression').focus();}
   });
 
