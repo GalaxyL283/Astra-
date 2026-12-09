@@ -17,6 +17,22 @@
     .auth-feedback[data-state="info"]{background:#e8edf2;border:1px solid #c4d0db;color:#173247}
     .auth-feedback[data-state="success"]{background:#e8efe9;border:1px solid #c4d4c7;color:#254b35}
     .auth-feedback[data-state="error"]{background:#f5e9e7;border:1px solid #e2c2bd;color:#71342e}
+  
+    /* Responsive NOVA clock scale refinement for phone and tablet login layouts. */
+    @media (min-width:761px) and (max-width:1100px){
+      .auth-hero-row{grid-template-columns:360px minmax(0,1fr)!important;}
+      .auth-clock{width:360px!important;}
+      .auth-clock-face{width:360px!important;height:360px!important;}
+    }
+    @media (pointer:coarse) and (hover:none) and (min-width:1101px){
+      .auth-hero-row{grid-template-columns:360px minmax(0,1fr)!important;}
+      .auth-clock{width:360px!important;}
+      .auth-clock-face{width:360px!important;height:360px!important;}
+    }
+    @media (max-width:760px){
+      .auth-clock-mobile-dial{width:172px!important;height:172px!important;}
+    }
+
   </style>
 </head>
 <body>

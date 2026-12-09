@@ -1,10 +1,8 @@
-# ASTRA NØVA — Email Login Notification V4
+# V5 change log
 
-- Added immediate visible “Sending your password setup request…” feedback when the student clicks the email setup button.
-- Added clear success feedback after Supabase accepts the request, with Inbox and Spam/Junk guidance.
-- Added more useful rate-limit and connection-error messages.
-- Added accessible status/alert semantics and subdued state styling.
-- Preserved direct Supabase email/password sign-in and the separate `set-password.html` recovery page.
-- No changes to database tables, profiles, Auth users, or `config.js`.
-
-Note: Supabase may return a successful response without confirming actual mailbox delivery (for example, to avoid revealing whether an address is registered).
+- Added an explicit callback handler for PKCE, implicit-flow, and token-hash recovery links.
+- The recovery page now tests the newly selected password with a fresh `signInWithPassword` call before redirecting.
+- More useful messages are shown for incorrect credentials and unconfirmed Auth email accounts.
+- Password setup CTA remains **Email Sent** after a successful request until full refresh.
+- Rebuilt the password page composition: account quote higher, smaller clock directly below, better use of the available space.
+- Increased the login clock size on mobile and tablet layouts.

@@ -1,42 +1,27 @@
-# ASTRA NØVA — Email login + separate password setup page
+# ASTRA NØVA Email Login — V5
 
-This patch replaces the previous inline password-recovery form with a dedicated `set-password.html` page.
-
-## Files to put in the GitHub repository root
-
-Replace these existing files:
+## Replace these four files in the repository root
 - `index.html`
 - `app.js`
-
-Add these new files:
 - `set-password.html`
 - `set-password.js`
 
-Keep your existing `config.js`, stylesheets, assets, and all other site files unchanged. Do not upload any Supabase secret/service-role key. `config.js` should contain only the project URL and publishable key.
+Keep `config.js`, all image assets, `style.css`, and `ocean-minimal.css` unchanged.
 
-## Required Supabase redirect setting
+## Supabase Redirect URLs
+Keep both redirect URLs in Authentication → URL Configuration:
+- `https://galaxyl283.github.io/Astra-/`
+- `https://galaxyl283.github.io/Astra-/set-password.html`
 
-In Supabase Dashboard → Authentication → URL Configuration → Redirect URLs, keep the website root URL already added and add this exact additional URL:
+Keep Site URL set to `https://galaxyl283.github.io/Astra-/`.
 
-`https://galaxyl283.github.io/Astra-/set-password.html`
+## What changed
+- The password setup button remains labelled **Email Sent** until the page is refreshed after Supabase accepts the request.
+- A dedicated password page now explicitly processes PKCE authorization codes, implicit access/refresh tokens, and token-hash recovery links.
+- The reset page verifies the chosen password by attempting a new email/password sign-in before it reports success and returns to the login page.
+- Sign-in errors are more specific, including the case where the Auth user's email still needs administrator confirmation.
+- The password page has a redesigned account-security layout and its own live NOVA clock.
+- The main login clock is larger on phones and tablets.
 
-Save the setting. The password reset request in `app.js` now sends recovery emails to this dedicated page. The login page shows an immediate “Sending…” status, then reports whether Supabase accepted the request or returned an error.
-
-## Student flow
-
-1. Student opens ASTRA NØVA and enters their registered email address.
-2. Student selects **First time here? Set / reset password by email**.
-3. ASTRA immediately shows “Sending your password setup request…”. If Supabase accepts the request, ASTRA confirms that the request was submitted and tells the student to check Inbox and Spam/Junk. (For account privacy, Supabase may not disclose whether an email address is registered.)
-4. Supabase emails a secure recovery link when the address is eligible and the email service allows delivery.
-5. The link opens `set-password.html`, which verifies the recovery session.
-6. Student enters and confirms a new password (at least 12 characters).
-7. ASTRA saves it with Supabase Auth, clears the temporary local recovery session, and returns the student to the normal sign-in page.
-8. Student signs in using their registered email and the new password.
-
-## Notes
-
-- No database schema or existing account rows are changed.
-- The username-login Edge Function is not used for normal sign-in; browser sign-in uses Supabase Auth email/password directly.
-- The password setup page only enables its form after a valid recovery session has been detected.
-- The recovery email service still depends on the Supabase Auth email provider / SMTP configuration and its sending limits.
-- Do not delete any Supabase users or tables to install this patch.
+## Important
+Supabase may return success for a password-reset request even when the email does not belong to an Auth user, to prevent account enumeration. The UI therefore says the request was submitted and asks the user to check Inbox/Spam; it does not expose whether an account exists. If a student does not receive the email, have the project administrator check the Auth user email and Supabase email delivery settings.

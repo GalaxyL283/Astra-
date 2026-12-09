@@ -68,18 +68,19 @@
     }
 
     const btn=$('#password-setup-button');
+    const defaultLabel='First time here? Set / reset password by email';
+    let requestSubmitted=false;
     btn.disabled=true;
     btn.textContent='Sending email…';
-    // Show feedback immediately so the student knows the click registered.
     showAuth('Sending your password setup request…','info');
     try{
-      // The email's secure recovery link opens a dedicated password page.
       const redirectUrl=new URL('set-password.html',window.location.href);
       redirectUrl.search='';redirectUrl.hash='';
       const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:redirectUrl.toString()});
       if(error)throw error;
-      // Supabase may return success even when it suppresses mail for an unknown address.
-      showAuth('Password setup request submitted. If this email is registered, Supabase will send a secure link. Check your Inbox and Spam/Junk folders.','success');
+      requestSubmitted=true;
+      // Supabase intentionally returns success even for unknown emails to prevent account enumeration.
+      showAuth('Request submitted. If this address belongs to an ASTRA account, a secure password link will arrive. Check Inbox and Spam/Junk.','success');
     }catch(err){
       console.warn('ASTRA password setup email failed:',err);
       const detail=String(err?.message||'').toLowerCase();
@@ -92,7 +93,8 @@
       }
     }finally{
       btn.disabled=false;
-      btn.textContent='First time here? Set / reset password by email';
+      // Keep the success label until a full page refresh, as requested.
+      btn.textContent=requestSubmitted?'Email Sent':defaultLabel;
     }
   }
   function showApp(){ bootScreen.classList.add('hidden'); authScreen.classList.add('hidden'); app.classList.remove('hidden'); }
@@ -460,7 +462,17 @@
       await startSession(data.user);
     }catch(err){
       console.warn('ASTRA email sign-in failed:',err);
-      showAuth('We could not sign you in. Check your registered email and password, or use the email password-setup link.');
+      const detail=String(err?.message||'').toLowerCase();
+      const code=String(err?.code||'').toLowerCase();
+      if(code==='email_not_confirmed'||detail.includes('email not confirmed')){
+        showAuth('Your password may be correct, but this account email still needs administrator confirmation in Supabase Authentication → Users. Ask the ASTRA administrator to confirm the account.','error');
+      }else if(code==='invalid_credentials'||detail.includes('invalid login credentials')){
+        showAuth('Supabase did not accept this email and password. Check that you are using the exact email attached to your ASTRA account. You can request a fresh password setup link and try again.','error');
+      }else if(/network|fetch|failed to fetch/.test(detail)){
+        showAuth('ASTRA could not reach Supabase. Check your internet connection and try again.','error');
+      }else{
+        showAuth('Sign-in failed: '+(err?.message||'Unknown authentication error')+'. Please ask the ASTRA administrator to check the Supabase Auth user.','error');
+      }
     }finally{btn.disabled=false;btn.innerHTML='Sign in <span>↗</span>';}
   }
   async function logout(){stopGame();timerState.running=false;timerState.endAt=null;if(!isDemo&&sb){const {error}=await sb.auth.signOut();if(error)dataError(error);}isDemo=false;session=null;profile=null;profilePhotoUrl=null;showAuth();}
