@@ -1318,3 +1318,19 @@ html{background:var(--navy)} body{background:var(--navy);color:var(--cream);font
   fill:none !important;
   stroke:#081826 !important;
 }
+
+/* ASTRA NØVA final workspace polish */
+.boot-screen{background:radial-gradient(ellipse at 50% 42%,#10263d 0%,#081826 52%,#050f1b 100%);gap:25px}
+.boot-screen img{width:min(393px,82vw);filter:drop-shadow(0 12px 32px rgba(0,0,0,.32))}
+.boot-screen p{font:700 clamp(15px,2vw,19px) 'Space Grotesk',Manrope,sans-serif;letter-spacing:.20em;color:#e7d7ad;margin:3px 0 0}
+.boot-pulse{width:min(190px,42vw);height:3px}
+.brand{width:64px;min-width:64px;height:64px;display:flex;align-items:center;justify-content:center}
+.brand img{width:54px;height:54px;max-height:54px;object-fit:contain}
+
+.cradle-trigger{width:100%;border:0;background:transparent;color:#8b6a2c;display:flex;flex-direction:column;align-items:center;gap:7px;padding:0 0 12px;font:700 9px 'DM Mono',monospace;letter-spacing:.12em}
+.cradle-trigger img{width:min(250px,78%);height:112px;object-fit:contain;transition:transform .35s ease,filter .35s ease}
+.cradle-trigger:hover img,.cradle-trigger.cradle-active img{transform:translateY(-4px) scale(1.04);filter:drop-shadow(0 8px 12px rgba(201,166,90,.25))}
+
+.calendar-day .dot.festival-dot{background:#e4a4bf;width:7px;height:7px}.calendar-day .dot.exam-dot{background:#6e9bc7;width:7px;height:7px}
+.game-stage button,.game-arena button,.snake-canvas{touch-action:manipulation}
+.profile-photo{width:148px;height:148px;object-fit:cover}
