@@ -70,6 +70,8 @@
     try{
       const redirectUrl=new URL(window.location.href);
       redirectUrl.search='';redirectUrl.hash='';
+      // Explicit marker lets ASTRA distinguish a password-recovery return from an ordinary visit.
+      redirectUrl.searchParams.set('mode','recovery');
       const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:redirectUrl.toString()});
       if(error)throw error;
       showAuth('Check your email inbox (and spam folder) for a secure ASTRA password setup link.');
@@ -476,11 +478,21 @@
     const configured=cfg.SUPABASE_URL&&cfg.SUPABASE_PUBLISHABLE_KEY&&window.supabase?.createClient;
     if(configured){try{
       sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+      let recoveryUser=null;
       sb.auth.onAuthStateChange((event,nextSession)=>{
-        if(event==='PASSWORD_RECOVERY'&&nextSession?.user)window.setTimeout(()=>showPasswordRecovery(nextSession.user),0);
+        if(event==='PASSWORD_RECOVERY'&&nextSession?.user){
+          recoveryUser=nextSession.user;
+          showPasswordRecovery(nextSession.user);
+        }
       });
-      const {data}=await sb.auth.getSession();
-      if(isPasswordRecoveryUrl()&&data.session){showPasswordRecovery(data.session.user);return;}
+      const {data,error:sessionError}=await sb.auth.getSession();
+      if(sessionError)throw sessionError;
+      if(recoveryUser){showPasswordRecovery(recoveryUser);return;}
+      if(isPasswordRecoveryUrl()){
+        if(data.session){showPasswordRecovery(data.session.user);return;}
+        showAuth('This password link could not be verified. Request a fresh link and open it in the same browser where you requested it.');
+        return;
+      }
       if(data.session){await startSession(data.session.user);return;}
     }catch(err){console.error('ASTRA Supabase initialisation failed:',err);}}
     showAuth();
