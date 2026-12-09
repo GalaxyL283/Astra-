@@ -58,45 +58,6 @@
       }
     }
   }
-  async function sendPasswordSetupLink(){
-    if(!sb){showAuth('ASTRA is not connected to Supabase yet. Please contact your ASTRA administrator.','error');return;}
-    const email=$('#login-email').value.trim();
-    if(!email||!$('#login-email').checkValidity()){
-      showAuth('Enter the valid email address registered with your ASTRA account first.','error');
-      $('#login-email').focus();
-      return;
-    }
-
-    const btn=$('#password-setup-button');
-    const defaultLabel='First time here? Set / reset password by email';
-    let requestSubmitted=false;
-    btn.disabled=true;
-    btn.textContent='Sending email…';
-    showAuth('Sending your password setup request…','info');
-    try{
-      const redirectUrl=new URL('set-password.html',window.location.href);
-      redirectUrl.search='';redirectUrl.hash='';
-      const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:redirectUrl.toString()});
-      if(error)throw error;
-      requestSubmitted=true;
-      // Supabase intentionally returns success even for unknown emails to prevent account enumeration.
-      showAuth('Request submitted. If this address belongs to an ASTRA account, a secure password link will arrive. Check Inbox and Spam/Junk.','success');
-    }catch(err){
-      console.warn('ASTRA password setup email failed:',err);
-      const detail=String(err?.message||'').toLowerCase();
-      if(/rate.?limit|too many|429/.test(detail)){
-        showAuth('Too many email requests were made. Please wait a while before trying again, or ask your ASTRA administrator to check the email sending limit.','error');
-      }else if(/network|fetch|failed to fetch/.test(detail)){
-        showAuth('ASTRA could not reach Supabase. Check your internet connection and try again.','error');
-      }else{
-        showAuth('The password setup request could not be submitted. Please try again. If it keeps happening, ask your ASTRA administrator to check Supabase email settings.','error');
-      }
-    }finally{
-      btn.disabled=false;
-      // Keep the success label until a full page refresh, as requested.
-      btn.textContent=requestSubmitted?'Email Sent':defaultLabel;
-    }
-  }
   function showApp(){ bootScreen.classList.add('hidden'); authScreen.classList.add('hidden'); app.classList.remove('hidden'); }
   function toast(message,type='success'){
     const el=document.createElement('div');el.className=`toast ${type}`;el.textContent=message;$('#toast-stack').append(el);setTimeout(()=>el.remove(),3400);
@@ -134,6 +95,10 @@
   async function startSession(user){
     session=user;profile=await loadProfile(user.id);isDemo=false;demoData=null;
     if(!profile){showAuth('Your account exists, but an ASTRA profile has not been provisioned. Ask your ASTRA administrator.');return;}
+    if(profile.must_change_password===true && !window.location.pathname.endsWith('/change-password.html')){
+      window.location.replace(new URL('change-password.html',window.location.href).toString());
+      return;
+    }
     await bootApplication();
   }
   async function bootApplication(){
@@ -449,29 +414,33 @@
   async function login(e){
     e.preventDefault();
     if(!sb){showAuth('ASTRA is not connected to its shared database yet. Complete the Supabase setup, then refresh this page.');return;}
-    const email=$('#login-email').value.trim(),password=$('#login-password').value;
-    if(!email||!$('#login-email').checkValidity()){showAuth('Enter the valid email address registered with your ASTRA account.');return;}
-    if(!password){showAuth('Enter your password.');return;}
+    const username=$('#login-username').value.trim(),password=$('#login-password').value;
+    if(!/^[A-Za-z0-9_]{3,32}$/.test(username)){showAuth('Enter your ASTRA username (letters, numbers and underscores only).');$('#login-username').focus();return;}
+    if(!password){showAuth('Enter your password.');$('#login-password').focus();return;}
     $('#auth-message').classList.add('hidden');
     const btn=$('#login-form button[type=submit]');btn.disabled=true;btn.textContent='Signing in…';
     try{
-      // Direct Supabase Auth email/password sign-in. No username lookup or Edge Function is needed.
-      const {data,error}=await sb.auth.signInWithPassword({email,password});
-      if(error)throw error;
-      if(!data?.user)throw new Error('Supabase did not return a signed-in user.');
-      await startSession(data.user);
+      // The Edge Function privately maps username -> Auth email, then returns a normal Supabase session.
+      const {data,error}=await sb.functions.invoke('username-login',{body:{action:'login',username,password}});
+      if(error){
+        let message=error.message||'Unable to sign in.';
+        try{const response=error.context;if(response&&typeof response.clone==='function'){const payload=await response.clone().json();if(payload?.error)message=payload.error;}}catch{}
+        throw new Error(message);
+      }
+      if(!data?.access_token||!data?.refresh_token)throw new Error(data?.error||'The login service did not return a valid session.');
+      const {data:sessionData,error:setError}=await sb.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
+      if(setError)throw setError;
+      if(!sessionData?.session?.user)throw new Error('Supabase did not return a signed-in user.');
+      await startSession(sessionData.session.user);
     }catch(err){
-      console.warn('ASTRA email sign-in failed:',err);
+      console.warn('ASTRA username sign-in failed:',err);
       const detail=String(err?.message||'').toLowerCase();
-      const code=String(err?.code||'').toLowerCase();
-      if(code==='email_not_confirmed'||detail.includes('email not confirmed')){
-        showAuth('Your password may be correct, but this account email still needs administrator confirmation in Supabase Authentication → Users. Ask the ASTRA administrator to confirm the account.','error');
-      }else if(code==='invalid_credentials'||detail.includes('invalid login credentials')){
-        showAuth('Supabase did not accept this email and password. Check that you are using the exact email attached to your ASTRA account. You can request a fresh password setup link and try again.','error');
+      if(detail.includes('invalid username or password')||detail.includes('invalid login credentials')){
+        showAuth('Username or password is incorrect. Check both and try again. If it still fails, ask GOD to reset your temporary password.','error');
       }else if(/network|fetch|failed to fetch/.test(detail)){
         showAuth('ASTRA could not reach Supabase. Check your internet connection and try again.','error');
       }else{
-        showAuth('Sign-in failed: '+(err?.message||'Unknown authentication error')+'. Please ask the ASTRA administrator to check the Supabase Auth user.','error');
+        showAuth('Sign-in could not be completed: '+(err?.message||'Unknown error')+'. Ask the ASTRA administrator to check the username-login function.','error');
       }
     }finally{btn.disabled=false;btn.innerHTML='Sign in <span>↗</span>';}
   }
@@ -479,7 +448,6 @@
   async function initialise(){
     startLoginClock();
     $('#login-form').addEventListener('submit',login);
-    $('#password-setup-button')?.addEventListener('click',sendPasswordSetupLink);
     $('#demo-button')?.addEventListener('click',startDemo);$('#logout-button').addEventListener('click',logout);$('#mobile-menu').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
     const configured=cfg.SUPABASE_URL&&cfg.SUPABASE_PUBLISHABLE_KEY&&window.supabase?.createClient;
     if(configured){try{
@@ -489,7 +457,7 @@
       if(data.session){await startSession(data.session.user);return;}
     }catch(err){console.error('ASTRA Supabase initialisation failed:',err);}}
     const passwordUpdated=new URLSearchParams(window.location.search).get('password-updated')==='1';
-    showAuth(passwordUpdated?'Your password has been set. Sign in with your email and new password.':'');
+    showAuth(passwordUpdated?'Your password has been updated. Sign in with your ASTRA username and new password.':'',passwordUpdated?'success':'error');
   }
   initialise();
 })();
