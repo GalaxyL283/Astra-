@@ -1489,3 +1489,118 @@ body{font-weight:500;}
 @keyframes astraGameFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
 @media(max-width:900px){#app-shell .dashboard-identity-hero{grid-template-columns:minmax(190px,30%) minmax(0,1fr);gap:14px;padding:14px;}#app-shell .student-id-main{grid-template-columns:82px minmax(0,1fr);gap:12px;}#app-shell .student-id-photo{width:82px;height:100px;}#app-shell .student-id-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:700px){#app-shell .dashboard-identity-hero{grid-template-columns:1fr;}#app-shell .dashboard-identity-hero .dashboard-hero-clock .watch-face{width:min(210px,62vw);}#app-shell .student-id-card{padding:13px;}#app-shell .focus-console{grid-template-columns:1fr;}#app-shell .focus-dial-wrap{width:min(240px,72vw);}#app-shell .student-id-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+
+/* Dashboard clock typography and top-priority Quick Launch.
+   Login page clock and authentication layout remain unchanged. */
+#app-shell .dashboard-identity-hero .dashboard-hero-clock .nova-clock-numerals{
+  font-family:'Space Grotesk','Segoe UI',sans-serif;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.035em;
+}
+#app-shell .dashboard-identity-hero .dashboard-hero-clock .watch-digital{
+  font-family:'Space Grotesk','Segoe UI',sans-serif;
+  font-weight:700;
+  letter-spacing:-.025em;
+  font-variant-numeric:tabular-nums;
+}
+#app-shell .quick-launch-top{
+  margin:0 0 16px;
+  padding:16px 18px 18px;
+  border-color:rgba(201,166,90,.42);
+  box-shadow:0 10px 24px rgba(0,0,0,.12);
+}
+#app-shell .quick-launch-top .card-head{margin-bottom:12px;}
+#app-shell .quick-launch-top .quick-grid{
+  display:grid;
+  grid-template-columns:repeat(8,minmax(0,1fr));
+  gap:9px;
+}
+#app-shell .quick-launch-top .quick-action{
+  min-width:0;
+  min-height:66px;
+  padding:10px 8px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  text-align:center;
+}
+#app-shell .quick-launch-top .quick-action b{font-size:10px;line-height:1.25;}
+@media(max-width:1050px){#app-shell .quick-launch-top .quick-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+@media(max-width:520px){#app-shell .quick-launch-top .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+
+/* ASTRA NØVA — dedicated full-screen calculator workspace.
+   3.5/5 calculator, 1/5 history, 0.5/5 dark-navy gutter. */
+#app-shell.calculator-mode .main-area{
+  display:flex;flex-direction:column;height:calc(100vh - 76px);min-height:calc(100vh - 76px);
+}
+#app-shell.calculator-mode .topbar,
+#app-shell.calculator-mode .app-footer{display:none!important;}
+#app-shell.calculator-mode .page-content{
+  flex:1 1 auto;width:100%;max-width:none;min-height:0;height:100%;padding:0;overflow:hidden;
+}
+#app-shell .calculator-workspace{
+  display:grid;grid-template-columns:3.5fr 1fr .5fr;gap:0;width:100%;height:100%;min-height:calc(100vh - 76px);
+  box-sizing:border-box;padding:16px 0 16px 16px;background:var(--navy);align-items:stretch;
+}
+#app-shell .calculator-main-card{
+  min-width:0;min-height:0;height:100%;padding:clamp(18px,2.4vw,34px);border:1px solid rgba(211,182,109,.45);border-radius:12px;
+  background:var(--cream);color:var(--ink);display:flex;flex-direction:column;box-shadow:0 16px 36px rgba(0,0,0,.2);overflow:hidden;
+}
+#app-shell .calculator-titlebar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:clamp(14px,2.4vh,26px);}
+#app-shell .calculator-titlebar h1{margin:5px 0 0;color:#13243a;font-size:clamp(22px,2.3vw,34px);font-weight:850;letter-spacing:-.045em;}
+#app-shell .calculator-live-mark{padding:7px 10px;border-radius:6px;background:#13243a;color:#e8d5a8;font:700 9px 'DM Mono',monospace;letter-spacing:.15em;}
+#app-shell .calculator-expression-label{margin-bottom:7px;color:#6d604b;font:800 9px 'DM Mono',monospace;letter-spacing:.14em;}
+#app-shell .calculator-expression{width:100%;height:clamp(54px,8vh,78px);padding:12px 18px;background:#fffaf0;border:1px solid #cbbd9f;border-radius:9px;color:#10243b;text-align:right;font:600 clamp(20px,2.4vw,32px) 'Space Grotesk','DM Mono',monospace;box-sizing:border-box;}
+#app-shell .calculator-result-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:5px;min-height:70px;margin:14px 0 15px;padding:12px 16px;border-radius:9px;background:#e5dbc5;border:1px solid #d1c5ae;}
+#app-shell .calculator-result-wrap>span{color:#71674f;font:800 8px 'DM Mono',monospace;letter-spacing:.16em;}
+#app-shell .calculator-result{max-width:100%;overflow-wrap:anywhere;color:#13243a;font:800 clamp(25px,3vw,42px) 'Space Grotesk','DM Mono',monospace;line-height:1.1;text-align:right;}
+#app-shell .calculator-keypad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1vw,12px);flex:1;min-height:0;align-content:stretch;}
+#app-shell .calculator-keypad .btn{min-width:0;min-height:42px;height:100%;max-height:76px;padding:8px 5px;border-radius:8px;font:750 clamp(12px,1.2vw,16px) 'Space Grotesk','Segoe UI',sans-serif;box-shadow:0 2px 0 rgba(19,36,58,.12);}
+#app-shell .calculator-keypad .btn:active{transform:translateY(1px);box-shadow:none;}
+#app-shell .calculator-keypad .calc-equals{background:#b18c47;border-color:#a17e3e;color:#fff;}
+#app-shell .calculator-footnote{padding-top:13px;color:#766d5c;text-align:center;font:600 9px 'DM Mono',monospace;letter-spacing:.04em;}
+#app-shell .calculator-history-panel{
+  min-width:0;min-height:0;height:100%;margin-left:14px;padding:clamp(13px,1.4vw,20px);border:1px solid rgba(211,182,109,.4);border-radius:12px;
+  background:var(--cream);color:var(--ink);display:flex;flex-direction:column;overflow:hidden;
+}
+#app-shell .calculator-history-head{flex:0 0 auto;padding-bottom:12px;border-bottom:1px solid #d1c5ae;}
+#app-shell .calculator-history-head h2{margin:4px 0 6px;color:#13243a;font-size:clamp(17px,1.6vw,23px);font-weight:850;}
+#app-shell .calculator-history-head>span{color:#796b50;font:700 8px 'DM Mono',monospace;letter-spacing:.12em;}
+#app-shell .calc-history-list{flex:1;min-height:0;overflow:auto;padding-top:5px;}
+#app-shell .calc-history-row{align-items:center;gap:7px;padding:11px 0;border-bottom:1px solid #d7ccb8;}
+#app-shell .calc-history-row .list-main{min-width:0;overflow-wrap:anywhere;}
+#app-shell .calc-history-row .list-main b{display:block;font-size:11px;line-height:1.35;}
+#app-shell .calc-history-row .list-main small{font-size:10px;}
+#app-shell .calc-history-row .btn{flex:0 0 auto;padding:5px 7px;font-size:9px;}
+#app-shell .calculator-navy-gutter{min-width:0;min-height:100%;margin-left:14px;background:var(--navy);border-left:1px solid rgba(211,182,109,.12);}
+#app-shell .cradle-dashboard-widget{
+  width:100%;min-width:0;min-height:250px;padding:15px 18px 13px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;
+  border:1px solid rgba(211,182,109,.42);border-radius:12px;background:linear-gradient(145deg,#172c44,#0c1b2c);color:var(--cream);text-align:left;cursor:pointer;overflow:hidden;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+#app-shell .cradle-dashboard-widget:hover{transform:translateY(-3px);border-color:var(--gold2);box-shadow:0 14px 28px rgba(0,0,0,.22);}
+#app-shell .cradle-widget-kicker{color:var(--gold2);font:800 9px 'DM Mono',monospace;letter-spacing:.17em;}
+#app-shell .cradle-dashboard-widget img{display:block;width:100%;height:100%;min-height:170px;object-fit:contain;mix-blend-mode:screen;}
+#app-shell .cradle-widget-caption{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#f2ead9;font-size:11px;font-weight:850;letter-spacing:.07em;}
+#app-shell .cradle-widget-caption b{color:var(--gold2);font:800 9px 'DM Mono',monospace;}
+@media(max-width:900px){
+  #app-shell.calculator-mode .main-area{height:auto;min-height:calc(100vh - 76px);}
+  #app-shell.calculator-mode .page-content{overflow:visible;}
+  #app-shell .calculator-workspace{grid-template-columns:minmax(0,7fr) minmax(190px,2fr) minmax(20px,1fr);min-height:calc(100vh - 76px);height:auto;}
+  #app-shell .calculator-main-card{min-height:620px;}
+  #app-shell .calculator-history-panel{min-height:620px;}
+}
+@media(max-width:650px){
+  #app-shell.calculator-mode .main-area{height:auto;min-height:0;}
+  #app-shell .calculator-workspace{display:flex;flex-direction:column;min-height:calc(100vh - 105px);padding:10px;gap:10px;}
+  #app-shell .calculator-main-card{height:auto;min-height:650px;padding:16px;}
+  #app-shell .calculator-keypad{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(48px,1fr);}
+  #app-shell .calculator-history-panel{height:260px;min-height:260px;margin:0;}
+  #app-shell .calculator-navy-gutter{display:none;}
+  #app-shell .cradle-dashboard-widget{min-height:230px;}
+}
