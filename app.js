@@ -42,28 +42,58 @@
   });
   let demoData = null;
   function persistDemo(){ if(isDemo) localStorage.setItem('astra_nova_demo_data',JSON.stringify(demoData)); }
-  function showAuth(msg=''){
+  function showAuth(msg='', state='error'){
     bootScreen.classList.add('hidden'); app.classList.add('hidden'); authScreen.classList.remove('hidden');
     $('#login-card')?.classList.remove('hidden');
     const message=$('#auth-message');
-    if(message){message.textContent=msg||'';message.classList.toggle('hidden',!msg);}
+    if(message){
+      message.textContent=msg||'';
+      message.classList.toggle('hidden',!msg);
+      if(msg){
+        message.dataset.state=state;
+        message.setAttribute('role',state==='error'?'alert':'status');
+        message.setAttribute('aria-live',state==='error'?'assertive':'polite');
+      }else{
+        delete message.dataset.state;
+      }
+    }
   }
   async function sendPasswordSetupLink(){
-    if(!sb){showAuth('ASTRA is not connected to Supabase yet. Please contact your ASTRA administrator.');return;}
+    if(!sb){showAuth('ASTRA is not connected to Supabase yet. Please contact your ASTRA administrator.','error');return;}
     const email=$('#login-email').value.trim();
-    if(!email||!$('#login-email').checkValidity()){showAuth('Enter the valid email address registered with your ASTRA account first.');$('#login-email').focus();return;}
-    const btn=$('#password-setup-button');btn.disabled=true;btn.textContent='Sending email…';
+    if(!email||!$('#login-email').checkValidity()){
+      showAuth('Enter the valid email address registered with your ASTRA account first.','error');
+      $('#login-email').focus();
+      return;
+    }
+
+    const btn=$('#password-setup-button');
+    btn.disabled=true;
+    btn.textContent='Sending email…';
+    // Show feedback immediately so the student knows the click registered.
+    showAuth('Sending your password setup request…','info');
     try{
       // The email's secure recovery link opens a dedicated password page.
       const redirectUrl=new URL('set-password.html',window.location.href);
       redirectUrl.search='';redirectUrl.hash='';
       const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:redirectUrl.toString()});
       if(error)throw error;
-      showAuth('Password setup email sent. Open the secure link in that email to create your ASTRA password.');
+      // Supabase may return success even when it suppresses mail for an unknown address.
+      showAuth('Password setup request submitted. If this email is registered, Supabase will send a secure link. Check your Inbox and Spam/Junk folders.','success');
     }catch(err){
       console.warn('ASTRA password setup email failed:',err);
-      showAuth('We could not send the password setup email. Check the address and ask your ASTRA administrator to verify the Supabase email settings.');
-    }finally{btn.disabled=false;btn.textContent='First time here? Set / reset password by email';}
+      const detail=String(err?.message||'').toLowerCase();
+      if(/rate.?limit|too many|429/.test(detail)){
+        showAuth('Too many email requests were made. Please wait a while before trying again, or ask your ASTRA administrator to check the email sending limit.','error');
+      }else if(/network|fetch|failed to fetch/.test(detail)){
+        showAuth('ASTRA could not reach Supabase. Check your internet connection and try again.','error');
+      }else{
+        showAuth('The password setup request could not be submitted. Please try again. If it keeps happening, ask your ASTRA administrator to check Supabase email settings.','error');
+      }
+    }finally{
+      btn.disabled=false;
+      btn.textContent='First time here? Set / reset password by email';
+    }
   }
   function showApp(){ bootScreen.classList.add('hidden'); authScreen.classList.add('hidden'); app.classList.remove('hidden'); }
   function toast(message,type='success'){
