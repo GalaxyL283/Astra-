@@ -1349,3 +1349,83 @@ html{background:var(--navy)} body{background:var(--navy);color:var(--cream);font
 .snake-pad button{width:44px;height:38px;border-radius:8px;border:1px solid #536b82;background:#243a52;color:#f2ead9;font-weight:800;}
 .nav-submenu .nav-link{white-space:normal;}
 @media(max-width:760px){#boot-screen.boot-screen img{width:min(240px,58vw);max-height:180px;}#boot-screen.boot-screen p{font-size:12px;}.brand{width:40px!important;min-width:40px!important;height:40px!important;}.brand img{width:38px!important;height:38px!important;}.nav-group:hover>.nav-submenu{display:none;}.nav-group[open]>.nav-submenu{display:grid;}}
+
+
+/* ASTRA NØVA MK–III refinement pack — stronger type and clearer navigation. */
+body{font-weight:500;}
+.page-content p,.muted-text,.tiny,.list-row small,.field>span,.field>label,.watch-date,.top-date{font-weight:600;}
+.page-heading h1,.card-head h3,.formula-section-heading h3,.dashboard-hero-copy h2{font-weight:800;}
+.btn,.nav-link,.nav-group>summary,.quick-action b{font-weight:800;}
+.nav-group>summary{cursor:pointer;}
+.nav-group:hover>.nav-submenu,.nav-group:focus-within>.nav-submenu{display:grid;gap:2px;}
+.nav-group[data-group="FUN"]:hover>.nav-submenu,.nav-group[data-group="FUN"]:focus-within>.nav-submenu{display:grid;}
+
+.dashboard-hero{display:grid;grid-template-columns:minmax(300px,42%) minmax(0,1fr);align-items:center;gap:clamp(18px,3vw,42px);padding:clamp(18px,2.4vw,32px);margin-bottom:16px;background:#F2EAD9;color:#132030;border:1px solid #D1C5AE;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.08);}
+.dashboard-hero-clock .watch-card{min-height:0;padding:0;background:transparent;border:0;box-shadow:none;gap:10px;flex-direction:column;}
+.dashboard-hero-clock .watch-face{width:min(350px,100%);}
+.dashboard-hero-clock .watch-readout{text-align:center;min-width:0;}
+.dashboard-hero-clock .watch-digital{text-align:center;font-size:clamp(22px,2.2vw,30px);font-weight:800;}
+.dashboard-hero-clock .watch-date{text-align:center;font-weight:700;}
+.dashboard-hero-copy{padding:8px 6px;}
+.dashboard-hero-copy .eyebrow{color:#2F5279;font-weight:800;letter-spacing:.16em;font-size:11px;}
+.dashboard-hero-copy h2{font-size:clamp(30px,4vw,52px);line-height:1.06;letter-spacing:-.045em;margin:12px 0;color:#132030;}
+.dashboard-hero-copy p{font-size:clamp(15px,1.5vw,19px);line-height:1.8;color:#46515C;max-width:650px;font-weight:600;}
+.dashboard-hero-copy .tag{display:inline-flex;margin-top:10px;background:#223348;color:#F2EAD9;border-color:#223348;font-weight:800;}
+.dashboard-stats{margin:0 0 16px;}
+.dashboard-widget-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.dashboard-widget-grid>.card{min-width:0;}
+.quick-launch-bottom{margin-top:16px;}
+.quick-launch-bottom .quick-grid{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));}
+
+.time-section{margin-bottom:15px;padding:clamp(17px,2vw,25px);}
+.time-focus-section{border-color:#B8924A;}
+.time-large-readout{font-size:clamp(54px,8vw,82px);margin:10px 0 16px;letter-spacing:-.055em;}
+.time-focus-icon{width:66px;height:66px;font-size:28px;}
+.world-clock-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+.world-clock-card{background:#E5DBC5;border:1px solid #D1C5AE;border-radius:10px;padding:15px;display:grid;gap:7px;}
+.world-clock-card .eyebrow{font-size:9px;color:#2F5279;font-weight:800;letter-spacing:.1em;}
+.world-clock-card strong{font:800 clamp(22px,3vw,32px) 'DM Mono',monospace;color:#132030;}
+.world-clock-card small{font-size:10px;color:#5A6573;font-weight:700;}
+
+.formula-vault-layout{display:grid;grid-template-columns:minmax(260px,.72fr) minmax(0,1.65fr);gap:16px;align-items:start;}
+.formula-add-card{position:sticky;top:96px;}
+.formula-library-card{min-width:0;}
+.formula-subject-section{padding:14px 0;border-bottom:1px solid #D7CCB8;}
+.formula-subject-section:last-child{border-bottom:0;}
+.formula-section-heading{display:flex;align-items:center;gap:12px;margin:3px 0 10px;}
+.formula-section-heading>span{width:40px;height:40px;border-radius:10px;background:#223348;color:#D3B66D;display:grid;place-items:center;font-size:20px;font-weight:800;}
+.formula-section-heading>div{flex:1;}
+.formula-section-heading h3{margin:0;color:#132030;font-size:15px;letter-spacing:.08em;}
+.formula-section-heading small{color:#5A6573;font-weight:600;}
+.formula-section-heading>b{font:800 12px 'DM Mono',monospace;color:#2F5279;}
+.formula-card{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 4px;border-bottom:1px solid #E1D7C5;}
+.formula-card:last-child{border-bottom:0;}
+.formula-card>div:first-child{min-width:0;}
+.formula-card b{font-weight:800;color:#132030;}
+.formula-card small{display:block;color:#5A6573;line-height:1.5;font-weight:600;}
+.formula-expression{font:700 16px 'DM Mono',monospace;color:#2F5279;overflow-wrap:anywhere;margin:5px 0;}
+.chemistry-reference-card{margin-top:16px;}
+.table-scroll{width:100%;overflow:auto;}
+.chemistry-elements-table{width:100%;border-collapse:collapse;min-width:620px;color:#132030;font-size:13px;}
+.chemistry-elements-table th{background:#223348;color:#F2EAD9;text-align:left;font-weight:800;padding:11px 13px;white-space:nowrap;}
+.chemistry-elements-table td{padding:9px 13px;border-bottom:1px solid #D7CCB8;font-weight:600;}
+.chemistry-elements-table tbody tr:nth-child(even){background:#E9E0CF;}
+.chemistry-elements-table td:nth-child(1),.chemistry-elements-table td:nth-child(5){font-variant-numeric:tabular-nums;font-family:'DM Mono',monospace;}
+.periodic-overlay{position:fixed;inset:0;z-index:150;background:rgba(4,12,22,.78);display:grid;place-items:center;padding:20px;}
+.periodic-modal{width:min(1100px,100%);max-height:min(88vh,900px);overflow:auto;background:#F2EAD9;color:#132030;border:1px solid #B8924A;border-radius:15px;padding:clamp(16px,2.5vw,28px);box-shadow:0 24px 70px rgba(0,0,0,.45);}
+.periodic-modal h2{font-size:clamp(20px,3vw,28px);margin:4px 0;color:#132030;font-weight:800;}
+.periodic-close{border:0;border-radius:8px;background:#223348;color:#F2EAD9;width:38px;height:38px;font-size:25px;cursor:pointer;}
+.periodic-grid{display:grid;grid-template-columns:repeat(18,minmax(34px,1fr));grid-template-rows:repeat(4,78px);gap:5px;overflow-x:auto;margin:20px 0;}
+.periodic-element{border:1px solid #C8BDA8;border-radius:7px;background:#E5DBC5;color:#132030;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;padding:3px;cursor:pointer;}
+.periodic-element:hover,.periodic-element:focus{outline:2px solid #B8924A;background:#D6C69F;}
+.periodic-element small{font:700 9px 'DM Mono',monospace;align-self:flex-start;}
+.periodic-element b{font-size:20px;font-weight:800;}
+.periodic-element span{font-size:8px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+.periodic-detail{background:#223348;color:#F2EAD9;border-radius:9px;padding:13px;display:flex;gap:18px;flex-wrap:wrap;font-weight:700;}
+.periodic-detail b{color:#D3B66D;}
+
+@media(max-width:900px){.dashboard-hero{grid-template-columns:minmax(0,38%) minmax(0,1fr);}.dashboard-hero-clock .watch-face{width:min(270px,100%);}.formula-vault-layout{grid-template-columns:1fr;}.formula-add-card{position:static;}.world-clock-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:760px){.dashboard-hero{grid-template-columns:1fr;gap:5px;text-align:center;}.dashboard-hero-clock .watch-face{width:min(300px,76vw);}.dashboard-hero-copy h2{font-size:34px;}.dashboard-widget-grid{grid-template-columns:1fr;}.world-clock-grid{grid-template-columns:1fr 1fr;}.periodic-grid{grid-template-columns:repeat(9,minmax(40px,1fr));grid-template-rows:auto;}.periodic-element{grid-column:auto!important;grid-row:auto!important;min-height:68px;}}
+
+.full-periodic-grid{grid-template-rows:repeat(10,78px);}
+@media(max-width:760px){.full-periodic-grid{grid-template-columns:repeat(9,minmax(40px,1fr));grid-template-rows:auto;}.full-periodic-grid .periodic-element{grid-column:auto!important;grid-row:auto!important;}}
