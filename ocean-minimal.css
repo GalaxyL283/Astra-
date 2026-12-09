@@ -1322,7 +1322,7 @@ html{background:var(--navy)} body{background:var(--navy);color:var(--cream);font
 
 /* ASTRA NØVA web repair: restrained 3-second boot, emblem-only branding. */
 #boot-screen.boot-screen{background:#081826!important;background-image:none!important;gap:18px;}
-#boot-screen.boot-screen img{width:min(393px,62vw);height:auto;max-height:220px;object-fit:contain;filter:drop-shadow(0 12px 22px rgba(0,0,0,.22));}
+#boot-screen.boot-screen img{width:min(472px,76vw);height:auto;max-height:180px;object-fit:contain;filter:drop-shadow(0 12px 22px rgba(0,0,0,.22));}
 #boot-screen.boot-screen p{font-size:16px;letter-spacing:.24em;color:#e3d2a3;font-weight:700;margin:2px 0 0;}
 #boot-screen .boot-pulse{width:154px;background:linear-gradient(90deg,transparent,#d3b66d,transparent);}
 .brand{height:52px!important;min-width:58px!important;width:58px!important;display:flex;align-items:center;justify-content:flex-start;padding:0!important;}
@@ -1348,7 +1348,7 @@ html{background:var(--navy)} body{background:var(--navy);color:var(--cream);font
 .snake-pad>div{display:flex;gap:5px;}
 .snake-pad button{width:44px;height:38px;border-radius:8px;border:1px solid #536b82;background:#243a52;color:#f2ead9;font-weight:800;}
 .nav-submenu .nav-link{white-space:normal;}
-@media(max-width:760px){#boot-screen.boot-screen img{width:min(240px,58vw);max-height:180px;}#boot-screen.boot-screen p{font-size:12px;}.brand{width:40px!important;min-width:40px!important;height:40px!important;}.brand img{width:38px!important;height:38px!important;}.nav-group:hover>.nav-submenu{display:none;}.nav-group[open]>.nav-submenu{display:grid;}}
+@media(max-width:760px){#boot-screen.boot-screen img{width:min(320px,76vw);max-height:120px;}#boot-screen.boot-screen p{font-size:12px;}.brand{width:40px!important;min-width:40px!important;height:40px!important;}.brand img{width:38px!important;height:38px!important;}.nav-group:hover>.nav-submenu{display:none;}.nav-group[open]>.nav-submenu{display:grid;}}
 
 
 /* ASTRA NØVA MK–III refinement pack — stronger type and clearer navigation. */

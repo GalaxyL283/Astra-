@@ -220,14 +220,16 @@
   }
   function isStaff(){return profile && ['teacher','admin'].includes(profile.role);}
   function isAdmin(){return !!profile && profile.role==='admin';}
-  function currentId(){return isDemo?'demo-student':session?.user?.id;}
+  function currentId(){const id=isDemo?'demo-student':(session?.user?.id||session?.id);if(!id)throw new Error('Your signed-in account ID is unavailable. Please sign out and sign in again.');return id;}
   function roomKey(){return isStaff()?(selectedGroupRoom||profile?.class_name||'general'):(profile?.class_name||'general');}
   async function getSignedPhoto(path){
     if(!path||isDemo)return null;
     const {data,error}=await sb.storage.from('astra-profiles').createSignedUrl(path,3600);if(error){console.warn(error);return null;}return data?.signedUrl||null;
   }
   async function startSession(user){
-    session=user;profile=await loadProfile(user.id);isDemo=false;demoData=null;
+    // The caller passes Supabase's User object (not the full Session object).
+    // Store it under .user because workspace helpers read session.user.id/email.
+    session={user};profile=await loadProfile(user.id);isDemo=false;demoData=null;
     if(!profile){showAuth('Your account exists, but an ASTRA profile has not been provisioned. Ask your ASTRA administrator.');return;}
     if(profile.must_change_password===true && !window.location.pathname.endsWith('/change-password.html')){
       window.location.replace(new URL('change-password.html',window.location.href).toString());
