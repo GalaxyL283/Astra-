@@ -44,7 +44,59 @@
   function persistDemo(){ if(isDemo) localStorage.setItem('astra_nova_demo_data',JSON.stringify(demoData)); }
   function showAuth(msg=''){
     bootScreen.classList.add('hidden'); app.classList.add('hidden'); authScreen.classList.remove('hidden');
-    if(msg){$('#auth-message').textContent=msg;$('#auth-message').classList.remove('hidden');}
+    $('#login-card')?.classList.remove('hidden');
+    $('#password-recovery-card')?.classList.add('hidden');
+    const message=$('#auth-message');
+    if(message){message.textContent=msg||'';message.classList.toggle('hidden',!msg);}
+  }
+  function showPasswordRecovery(user){
+    if(!user)return;
+    bootScreen.classList.add('hidden'); app.classList.add('hidden'); authScreen.classList.remove('hidden');
+    $('#login-card')?.classList.add('hidden');
+    $('#password-recovery-card')?.classList.remove('hidden');
+    const message=$('#password-recovery-message');
+    if(message){message.textContent='';message.classList.add('hidden');}
+  }
+  function isPasswordRecoveryUrl(){
+    const hash=new URLSearchParams((window.location.hash||'').replace(/^#/,''));
+    const query=new URLSearchParams(window.location.search||'');
+    return hash.get('type')==='recovery'||query.get('mode')==='recovery';
+  }
+  async function sendPasswordSetupLink(){
+    if(!sb){showAuth('ASTRA is not connected to Supabase yet. Please contact your ASTRA administrator.');return;}
+    const email=$('#login-email').value.trim();
+    if(!email||!$('#login-email').checkValidity()){showAuth('Enter the valid email address registered with your ASTRA account first.');$('#login-email').focus();return;}
+    const btn=$('#password-setup-button');btn.disabled=true;btn.textContent='Sending email…';
+    try{
+      const redirectUrl=new URL(window.location.href);
+      redirectUrl.search='';redirectUrl.hash='';
+      const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:redirectUrl.toString()});
+      if(error)throw error;
+      showAuth('Check your email inbox (and spam folder) for a secure ASTRA password setup link.');
+    }catch(err){
+      console.warn('ASTRA password setup email failed:',err);
+      showAuth('We could not send the password setup email. Check the address and ask your ASTRA administrator to verify the Supabase email settings.');
+    }finally{btn.disabled=false;btn.textContent='First time here? Set / reset password by email';}
+  }
+  async function savePasswordRecovery(e){
+    e.preventDefault();
+    const next=$('#password-reset-new').value,confirmNext=$('#password-reset-confirm').value;
+    const message=$('#password-recovery-message');
+    if(next.length<12){message.textContent='Choose a password with at least 12 characters.';message.classList.remove('hidden');return;}
+    if(next!==confirmNext){message.textContent='The passwords do not match. Try again.';message.classList.remove('hidden');return;}
+    const btn=$('#password-recovery-form button[type=submit]');btn.disabled=true;btn.textContent='Saving…';
+    try{
+      const {data,error}=await sb.auth.updateUser({password:next});
+      if(error)throw error;
+      const user=data?.user;
+      if(!user)throw new Error('Supabase did not return the updated account.');
+      history.replaceState({},document.title,window.location.pathname);
+      await startSession(user);
+    }catch(err){
+      console.warn('ASTRA password update failed:',err);
+      message.textContent='Your password could not be updated. The email link may have expired; request a new one and try again.';
+      message.classList.remove('hidden');
+    }finally{btn.disabled=false;btn.textContent='Save password ↗';}
   }
   function showApp(){ bootScreen.classList.add('hidden'); authScreen.classList.add('hidden'); app.classList.remove('hidden'); }
   function toast(message,type='success'){
@@ -398,31 +450,39 @@
   async function login(e){
     e.preventDefault();
     if(!sb){showAuth('ASTRA is not connected to its shared database yet. Complete the Supabase setup, then refresh this page.');return;}
-    const username=$('#login-username').value.trim(),password=$('#login-password').value;
-    if(!/^[a-zA-Z0-9_]{3,32}$/.test(username)){showAuth('Enter the username supplied by your ASTRA administrator.');return;}
+    const email=$('#login-email').value.trim(),password=$('#login-password').value;
+    if(!email||!$('#login-email').checkValidity()){showAuth('Enter the valid email address registered with your ASTRA account.');return;}
     if(!password){showAuth('Enter your password.');return;}
     $('#auth-message').classList.add('hidden');
     const btn=$('#login-form button[type=submit]');btn.disabled=true;btn.textContent='Signing in…';
     try{
-      // The Edge Function resolves the username privately and authenticates with Supabase Auth.
-      const {data,error}=await sb.functions.invoke('username-login',{body:{username,password}});
+      // Direct Supabase Auth email/password sign-in. No username lookup or Edge Function is needed.
+      const {data,error}=await sb.auth.signInWithPassword({email,password});
       if(error)throw error;
-      if(!data?.access_token||!data?.refresh_token)throw new Error('The login service returned an incomplete session.');
-      const {data:sessionData,error:sessionError}=await sb.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
-      if(sessionError)throw sessionError;
-      if(!sessionData?.session?.user)throw new Error('A signed-in user was not returned.');
-      await startSession(sessionData.session.user);
+      if(!data?.user)throw new Error('Supabase did not return a signed-in user.');
+      await startSession(data.user);
     }catch(err){
-      console.warn('ASTRA username sign-in failed:',err);
-      showAuth('We could not sign you in. Check your username and password, then try again.');
+      console.warn('ASTRA email sign-in failed:',err);
+      showAuth('We could not sign you in. Check your registered email and password, or use the email password-setup link.');
     }finally{btn.disabled=false;btn.innerHTML='Sign in <span>↗</span>';}
   }
   async function logout(){stopGame();timerState.running=false;timerState.endAt=null;if(!isDemo&&sb){const {error}=await sb.auth.signOut();if(error)dataError(error);}isDemo=false;session=null;profile=null;profilePhotoUrl=null;showAuth();}
   async function initialise(){
     startLoginClock();
-    $('#login-form').addEventListener('submit',login);$('#demo-button')?.addEventListener('click',startDemo);$('#logout-button').addEventListener('click',logout);$('#mobile-menu').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
+    $('#login-form').addEventListener('submit',login);
+    $('#password-setup-button')?.addEventListener('click',sendPasswordSetupLink);
+    $('#password-recovery-form')?.addEventListener('submit',savePasswordRecovery);
+    $('#demo-button')?.addEventListener('click',startDemo);$('#logout-button').addEventListener('click',logout);$('#mobile-menu').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
     const configured=cfg.SUPABASE_URL&&cfg.SUPABASE_PUBLISHABLE_KEY&&window.supabase?.createClient;
-    if(configured){try{sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});const {data}=await sb.auth.getSession();if(data.session){await startSession(data.session.user);return;}}catch(err){console.error(err);}}
+    if(configured){try{
+      sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+      sb.auth.onAuthStateChange((event,nextSession)=>{
+        if(event==='PASSWORD_RECOVERY'&&nextSession?.user)window.setTimeout(()=>showPasswordRecovery(nextSession.user),0);
+      });
+      const {data}=await sb.auth.getSession();
+      if(isPasswordRecoveryUrl()&&data.session){showPasswordRecovery(data.session.user);return;}
+      if(data.session){await startSession(data.session.user);return;}
+    }catch(err){console.error('ASTRA Supabase initialisation failed:',err);}}
     showAuth();
   }
   initialise();
