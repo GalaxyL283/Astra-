@@ -1,21 +1,23 @@
-ASTRA NØVA — Dashboard proportions and scientific calculator enhancement
+ASTRA NØVA — IDENTITY & MESSAGING UPDATE
 
-Replace these two files in your GitHub repository root:
-- app.js
-- ocean-minimal.css
+Included:
+- Larger, more visible profile photo on the dashboard ID card.
+- Identity editor now saves blood group, mother tongue and religion.
+- Blood group dropdown: A+ve, A-ve, B+ve, B-ve, AB+ve, AB-ve, O+ve, O-ve.
+- Religion choices with emoji: Hinduism 🕉️, Muslim ☪️, Christianity ✝️, plus a custom entry.
+- Messaging guidelines opened from the ⓘ button (five rules).
+- Student direct-message search is limited in the interface to same-class students, teachers and admins.
+- Staff direct-message search can include all accounts.
+- Staff group room added for teachers and admins; staff can switch between staff and class rooms.
+- Students are directed to their own class room only.
 
-The existing newtons_cradle.gif asset is not changed. Keep it in the repository root.
+IMPORTANT SECURITY NOTE:
+The app-side filters improve the interface but are NOT a security boundary. Supabase Row Level Security must enforce class/staff room membership and direct-message eligibility. Existing policies were not visible to this patch, so no potentially destructive policy replacement was made. Run sql/CHAT_RLS_DIAGNOSTIC.sql in Supabase and share its output so the exact safe RLS migration can be written for the policies currently installed.
 
-WHAT CHANGED
-- Newton’s Cradle dashboard widget is smaller in both width and height; its GIF scales down while preserving its animation and aspect ratio.
-- Scientific calculator supports long expressions (up to 512 characters), multi-digit and decimal numbers, scientific notation, implicit multiplication, powers, factorials, percentages, parentheses, constants, and common scientific functions.
-- Calculator keypad includes additional scientific operations. Enter and the equals button use the same calculation routine.
-- Calculation history consistently stores and restores the expression.
-- Dashboard art clock dial is larger.
-- ID-card profile photo is larger, while card padding and vertical spacing are reduced to keep the card compact beside the clock.
+DATABASE FIELD SETUP:
+Run sql/ASTRA_Profile_Fields_Migration.sql once in Supabase SQL Editor. It only adds the three profile columns if missing.
 
-PROTECTION
-- Login form, login function, Supabase configuration, database schema, and existing data are not changed.
-- No SQL setup is required.
+AUTHENTICATION PRESERVATION:
+No login/authentication HTML, JS handlers, Supabase config, Edge Functions, passwords, or auth settings were changed.
 
-After committing, refresh the deployed site with Ctrl+F5.
+Checks performed: JavaScript syntax check and ZIP integrity check. Live Supabase writes, storage, and RLS behaviour have not been tested from this patch environment.
