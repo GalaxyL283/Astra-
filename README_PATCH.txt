@@ -43,3 +43,9 @@ AUTHENTICATION
 --------------
 The sign-in screen markup, username-login handler, config.js and Edge Function were not changed.
 Keep username-login Verify JWT OFF and the Supabase Email provider ON, as in your working setup.
+
+
+FOLLOW-UP UPDATE — NEWTON'S CRADLE + ARCADE ALBUM
+- Increased the Newton's Cradle dashboard tile and GIF display area for a substantially larger animation.
+- Added an Albums card directly to the Arcade page, opening the existing private Album workspace.
+- Kept the existing Arcade dropdown Album entry and all authentication files unchanged.

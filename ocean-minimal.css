@@ -1959,3 +1959,31 @@ body{font-weight:500;}
   #app-shell .chat-compose-optimised:has(.group-compose-input-wrap){grid-template-columns:minmax(0,1fr) auto auto;}
   #app-shell .chat-compose-optimised:has(.group-compose-input-wrap) .group-compose-input-wrap{grid-column:1/-1;}
 }
+
+
+/* ASTRA NØVA follow-up: larger Newton's Cradle animation and an Album tile in Arcade. */
+#app-shell .cradle-dashboard-widget{
+  height:340px;min-height:340px;max-height:none;
+  padding:16px 18px 14px;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  gap:8px;
+}
+#app-shell .cradle-dashboard-widget img{
+  display:block;width:100%;height:100%;min-height:250px;max-height:none;
+  object-fit:contain;justify-self:stretch;
+}
+#app-shell .arcade-album-card{
+  border-color:rgba(211,182,109,.58);
+  background:linear-gradient(145deg,#1b3048,#102235);
+}
+#app-shell .arcade-album-card .arcade-page-icon{
+  background:rgba(211,182,109,.16);border-color:rgba(211,182,109,.65);
+}
+@media(max-width:1000px){
+  #app-shell .cradle-dashboard-widget{height:320px;min-height:320px;}
+  #app-shell .cradle-dashboard-widget img{min-height:230px;}
+}
+@media(max-width:760px){
+  #app-shell .cradle-dashboard-widget{height:310px;min-height:310px;}
+  #app-shell .cradle-dashboard-widget img{min-height:220px;}
+}

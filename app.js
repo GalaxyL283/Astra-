@@ -770,7 +770,7 @@
   ];
   function renderGames(){
     content.innerHTML=heading('TAKE A BREAK','Arcade','Five classic-style games, rebuilt for ASTRA NØVA.')+
-      `<div class="arcade-page-grid">${ARCADE_GAMES.map(g=>`<article class="arcade-page-card"><div class="arcade-page-icon">${g.symbol}</div><div class="eyebrow">${g.tag}</div><h3>${g.name}</h3><p>${g.description}</p><button class="btn btn-primary small" data-action="launch-game" data-game="${g.key}">PLAY NOW ↗</button></article>`).join('')}</div>`;
+      `<div class="arcade-page-grid">${ARCADE_GAMES.map(g=>`<article class="arcade-page-card"><div class="arcade-page-icon">${g.symbol}</div><div class="eyebrow">${g.tag}</div><h3>${g.name}</h3><p>${g.description}</p><button class="btn btn-primary small" data-action="launch-game" data-game="${g.key}">PLAY NOW ↗</button></article>`).join('')}<article class="arcade-page-card arcade-album-card"><div class="arcade-page-icon">▧</div><div class="eyebrow">PERSONAL COLLECTION</div><h3>Albums</h3><p>Your private photo collection. Keep your favourite memories and project photos together in one place.</p><button class="btn btn-primary small" data-page="album">OPEN ALBUM ↗</button></article></div>`;
   }
   function renderGameStage(key){
     const game=ARCADE_GAMES.find(x=>x.key===key)||ARCADE_GAMES[0];
