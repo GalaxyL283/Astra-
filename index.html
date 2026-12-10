@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=JetBrains+Mono:wght@700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="ocean-minimal.css?v=20261210-arcade-focus-dial">
+  <link rel="stylesheet" href="ocean-minimal.css?v=20261207-logo-left-58px">
   <style>
     .auth-feedback{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.55;font-weight:600}
     .auth-feedback[data-state="info"]{background:#e8edf2;border:1px solid #c4d0db;color:#173247}
@@ -123,20 +123,20 @@
         <details class="nav-group" data-group="TIME CENTER"><summary><span>◷</span> TIME CENTER <i>⌄</i></summary><div class="nav-submenu">
           <button data-page="time" class="nav-link"><span>◷</span> Time Centre</button>
         </div></details>
-        <details class="nav-group" data-group="FUN"><summary><span>▣</span> ARCADE <i>⌄</i></summary><div class="nav-submenu">
-          <button data-page="games" class="nav-link" data-game="aero" title="AeroRush">AeroRush</button>
-          <button data-page="games" class="nav-link" data-game="rex" title="Age of Rex">Age of Rex</button>
-          <button data-page="games" class="nav-link" data-game="venom" title="Venom Trail">Venom Trail</button>
-          <button data-page="games" class="nav-link" data-game="apex" title="Apex Blocks">Apex Blocks</button>
-          <button data-page="games" class="nav-link" data-game="pursuit" title="Pixel Pursuit">Pixel Pursuit</button>
-          <button data-page="album" class="nav-link"><span>▧</span> Albums</button>
+        <details class="nav-group" data-group="FUN"><summary><span>▣</span> ARCADE <i>⌄</i></summary><div class="nav-submenu arcade-nav-menu">
+          <button data-action="launch-game" data-game="aero" class="nav-link arcade-menu-link">AeroRush</button>
+          <button data-action="launch-game" data-game="rex" class="nav-link arcade-menu-link">Age of Rex</button>
+          <button data-action="launch-game" data-game="venom" class="nav-link arcade-menu-link">Venom Trail</button>
+          <button data-action="launch-game" data-game="apex" class="nav-link arcade-menu-link">Apex Blocks</button>
+          <button data-action="launch-game" data-game="pursuit" class="nav-link arcade-menu-link">Pixel Pursuit</button>
+          <button data-page="album" class="nav-link arcade-menu-album"><span>▧</span> ALBUM</button>
         </div></details>
       </nav>
       <div class="sidebar-bottom"><div class="mini-status"><span class="status-led"></span><span id="connection-label">LOCAL PREVIEW</span></div><button id="logout-button" class="nav-link logout"><span>↪</span> Sign out</button></div>
     </aside>
 
     <main class="main-area">
-      <header class="topbar"><button id="mobile-menu" class="icon-btn" aria-label="Open navigation">☰</button><div><div class="breadcrumb">ASTRA NØVA <span>/</span> <b id="page-name">Overview</b></div><div class="top-date" id="top-date"></div></div><div class="top-actions"><div class="top-clock" id="top-clock">--:--:--</div><button class="icon-btn" data-page="announcements" title="Announcements">♧</button><div class="top-user" id="top-user"><span class="avatar small" id="top-avatar">AN</span><span id="top-user-name">Student</span></div></div></header>
+      <header class="topbar"><button id="mobile-menu" class="icon-btn" aria-label="Open navigation">☰</button><div><div class="breadcrumb">ASTRA NØVA <span>/</span> <b id="page-name">Overview</b></div><div class="top-date" id="top-date"></div></div><div class="top-actions"><button id="homework-mode-toggle" class="homework-mode-toggle" type="button" data-action="toggle-homework-mode" aria-pressed="false">HOMEWORK MODE</button><div class="top-clock" id="top-clock">--:--:--</div><button class="icon-btn" data-page="announcements" title="Announcements">♧</button><div class="top-user" id="top-user"><span class="avatar small" id="top-avatar">AN</span><span id="top-user-name">Student</span></div></div></header>
       <section id="page-content" class="page-content"></section>
       <footer class="app-footer"><span>ASTRA NØVA <b>MK–III WEB</b></span><span>Built for curiosity. Designed for progress.</span></footer>
     </main>
@@ -146,6 +146,6 @@
 
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js?v=20261210-arcade-five-games"></script>
+  <script src="app.js"></script>
 </body>
 </html>

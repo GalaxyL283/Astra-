@@ -21,3 +21,25 @@ AUTHENTICATION PRESERVATION:
 No login/authentication HTML, JS handlers, Supabase config, Edge Functions, passwords, or auth settings were changed.
 
 Checks performed: JavaScript syntax check and ZIP integrity check. Live Supabase writes, storage, and RLS behaviour have not been tested from this patch environment.
+
+ASTRA NØVA — WORKSPACE & ARCADE UPDATE
+=====================================
+
+Included in this update:
+- Reversible, per-account Homework Mode with a focused set of study tools.
+- Blood group, mother tongue and religion profile fields now save using the returned Supabase profile row; missing-column migration is included separately.
+- Class chat now refreshes only its message list (instead of rebuilding the full composer on a 2-second poll), uses a 10-second message-only fallback, and only shows mention suggestions after the user types @.
+- Press ENTER in the class chat composer to send.
+- Newton's Cradle dashboard tile restored to a full-width tile and paired with a live H.E.L.I.X question widget.
+- Five rebuilt canvas arcade games: Flappy-style AeroRush with a plane and paired poles, Chrome-Dino-style Age of Rex, Venom Trail, full Tetris-style Apex Blocks, and Pac-Man-style Pixel Pursuit.
+- Compact ARCADE dropdown with five game tiles and a matching ALBUM tile. No game high-score labels are displayed in the dropdown or game cards.
+
+ONE-TIME DATABASE STEP FOR IDENTITY FIELDS
+------------------------------------------
+If Blood Group / Mother Tongue / Religion columns are missing in your Supabase profiles table,
+run ASTRA_PROFILE_IDENTITY_FIELDS.sql in the Supabase SQL Editor. It is safe to run more than once.
+
+AUTHENTICATION
+--------------
+The sign-in screen markup, username-login handler, config.js and Edge Function were not changed.
+Keep username-login Verify JWT OFF and the Supabase Email provider ON, as in your working setup.
