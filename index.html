@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=JetBrains+Mono:wght@700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="ocean-minimal.css?v=20261207-logo-left-58px">
+  <link rel="stylesheet" href="ocean-minimal.css?v=20261210-arcade-focus-dial">
   <style>
     .auth-feedback{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.55;font-weight:600}
     .auth-feedback[data-state="info"]{background:#e8edf2;border:1px solid #c4d0db;color:#173247}
@@ -123,12 +123,12 @@
         <details class="nav-group" data-group="TIME CENTER"><summary><span>◷</span> TIME CENTER <i>⌄</i></summary><div class="nav-submenu">
           <button data-page="time" class="nav-link"><span>◷</span> Time Centre</button>
         </div></details>
-        <details class="nav-group" data-group="FUN"><summary><span>▣</span> FUN <i>⌄</i></summary><div class="nav-submenu">
-          <button data-page="games" class="nav-link" title="AeroRush">AeroRush</button>
-          <button data-page="games" class="nav-link" title="Age of Rex">Rex</button>
-          <button data-page="games" class="nav-link" title="Venom Trail">Venom</button>
-          <button data-page="games" class="nav-link" title="Apex Blocks">Apex</button>
-          <button data-page="games" class="nav-link" title="Pixel Pursuit">Pursuit</button>
+        <details class="nav-group" data-group="FUN"><summary><span>▣</span> ARCADE <i>⌄</i></summary><div class="nav-submenu">
+          <button data-page="games" class="nav-link" data-game="aero" title="AeroRush">AeroRush</button>
+          <button data-page="games" class="nav-link" data-game="rex" title="Age of Rex">Age of Rex</button>
+          <button data-page="games" class="nav-link" data-game="venom" title="Venom Trail">Venom Trail</button>
+          <button data-page="games" class="nav-link" data-game="apex" title="Apex Blocks">Apex Blocks</button>
+          <button data-page="games" class="nav-link" data-game="pursuit" title="Pixel Pursuit">Pixel Pursuit</button>
           <button data-page="album" class="nav-link"><span>▧</span> Albums</button>
         </div></details>
       </nav>
@@ -146,6 +146,6 @@
 
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=20261210-arcade-five-games"></script>
 </body>
 </html>
