@@ -1987,3 +1987,115 @@ body{font-weight:500;}
   #app-shell .cradle-dashboard-widget{height:310px;min-height:310px;}
   #app-shell .cradle-dashboard-widget img{min-height:220px;}
 }
+
+/* ---------------------------------------------------------
+   ASTRA NØVA — Formula Vault expansion & GOD Exam Tracker
+   Warm parchment surface, transparent diagrams and accessible hover details.
+--------------------------------------------------------- */
+#app-shell .vault-intro{display:flex;justify-content:space-between;gap:24px;align-items:center;margin:0 0 16px;padding:23px;background:linear-gradient(125deg,#1b2b3d,#24364a 68%,#3b3b3a);}
+#app-shell .vault-intro h2{font-size:clamp(19px,2.2vw,27px);color:#f1e6ce;margin:6px 0 8px;letter-spacing:-.035em;}
+#app-shell .vault-intro p{max-width:720px;color:#c3c9ce;line-height:1.7;margin:0;font-size:12px;}
+#app-shell .vault-intro-stats{display:grid;grid-template-columns:auto auto;column-gap:9px;align-items:baseline;min-width:155px;}
+#app-shell .vault-intro-stats b{font:700 25px 'DM Mono',monospace;color:#dfc17c;}
+#app-shell .vault-intro-stats span{font:700 8px 'DM Mono',monospace;color:#c2c7ce;letter-spacing:.08em;}
+#app-shell .formula-card{align-items:flex-start;}
+#app-shell .formula-card-main{flex:1;min-width:0;}
+#app-shell .geo-disclosure{margin-top:10px;border:1px solid #d7c8a9;border-radius:9px;background:#F5EEDC;overflow:hidden;}
+#app-shell .geo-disclosure>summary{padding:9px 11px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;color:#6f5931;font:700 9px 'DM Mono',monospace;letter-spacing:.09em;}
+#app-shell .geo-disclosure>summary::-webkit-details-marker{display:none;}
+#app-shell .geo-disclosure>summary span{font-size:13px;}
+#app-shell .geo-disclosure[open]>summary{border-bottom:1px solid #d7c8a9;}
+#app-shell .geo-panel{padding:12px 14px 14px;}
+#app-shell .geo-panel h4{margin:0 0 5px;color:#17283a;font-size:13px;}
+#app-shell .geo-panel p{margin:0 0 8px;color:#586574;font-size:10px;line-height:1.65;}
+#app-shell .geo-svg{display:block;width:min(100%,460px);height:auto;margin:8px auto 12px;overflow:visible;background:transparent;}
+#app-shell .geo-svg text{font:700 12px 'DM Mono',monospace;fill:#27364a;text-anchor:middle;dominant-baseline:middle;pointer-events:none;}
+#app-shell .geo-svg .geo-caption{font:700 10px 'Manrope',sans-serif;fill:#526274;}
+#app-shell .geo-svg .geo-small{font:600 9px 'Manrope',sans-serif;fill:#66717e;}
+#app-shell .geo-part{cursor:help;outline:none;}
+#app-shell .geo-part rect,#app-shell .geo-part path{transition:stroke .15s ease,stroke-width .15s ease;}
+#app-shell .geo-part:hover rect,#app-shell .geo-part:hover path,#app-shell .geo-part:focus rect,#app-shell .geo-part:focus path{stroke:#A77A32;stroke-width:3;}
+#app-shell .geo-part-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+#app-shell .geo-part-notes span{display:block;padding:8px;border-radius:7px;background:#EDE3D0;color:#566171;font-size:9px;line-height:1.5;}
+#app-shell .geo-part-notes b{color:#735A2C;margin-right:5px;}
+#app-shell .vault-guides-heading{display:flex;justify-content:space-between;align-items:center;margin:18px 0 9px;padding-top:13px;border-top:1px solid #d9cfbf;color:#47586b;font:800 9px 'DM Mono',monospace;letter-spacing:.11em;}
+#app-shell .vault-guides-heading span{font-weight:600;color:#8b7856;}
+#app-shell .vault-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+#app-shell .vault-guide-card{min-width:0;border:1px solid #d7ccb9;border-radius:10px;background:#F7F0E3;overflow:hidden;}
+#app-shell .vault-guide-card>summary{display:flex;align-items:center;gap:10px;padding:12px;cursor:pointer;list-style:none;min-height:63px;}
+#app-shell .vault-guide-card>summary::-webkit-details-marker{display:none;}
+#app-shell .vault-guide-index{width:27px;height:27px;flex:0 0 27px;border-radius:8px;background:#263b52;color:#E4C77E;display:grid;place-items:center;font:700 10px 'DM Mono',monospace;}
+#app-shell .vault-guide-title{min-width:0;flex:1;display:grid;gap:4px;}
+#app-shell .vault-guide-title b{font-size:11px;color:#1e2d40;line-height:1.35;}
+#app-shell .vault-guide-title small{font-size:9px;color:#6d7883;line-height:1.4;}
+#app-shell .vault-guide-open{font:700 8px 'DM Mono',monospace;color:#876a35;white-space:nowrap;}
+#app-shell .vault-guide-card[open]>summary{background:#EFE5D3;border-bottom:1px solid #d7ccb9;}
+#app-shell .vault-guide-content{padding:13px 14px 15px;color:#4f5b69;}
+#app-shell .vault-guide-section{margin:0 0 14px;}
+#app-shell .vault-guide-section:last-child{margin-bottom:0;}
+#app-shell .vault-guide-section h4{font-size:11px;color:#1d2c3e;margin:0 0 7px;}
+#app-shell .vault-guide-section p,#app-shell .vault-guide-section li{font-size:10px;line-height:1.7;color:#566271;}
+#app-shell .vault-guide-section p{margin:5px 0 8px;}
+#app-shell .vault-guide-section ul,#app-shell .vault-guide-section ol{padding-left:19px;margin:6px 0 0;}
+#app-shell .vault-guide-section li{padding:2px 0;}
+#app-shell .vault-equation{padding:9px 11px;margin:8px 0;border-left:3px solid #B99652;background:#EDE3D0;color:#243b53;font:700 11px 'DM Mono',monospace;line-height:1.6;overflow-wrap:anywhere;}
+#app-shell .vault-example,#app-shell .vault-note{padding:9px 11px;background:#E9E8D9;border-radius:7px;color:#52604e;font-size:10px;line-height:1.65;}
+#app-shell .vault-example p{margin:4px 0 0;}
+#app-shell .cycle-flow{display:flex;align-items:stretch;gap:6px;margin:5px 0 14px;overflow-x:auto;padding:4px 1px 9px;}
+#app-shell .cycle-step{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;flex:1 0 84px;min-height:74px;padding:8px;background:#EDE4D2;border:1px solid #d6c8ac;border-radius:9px;text-align:center;}
+#app-shell .cycle-step b{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#263b52;color:#e4c77e;font:700 9px 'DM Mono',monospace;}
+#app-shell .cycle-step span{font-size:9px;line-height:1.4;color:#34465a;font-weight:700;}
+#app-shell .cycle-arrow{align-self:center;color:#9B7D43;font-weight:800;}
+#app-shell .vault-table-wrap{margin:10px 0 14px;border-radius:8px;}
+#app-shell .vault-table{min-width:480px;background:#F6EFDF;}
+#app-shell .vault-table th{background:#263b52;color:#ead6a4;font:700 9px 'DM Mono',monospace;letter-spacing:.07em;}
+#app-shell .vault-table td{color:#536070;font-size:9px;line-height:1.5;white-space:normal;}
+#app-shell .cell-atlas-svg{display:block;width:100%;height:auto;max-height:260px;margin:0 auto 8px;overflow:visible;background:transparent;}
+#app-shell .cell-atlas-svg .cell-title{font:800 12px 'Manrope',sans-serif;letter-spacing:.12em;fill:#536174;}
+#app-shell .cell-atlas-svg [title]{cursor:help;}
+#app-shell .shared-exam-tracker{margin-top:16px;}
+#app-shell .god-exam-publisher{margin:8px 0 16px;padding:15px;border:1px solid #d8c9a9;border-radius:11px;background:#F5EEDC;}
+#app-shell .god-exam-publisher h3{font-size:15px;color:#192b40;margin:3px 0 0;}
+#app-shell .class-exam-list{display:grid;gap:8px;}
+#app-shell .class-exam-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid #d7ccbb;border-radius:9px;background:#F7F1E5;}
+#app-shell .class-exam-main{display:grid;gap:4px;min-width:0;}
+#app-shell .class-exam-main>b{color:#1e2d40;font-size:12px;}
+#app-shell .class-exam-main>span:not(.class-exam-class){color:#5c6876;font-size:10px;}
+#app-shell .class-exam-main>small{color:#7a838c;font-size:9px;}
+#app-shell .class-exam-class{font:700 8px 'DM Mono',monospace;color:#8c6c34;letter-spacing:.1em;}
+#app-shell .class-exam-score{display:grid;grid-template-columns:minmax(90px,130px) auto;align-items:end;gap:5px 8px;flex:0 0 auto;}
+#app-shell .class-exam-score label{display:grid;gap:4px;color:#6c7782;font:700 8px 'DM Mono',monospace;}
+#app-shell .class-exam-score .control{height:34px;padding:6px 8px;background:#fffaf0;color:#1d2d40;}
+#app-shell .class-exam-private{grid-column:1/-1;color:#72806c;font-size:8px;text-align:right;}
+@media(max-width:760px){
+  #app-shell .vault-guide-grid{grid-template-columns:1fr;}
+  #app-shell .vault-intro{align-items:flex-start;flex-direction:column;}
+  #app-shell .vault-intro-stats{grid-template-columns:auto auto;}
+  #app-shell .cell-atlas-svg{max-height:none;}
+  #app-shell .class-exam-row{align-items:flex-start;flex-direction:column;}
+  #app-shell .class-exam-score{width:100%;grid-template-columns:minmax(0,1fr) auto;}
+  #app-shell .geo-part-notes{grid-template-columns:1fr;}
+}
+#app-shell .atomic-models-svg{display:block;width:100%;height:auto;max-height:210px;margin:0 auto 10px;background:transparent;}
+#app-shell .atomic-caption{font:800 11px 'Manrope',sans-serif;letter-spacing:.1em;fill:#27394d;}
+#app-shell .atomic-subcaption{font:600 9px 'Manrope',sans-serif;fill:#6a7580;}
+#app-shell .atomic-minus{font:800 10px 'Manrope',sans-serif;fill:#f6f0e6;text-anchor:middle;}
+#app-shell .atomic-electron{cursor:help;}
+/* EXAM MODE hides the full arcade and communication surfaces as well as quick-launch shortcuts. */
+#app-shell.homework-mode .nav-group[data-group="ARCADE"],
+#app-shell.homework-mode .nav-group[data-group="FUN"],
+#app-shell.homework-mode .nav-link[data-page="groupchat"],
+#app-shell.homework-mode .nav-link[data-page="messages"],
+#app-shell.homework-mode .nav-link[data-page="games"],
+#app-shell.homework-mode .nav-link[data-page="album"],
+#app-shell.homework-mode .nav-link[data-page="announcements"],
+#app-shell.homework-mode .nav-link[data-page="dailylogs"],
+#app-shell.homework-mode .nav-link[data-page="vortex"],
+#app-shell.homework-mode .nav-link[data-page="settings"]{display:none!important;}
+#app-shell.homework-mode .nav-link[data-page="identity"],
+#app-shell.homework-mode .nav-link[data-page="reports"],
+#app-shell.homework-mode .top-actions [data-page="announcements"]{display:none!important;}
+
+#app-shell .cell-labels{font:600 8px 'Manrope',sans-serif;fill:#536174;pointer-events:none;}
+#app-shell .vault-equation{white-space:pre-line;}
+#app-shell .cell-atlas-svg rect,#app-shell .cell-atlas-svg circle,#app-shell .cell-atlas-svg ellipse,#app-shell .cell-atlas-svg path{cursor:help;}

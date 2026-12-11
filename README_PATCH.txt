@@ -26,7 +26,7 @@ ASTRA NØVA — WORKSPACE & ARCADE UPDATE
 =====================================
 
 Included in this update:
-- Reversible, per-account Homework Mode with a focused set of study tools.
+- Reversible, per-account EXAM MODE with a focused set of study tools.
 - Blood group, mother tongue and religion profile fields now save using the returned Supabase profile row; missing-column migration is included separately.
 - Class chat now refreshes only its message list (instead of rebuilding the full composer on a 2-second poll), uses a 10-second message-only fallback, and only shows mention suggestions after the user types @.
 - Press ENTER in the class chat composer to send.
@@ -49,3 +49,23 @@ FOLLOW-UP UPDATE — NEWTON'S CRADLE + ARCADE ALBUM
 - Increased the Newton's Cradle dashboard tile and GIF display area for a substantially larger animation.
 - Added an Albums card directly to the Arcade page, opening the existing private Album workspace.
 - Kept the existing Arcade dropdown Album entry and all authentication files unchanged.
+
+
+FOLLOW-UP UPDATE — FORMULA VAULT + EXAM TRACKER
+================================================
+
+- Added detailed built-in Mathematics, Physics, Chemistry and Biology reference material.
+- Expanded square/cube shortcuts, Newton's laws, kinematics and derivations, energy/work/power, atomic models and laws, biological cycles, organelles, cell comparisons, classification and levels of organisation.
+- Mathematical identity cards include an expandable Geometric Approach panel; each SVG component has a hover/focus description. Biology cell illustrations use transparent SVG backgrounds to blend with the parchment surface.
+- Renamed the visible mode to EXAM MODE. The existing saved Homework Mode preference is read once for backward compatibility.
+- Added the GOD_3713-only class exam schedule publisher with individual date entry and CSV import. Published schedules appear for the target class in the Academic Tracker, dashboard upcoming items, calendar and H.E.L.I.X.
+- Each user, including GOD_3713, can record marks privately for published exams. Supabase RLS prevents users from reading or changing another user's marks; only GOD_3713 can publish/edit/delete class schedules.
+
+REQUIRED DATABASE STEP
+----------------------
+Run ASTRA_EXAM_TRACKER_MIGRATION.sql in the same Supabase project configured in config.js. It creates class_exam_schedules and class_exam_results, the is_god() helper and the required RLS policies. The migration is additive and does not alter authentication or existing exam records.
+
+CSV UPLOAD
+----------
+Use ASTRA_EXAM_SCHEDULE_TEMPLATE.csv. Required headers: class_name,exam_title,subject_name,exam_date,max_marks,notes. One exam per row; class_name currently accepts 9A, 9B or 10A. Dates accept YYYY-MM-DD or DD/MM/YYYY.
+
