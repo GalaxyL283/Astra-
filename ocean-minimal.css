@@ -2543,3 +2543,30 @@ body{font-weight:500;}
 @media(max-width:700px){#app-shell .dashboard-geometry-promo{grid-template-columns:64px minmax(0,1fr);padding:13px;gap:11px}#app-shell .dashboard-geometry-icon{width:58px;height:58px}#app-shell .dashboard-geometry-icon svg{width:53px;height:53px}#app-shell .dashboard-geometry-copy h3{font-size:19px}#app-shell .dashboard-geometry-copy p{font-size:12.5px}#app-shell .dashboard-geometry-promo>.btn{grid-column:1/-1}#app-shell .vault-geometry-launch{grid-template-columns:52px minmax(0,1fr);padding:12px}#app-shell .vault-geometry-launch-icon{width:48px;height:48px}#app-shell .vault-geometry-launch-icon svg{width:40px;height:40px}#app-shell .vault-geometry-launch>.btn{grid-column:1/-1}}
 
 #app-shell .brand img{filter:drop-shadow(0 3px 7px rgba(211,182,109,.22));}
+
+
+/* ASTRA NØVA · Geometry routing recovery + five-part reference library */
+#app-shell .reference-library-tabs{grid-template-columns:repeat(5,minmax(0,1fr));}
+#app-shell .reference-library-tabs .vault-subject-tab{min-width:0;}
+#app-shell .dashboard-reference-buttons{grid-template-columns:repeat(5,minmax(0,1fr));}
+#app-shell .dashboard-reference-buttons button{justify-content:flex-start;}
+#app-shell .geometry-loading-card,#app-shell .geometry-load-error{padding:20px;border:1px solid #d6cebe;background:#f4eddf;color:#1e293b;border-radius:13px;}
+#app-shell .geometry-load-error p{margin:8px 0;color:#475569;line-height:1.6;overflow-wrap:anywhere;}
+#app-shell .geometry-load-error code{font-family:'DM Mono',monospace;background:#e8dfd0;padding:2px 4px;border-radius:4px;}
+#app-shell .cell-exact-reference{display:grid;gap:8px;place-items:center;width:100%;padding:12px;background:#f4eddf;border:1px solid #d6cebe;border-radius:12px;}
+#app-shell .cell-exact-reference img{display:block;width:100%;height:auto;max-width:1100px;border-radius:7px;}
+#app-shell .cell-exact-reference p{margin:0;color:#596474;font-size:12px;line-height:1.5;text-align:center;}
+#app-shell .biology-exact-cycle-poster{margin:14px 0;padding:18px;background:#f4eddf;color:#1e293b;border:1px solid #d6cebe;}
+#app-shell .biology-exact-cycle-poster img{display:block;width:100%;height:auto;border:1px solid #d6cebe;border-radius:10px;background:#efe8d8;}
+#app-shell .biology-exact-cycle-head h3{margin:4px 0;color:#1e293b;font-size:22px;}
+#app-shell .biology-exact-cycle-head p{color:#475569;font-size:14px;line-height:1.6;}
+#app-shell .biology-cycle-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;}
+#app-shell .biology-cycle-shortcuts button{min-height:42px;border:1px solid #cfc2ad;border-radius:8px;background:#fbf7ed;color:#30465a;font:800 11px 'DM Mono',monospace;cursor:pointer;}
+#app-shell .biology-cycle-shortcuts button:hover{background:#e7dcc7;border-color:#a78245;}
+@media(max-width:900px){#app-shell .reference-library-tabs,#app-shell .dashboard-reference-buttons{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:620px){#app-shell .reference-library-tabs,#app-shell .dashboard-reference-buttons{grid-template-columns:repeat(2,minmax(0,1fr));}#app-shell .biology-cycle-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));}}
+#app-shell .cell-atlas-gallery{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;}
+#app-shell .cell-atlas-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;}
+#app-shell .cycle-exact-instruction{margin:0 0 12px;color:#475569;font-size:14px;line-height:1.6;}
+#app-shell .cycle-exact-reference .cycle-stage-picker{margin-top:8px;}
+@media(max-width:620px){#app-shell .cell-atlas-choice-grid{grid-template-columns:1fr;}}
