@@ -1,22 +1,32 @@
-# ASTRA NØVA — Geometry Library Navigation & Loading Fix
+# ASTRA NØVA — Geometry, Formula Calculator and messaging refinement
 
-## Included changes
+## Geometry library
+- The Geometry page is a reference-only page containing 2D and 3D shape posters, vectors and related figures.
+- Poster items are compact widgets: formula/explanation text on the left, a proportioned diagram on the right. Cards and diagrams illuminate on hover.
+- Shape geometry formulas and geometry/mensuration study guides are filtered out of the main Mathematics collection. They appear in the dedicated Geometry page formula index and Geometry study-guide section. Algebraic identities stay in Mathematics.
+- The Geometry page has a separate button that opens the Formula Calculator route.
 
-- Geometry calculator module is available from the repository root as `geometry-calculators.js` and remains in `GEOMETRY/geometry-calculators.js`.
-- The SPA loads and awaits the root Geometry module before rendering the Geometry page. If it cannot load, the page displays a useful missing-asset message and a Retry button.
-- The standalone page `GEOMETRY/calculator.html` also loads the root module.
-- Geometry shape formulas (triangles, quadrilaterals, circles, and 3D solids) are excluded from the main Mathematics formula list; the Geometry page contains the geometry posters and calculators.
-- Quick Launch contains exactly: Focus Timer, Formula Vault, Calculator, ASTRA SCRIPT, Class GC, DM, and Formula Calculator.
-- The Home Reference Library has five destinations: Mathematics, Geometry, Physics, Chemistry, Biology.
-- The Formula Vault subject navigation has the same five destinations; Geometry opens its own page.
-- The exact uploaded plant/animal cell comparison image and exact uploaded four-cycle poster are copied byte-for-byte into `assets/` and used in the Biology reference section. Cycle explanations remain selectable through each cycle's process buttons.
+## Separate Formula Calculator
+- Dedicated in-app route: `?page=formula-calculator`.
+- Workflow: select a 2D/3D shape, choose the quantity, see the formula, enter the dimensions, then view the live answer and optional step-by-step substitution.
+- Includes cm, m and in units, validation, shape preview, and copy-result action.
+
+## Exact Biology poster assets
+- `cell-structure-comparison.webp` and `biogeochemical-cycles.webp` are byte-for-byte copies of the exact two images supplied by the user.
+- Root-relative paths are used in the Formula Vault so they resolve on a GitHub Pages project site, including when a route query is active.
+- Identical copies remain in `assets/` for existing asset references.
+
+## Quick Launch and navigation
+Quick Launch contains exactly seven items: Focus Timer, Formula Vault, Calculator, ASTRA SCRIPT, Class Group Chat, Direct Message and Formula Calculator.
+The reference library has Mathematics, Geometry, Physics, Chemistry and Biology destinations.
+The workspace logo is compact and has no CSS glow/drop-shadow.
+
+## Message unread badges
+- Direct Message unread counts use the existing `direct_messages.read_at` field and mark the selected conversation read when opened.
+- Class Group Chat unread counts are per account and per room, using a browser-local last-seen timestamp. They count new messages from other members since the room was last opened. This does not require a database migration; the marker is per browser/device.
+- Badges are hidden when the unread count is zero.
 
 ## Deployment
+Upload the contents of `Astra--main` to the existing GitHub repository root. Keep the root-level Biology image files, `geometry-calculators.js`, and the complete `GEOMETRY/` folder. No Supabase SQL migration is required for these UI changes.
 
-Upload the **contents** of `Astra--main` to the existing GitHub repository root. Keep the `GEOMETRY/` and `assets/` folders and the root `geometry-calculators.js` file. Do not upload only `index.html` and `app.js`.
-
-No Supabase migration is required.
-
-## Authentication preservation
-
-`config.js`, `set-password.js`, `change-password.js`, and `god-password-manager.js` are byte-for-byte unchanged. `index.html` differs from the previous package only by changing the Geometry script reference to the stable root-level file. No Supabase Edge Function or login form code was changed.
+Authentication files, `config.js`, password-management files and login UI were not modified in this update.
