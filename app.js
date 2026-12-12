@@ -957,6 +957,9 @@
   function isoPoint(x,y,z,scale,cx=240,baseY=186){return {x:cx+(x-y)*scale*.88,y:baseY+(x+y)*scale*.40-z*scale*.86};}
   function cubePartitionPanel(key,data){
     const diff=key==='cube-binomial-difference',a=72,b=36,breaks=[0,a,a+b],colors={'a³':'#d5b56e','a²b':'#e7d9bd','ab²':'#d8b6a9','b³':'#b9c9b0'};
+    // Keep the scale note in the function scope: it is rendered after the
+    // cuboid loop, so declaring it inside the loop caused a ReferenceError.
+    const scaleNote=diff?`Scale model: c = a−b = ${a} units and b = ${b} units; the outer cube edge is a = ${a+b} units. The inner c³ cube is surrounded by seven blocks. The alternating algebraic terms come from inclusion–exclusion, not from adding all shell volumes.`:`a = ${a} model units and b = ${b} model units (a:b = 2:1). This is a proportionally scaled partition of (a+b)³.`;
     const svgParts=[];
     for(let ix=0;ix<2;ix++)for(let iy=0;iy<2;iy++)for(let iz=0;iz<2;iz++){
       const x0=breaks[ix],x1=breaks[ix+1],y0=breaks[iy],y1=breaks[iy+1],z0=breaks[iz],z1=breaks[iz+1];
@@ -967,10 +970,9 @@
       const side=[v(x1,y0,z0),v(x1,y1,z0),v(x1,y1,z1),v(x1,y0,z1)].join(' ');
       const center=isoPoint((x0+x1)/2,(y0+y1)/2,z1,1);
       const desc=diff?`${label} component. Here c = a−b = ${a} model units and b = ${b} model units. The inner c-c-c block is (a−b)³; the surrounding blocks complete the outer cube. The expanded signed terms are obtained by inclusion–exclusion.`:`This cuboid has dimensions ${dx===a?'a':'b'} × ${dy===a?'a':'b'} × ${dz===a?'a':'b'}, so its volume is ${label}. There are ${label==='a³'||label==='b³'?1:3} matching pieces of this type in the full cube.`;
-      const note=diff?`Scale model: c = a−b = ${a} units and b = ${b} units; the outer cube edge is a = ${a+b} units. The inner c³ cube is surrounded by seven blocks. The alternating algebraic terms come from inclusion–exclusion, not from adding all shell volumes.`:`a = ${a} model units and b = ${b} model units (a:b = 2:1). This is a proportionally scaled partition of (a+b)³.`;
       svgParts.push(`<g class="geo-part" data-action="select-geo-part" role="button" tabindex="0" data-geo-label="${label}" data-geo-description="${esc(desc)}" aria-label="${label}: ${esc(desc)}"><title>${esc(desc)}</title><polygon points="${top}" fill="${colors[label]}" stroke="#786443" stroke-width="1.4"/><polygon points="${front}" fill="${colors[label]}" fill-opacity=".82" stroke="#786443" stroke-width="1.4"/><polygon points="${side}" fill="${colors[label]}" fill-opacity=".62" stroke="#786443" stroke-width="1.4"/><text x="${center.x}" y="${center.y-3}" text-anchor="middle" class="cube-block-label">${label}</text></g>`);
     }
-    return `<div class="geo-panel"><h4>${esc(data.title)}</h4><p>${esc(data.caption)}</p><svg class="geo-svg cube-partition-svg" viewBox="0 0 480 285" role="img" aria-label="Proportionally scaled isometric cube partition">${svgParts.join('')}</svg><div class="geo-scale-note">${note}</div><div class="geo-selected-explanation" aria-live="polite">Select one of the coloured cuboids to inspect its dimensions and volume.</div></div>`;
+    return `<div class="geo-panel"><h4>${esc(data.title)}</h4><p>${esc(data.caption)}</p><svg class="geo-svg cube-partition-svg" viewBox="0 0 480 285" role="img" aria-label="Proportionally scaled isometric cube partition">${svgParts.join('')}</svg><div class="geo-scale-note">${esc(scaleNote)}</div><div class="geo-selected-explanation" aria-live="polite">Select one of the coloured cuboids to inspect its dimensions and volume.</div></div>`;
   }
   function scaledCubePairPanel(key,data){
     const isSum=key==='sum-cubes-factor';
