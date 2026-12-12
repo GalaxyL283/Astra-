@@ -2612,3 +2612,43 @@ body{font-weight:500;}
 #app-shell .page-content .vault-guide-title b{font-size:19px}
 #app-shell .page-content .vault-guide-section h4{font-size:20px}
 #app-shell .page-content .vault-guide-section p,#app-shell .page-content .vault-guide-section li{font-size:17px;line-height:1.82}
+
+/* ASTRA study vault: compact two-up formula cards with comfortable expanded reading */
+#app-shell .formula-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+#app-shell .formula-card-grid>.formula-card{min-width:0;min-height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:17px 18px;border:1px solid #D6CEBE;border-radius:13px;background:#FBF7ED;box-shadow:0 4px 14px rgba(27,41,55,.045);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+#app-shell .formula-card-grid>.formula-card:hover{transform:translateY(-2px);border-color:#B99A62;box-shadow:0 9px 22px rgba(27,41,55,.11)}
+#app-shell .formula-card-grid .formula-card-main{width:100%}
+#app-shell .formula-card-grid .formula-card-title-row>b{font-size:17px;line-height:1.4;color:#1E293B}
+#app-shell .formula-card-grid .formula-expression{font-size:clamp(17px,1.5vw,21px);line-height:1.55;color:#24384C;overflow-wrap:anywhere}
+#app-shell .formula-card-grid .formula-card-main>small{font-size:14px;line-height:1.7;color:#526176}
+#app-shell .formula-card-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:12px}
+#app-shell .formula-expand-btn{font-size:12px;padding:7px 10px;border:1px solid #D6CEBE;border-radius:8px;color:#526176;background:#F2EADB}
+#app-shell .formula-expand-btn:hover{background:#E8D9BC;color:#1E293B;border-color:#B99A62}
+#modal-root:empty{display:none}
+#modal-root:not(:empty){position:relative;z-index:10000}
+#modal-root .modal-backdrop{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:clamp(10px,3vw,28px);background:rgba(8,17,29,.78);backdrop-filter:blur(7px)}
+#modal-root .modal-card{width:min(780px,calc(100vw - 24px));max-height:min(90vh,900px);overflow:auto;padding:clamp(20px,3vw,34px);border:1px solid #D6CEBE;border-radius:18px;background:#EFE8D8;color:#1E293B;box-shadow:0 26px 90px rgba(0,0,0,.48)}
+#modal-root .formula-expanded-dialog{width:min(1100px,calc(100vw - 24px));max-height:94vh;padding:clamp(20px,4vw,48px)}
+#modal-root .formula-expanded-head,#modal-root .cycle-process-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+#modal-root .formula-expanded-dialog .formula-card-main{width:100%}
+#modal-root .formula-expanded-dialog .formula-card-title-row>b{font-size:clamp(24px,3.1vw,38px);color:#1E293B}
+#modal-root .formula-expanded-dialog .formula-expression{font-size:clamp(25px,3vw,38px);line-height:1.5;color:#24384C;margin:18px 0}
+#modal-root .formula-expanded-dialog .formula-card-main>small{font-size:clamp(17px,1.5vw,20px);line-height:1.8;color:#475569}
+#modal-root .cycle-process-dialog h2{font-size:clamp(25px,3vw,36px);line-height:1.25;margin:8px 0 14px;color:#1E293B}
+#modal-root .cycle-process-dialog>p{font-size:clamp(17px,1.6vw,21px);line-height:1.85;color:#334155}
+#modal-root .cycle-process-note{margin:18px 0;padding:13px 15px;border-left:4px solid #A98248;border-radius:8px;background:#E7DCC7;color:#526176;font-size:14px;line-height:1.7}
+#app-shell .atomic-plus{font:900 15px 'Manrope',sans-serif;fill:#A98248;paint-order:stroke;stroke:#F7EFDF;stroke-width:2px}
+#app-shell .atomic-nucleus-label{font:900 10px 'Manrope',sans-serif;fill:#FFF8EA}
+#app-shell .atomic-orbit{transform-box:view-box}
+#app-shell .atomic-model-part{cursor:pointer;outline:none;transition:filter .2s ease}
+#app-shell .atomic-model-part:hover{filter:drop-shadow(0 0 6px rgba(184,143,70,.65))}
+#app-shell .cycle-process-dialog{width:min(650px,calc(100vw - 24px))}
+@media(max-width:760px){
+  #app-shell .formula-card-grid{grid-template-columns:1fr}
+  #app-shell .formula-card-grid>.formula-card{padding:15px}
+}
+#app-shell .formula-card-grid>.formula-card{cursor:zoom-in}
+#app-shell .formula-card-grid>.formula-card:focus-within{outline:2px solid #A98248;outline-offset:2px}
+#app-shell .cycle-image-hotspot{cursor:pointer}
+#app-shell .cycle-image-hotspot:hover{filter:drop-shadow(0 0 8px rgba(169,130,72,.85));transform:translate(-50%,-50%) scale(1.12)}
+#app-shell .cycle-image-hotspot.active{box-shadow:0 0 0 4px rgba(169,130,72,.24)}
