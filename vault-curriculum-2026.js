@@ -290,6 +290,7 @@
     water:[
       {key:'solar',label:'Solar energy',detail:'Sunlight supplies energy that drives evaporation from surface water and helps power the water cycle.'},
       {key:'evaporation',label:'Evaporation',detail:'Liquid water gains energy and changes into water vapour. Evaporation occurs from oceans, lakes, rivers and wet soil.'},
+      {key:'transpiration',label:'Transpiration',detail:'Water is absorbed by plant roots, moves through vascular tissues and leaves mainly as water vapour through stomata. This transfers water from vegetation to the atmosphere.'},
       {key:'condensation',label:'Condensation',detail:'Rising moist air cools. Water vapour condenses on tiny particles into cloud droplets or ice crystals.'},
       {key:'precipitation',label:'Precipitation',detail:'When droplets or ice crystals grow large enough, water returns to Earth as rain, snow, sleet or hail.'},
       {key:'runoff',label:'Runoff',detail:'Some precipitation flows over the land surface into streams, rivers, lakes and oceans.'},
@@ -301,7 +302,8 @@
       {key:'respiration',label:'Respiration',detail:'Organisms release carbon dioxide as they break down organic molecules to transfer energy to ATP.'},
       {key:'decomposition',label:'Decomposition',detail:'Decomposers break down dead organisms and wastes. Carbon returns to soil, water and the atmosphere.'},
       {key:'ocean',label:'Ocean exchange',detail:'Carbon dioxide dissolves into surface water and can also move back from water to the atmosphere. The ocean is a major carbon store.'},
-      {key:'storage',label:'Long-term storage',detail:'Some carbon is buried in sediments and stored over geological time. Combustion of fossil fuels transfers some stored carbon back to the atmosphere.'}
+      {key:'storage',label:'Long-term storage',detail:'Some carbon is buried in sediments and stored over geological time as fossil fuels and carbonate rocks. Combustion can transfer some stored carbon back to the atmosphere.'},
+      {key:'combustion',label:'Combustion',detail:'Burning fossil fuels or biomass oxidises carbon-rich material and releases carbon dioxide into the atmosphere. The uploaded diagram shows this transfer at the factory and the fossil-fuel store.'}
     ],
     nitrogen:[
       {key:'fixation',label:'Nitrogen fixation',detail:'Certain bacteria and lightning convert atmospheric nitrogen (N₂) into ammonia or related nitrogen compounds that can enter ecosystems.'},

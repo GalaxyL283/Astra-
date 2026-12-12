@@ -68,3 +68,120 @@
 #app-shell .geometry-reference-note p{margin:5px 0 0}
 @media(max-width:900px){#app-shell .geometry-poster-grid{grid-template-columns:repeat(2,minmax(0,1fr));}#app-shell .geometry-calculator-grid{grid-template-columns:1fr;}}
 @media(max-width:620px){#app-shell .geometry-hero{padding:20px;}.geometry-compass-icon{flex-basis:80px;width:80px;height:80px;}#app-shell .geometry-compass-icon svg{width:68px;height:68px;}#app-shell .geometry-overview{grid-template-columns:1fr;}#app-shell .geometry-poster-grid{grid-template-columns:1fr;}#app-shell #geometry-fields,#app-shell #geometry-results{grid-template-columns:1fr;}#app-shell .geometry-calculator-toolbar{grid-template-columns:1fr 110px;}#app-shell .geometry-poster-art{min-height:180px;}}
+
+/* ASTRA NØVA · exact uploaded biology diagrams and separate reference tools */
+#app-shell .biology-exact-cycle-poster{margin:16px 0;padding:20px;background:#F4EDDF;color:#1E293B;border:1px solid #D6CEBE;border-radius:16px}
+#app-shell .biology-exact-cycle-head h3{margin:6px 0;color:#1E293B;font:700 25px 'Space Grotesk',sans-serif}
+#app-shell .biology-exact-cycle-head p{margin:0 0 16px;color:#475569;font-size:16px;line-height:1.65}
+#app-shell .biology-cycle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#app-shell .cycle-interactive{min-width:0;overflow:hidden;padding:15px;border:1px solid #D6CEBE;border-radius:14px;background:#FBF7ED;color:#1E293B;box-shadow:0 5px 16px rgba(40,48,58,.06)}
+#app-shell .cycle-card-head{margin-bottom:10px}
+#app-shell .cycle-card-head h3{margin:4px 0;color:#1E293B;font:700 21px 'Space Grotesk',sans-serif}
+#app-shell .cycle-card-head p{margin:0;color:#526174;font-size:14px;line-height:1.5}
+#app-shell .cycle-image-stage{position:relative;isolation:isolate;width:100%;overflow:hidden;border:1px solid #D6CEBE;border-radius:10px;background:#EFE8D8;line-height:0}
+#app-shell .cycle-image-stage>img{display:block;width:100%;height:auto;object-fit:contain}
+#app-shell .cycle-image-hotspots{position:absolute;inset:0}
+#app-shell .cycle-image-hotspot{position:absolute;z-index:2;display:grid;place-items:center;width:31px;height:31px;padding:0;transform:translate(-50%,-50%);border:2px solid #F7F0E3;border-radius:50%;background:#1E293B;color:#EFE8D8;box-shadow:0 2px 9px rgba(15,23,42,.3);cursor:pointer;transition:transform .16s ease,background .16s ease,color .16s ease,box-shadow .16s ease}
+#app-shell .cycle-image-hotspot span{font:800 10px 'DM Mono',monospace;line-height:1}
+#app-shell .cycle-image-hotspot:hover,#app-shell .cycle-image-hotspot:focus-visible,#app-shell .cycle-image-hotspot.active{background:#D9C79F;color:#1E293B;transform:translate(-50%,-50%) scale(1.18);box-shadow:0 0 0 5px rgba(167,130,69,.22),0 4px 12px rgba(15,23,42,.2);outline:none}
+#app-shell .cycle-explanation{min-height:82px;margin-top:11px;padding:12px 13px;border:1px solid #DED2BF;border-radius:9px;background:#F2EBDD;color:#1E293B}
+#app-shell .cycle-explanation:empty{display:none}
+#app-shell .cycle-explanation-prompt{color:#6F6A5F;font-size:13px;line-height:1.55}
+#app-shell .cycle-explanation>b{display:block;margin-bottom:5px;color:#806439;font:800 13px 'DM Mono',monospace;letter-spacing:.04em}
+#app-shell .cycle-explanation p{margin:0;color:#35465A;font-size:14px;line-height:1.65}
+#app-shell .cycle-card-note{margin:9px 2px 0;color:#687384;font-size:12px;line-height:1.5}
+
+#app-shell .cell-atlas-gallery{display:block}
+#app-shell .cell-atlas-image-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:start;width:100%}
+#app-shell .cell-atlas-image-grid.single{grid-template-columns:minmax(0,1fr)}
+#app-shell .cell-exact-reference{min-width:0;margin:0;padding:13px;border:1px solid #D6CEBE;border-radius:14px;background:#F4EDDF;color:#1E293B;box-shadow:0 5px 16px rgba(40,48,58,.05)}
+#app-shell .cell-exact-title{margin:0 0 9px;color:#31445B;font:800 13px 'DM Mono',monospace;letter-spacing:.12em;text-align:center}
+#app-shell .cell-exact-reference .cell-image-stage{position:relative;isolation:isolate;width:100%;overflow:hidden;border:1px solid #D6CEBE;border-radius:10px;background:#EFE8D8;line-height:0}
+#app-shell .cell-exact-reference .cell-image-stage>img{display:block;width:100%;height:auto;object-fit:contain}
+#app-shell .cell-image-hotspots{position:absolute;inset:0}
+#app-shell .cell-image-hotspot{position:absolute;z-index:2;display:grid;place-items:center;width:29px;height:29px;padding:0;transform:translate(-50%,-50%);border:2px solid #F9F4E8;border-radius:50%;background:rgba(30,41,59,.8);box-shadow:0 2px 7px rgba(30,41,59,.25);cursor:pointer;transition:transform .16s ease,background .16s ease,box-shadow .16s ease}
+#app-shell .cell-image-hotspot span{width:8px;height:8px;border-radius:50%;background:#D9C79F;box-shadow:0 0 0 2px rgba(239,232,216,.6)}
+#app-shell .cell-image-hotspot:hover,#app-shell .cell-image-hotspot:focus-visible{background:#D9C79F;transform:translate(-50%,-50%) scale(1.28);box-shadow:0 0 0 5px rgba(167,130,69,.22),0 4px 12px rgba(30,41,59,.22);outline:none}
+#app-shell .cell-image-hotspot:hover span,#app-shell .cell-image-hotspot:focus-visible span{background:#1E293B;box-shadow:0 0 0 2px #1E293B}
+#app-shell .cell-exact-reference figcaption{margin:9px 2px 0;color:#5D6978;font-size:12.5px;line-height:1.55}
+#app-shell .cell-atlas-exam-note{margin-bottom:12px}
+
+/* Geometry is a reference page; numerical work lives on its separate Formula Calculator page. */
+#app-shell .geometry-hero{align-items:flex-start;padding:30px 34px}
+#app-shell .geometry-hero-copy{max-width:900px}
+#app-shell .geometry-hero h1{font-size:clamp(36px,4.2vw,52px)}
+#app-shell .geometry-hero p{font-size:17px}
+#app-shell .geometry-compass-icon{display:none!important}
+#app-shell .geometry-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app-shell .geometry-overview-card b{font-size:12px}
+#app-shell .geometry-overview-card span{font-size:16px}
+#app-shell .geometry-section-head h3{font-size:25px}
+#app-shell .geometry-section-head p{font-size:16px}
+#app-shell .geometry-poster-grid{gap:14px}
+#app-shell .geometry-poster-card{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+#app-shell .geometry-poster-card:hover{transform:translateY(-2px);border-color:#B99A65;box-shadow:0 9px 22px rgba(35,45,58,.11)}
+#app-shell .geometry-poster-art{min-height:190px}
+#app-shell .geometry-diagram-svg{max-width:360px;font-size:14px}
+#app-shell .geometry-poster-copy h4{font-size:18px}
+#app-shell .geometry-poster-copy p{font:600 14px/1.6 'DM Mono',monospace}
+#app-shell .geometry-open-calculator{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:22px 24px;border:1px solid #D6CEBE;border-radius:15px;background:#F4EDDF;color:#1E293B}
+#app-shell .geometry-open-calculator h2{margin:5px 0;font:700 24px 'Space Grotesk',sans-serif;color:#1E293B}
+#app-shell .geometry-open-calculator p{margin:0;color:#526174;font-size:15px;line-height:1.6}
+#app-shell .geometry-calculator-page{display:grid;gap:18px;color:#EFE8D8;font-family:Manrope,'Segoe UI',sans-serif}
+#app-shell .geometry-calculator-intro{padding:26px 30px;border:1px solid rgba(214,206,190,.24);border-radius:16px;background:#172638;color:#EFE8D8}
+#app-shell .geometry-calculator-intro h1{margin:6px 0;font:800 clamp(31px,4vw,43px) 'Space Grotesk',sans-serif;letter-spacing:-.04em;color:#EFE8D8}
+#app-shell .geometry-calculator-intro p{max-width:850px;margin:0;color:#E1D7C5;font-size:16px;line-height:1.7}
+#app-shell .geometry-calculator-intro-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#app-shell .geometry-calculator-intro-meta span{padding:6px 10px;border:1px solid rgba(217,199,159,.4);border-radius:99px;color:#EFE8D8;font:800 10px 'DM Mono',monospace;letter-spacing:.08em}
+#app-shell .geometry-calculator-page .geometry-calculator-panel{padding:clamp(18px,2.6vw,30px);background:linear-gradient(145deg,#F7F0E4,#EFE8D8);color:#1E293B;border:1px solid #D6CEBE;box-shadow:0 13px 28px rgba(0,0,0,.13)}
+#app-shell .geometry-calculator-page .geometry-calculator-heading h2{font-size:clamp(24px,3vw,31px)}
+#app-shell .geometry-calculator-page .geometry-calculator-heading p{font-size:16px}
+#app-shell .geometry-calculator-toolbar-three{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(110px,.45fr)}
+#app-shell .geometry-calculator-page .geometry-calculator-toolbar label{font-size:14px;color:#344256}
+#app-shell .geometry-calculator-page .geometry-calculator-toolbar label>span{font-size:11px}
+#app-shell .geometry-calculator-page .geometry-calculator-toolbar select{min-height:49px;background:#EFE8D8;color:#1E293B;border:1px solid #CFC2AD;font-size:16px}
+#app-shell .geometry-formula-preview{display:grid;gap:5px;margin:14px 0 17px;padding:15px 17px;border:1px solid #CDBB9D;border-left:4px solid #A78245;border-radius:10px;background:#E9DEC9;color:#1E293B}
+#app-shell .geometry-formula-label{color:#806439;font:800 10px 'DM Mono',monospace;letter-spacing:.12em}
+#app-shell .geometry-formula-preview strong{color:#1E293B;font:700 clamp(20px,2.4vw,26px) 'DM Mono',monospace;overflow-wrap:anywhere}
+#app-shell .geometry-formula-preview small{color:#596474;font-size:13px}
+#app-shell .geometry-calculator-page .geometry-input-panel h3,#app-shell .geometry-calculator-page .geometry-model-panel h3,#app-shell .geometry-calculator-page .geometry-results-heading h3{font-size:14px;color:#33465D}
+#app-shell .geometry-calculator-page .geometry-input-field{font-size:14px;color:#344256}
+#app-shell .geometry-calculator-page .geometry-input-wrap{background:#EFE8D8;border-color:#CFC2AD}
+#app-shell .geometry-calculator-page .geometry-input-wrap input{background:#EFE8D8;color:#1E293B;font-size:17px;font-weight:700}
+#app-shell .geometry-calculator-page .geometry-input-wrap input::placeholder{color:#9B896B;opacity:1}
+#app-shell .geometry-calculator-page .geometry-input-wrap input:focus{background:#F8F2E7}
+#app-shell .geometry-calculator-page .geometry-model-panel #geometry-live-diagram{background:#EFE8D8;min-height:240px}
+#app-shell .geometry-calculator-page .geometry-results-panel{background:#F8F2E7;color:#1E293B}
+#app-shell .geometry-calculator-page #geometry-results{grid-template-columns:minmax(0,1fr)}
+#app-shell .geometry-calculator-page .geometry-result-card{background:#EFE8D8;color:#1E293B;border-color:#D6CEBE;padding:17px}
+#app-shell .geometry-calculator-page .geometry-result-top{font-size:14px;color:#475569}
+#app-shell .geometry-calculator-page .geometry-result-top b{color:#1E293B;font:800 24px 'Space Grotesk',sans-serif}
+#app-shell .geometry-calculator-page .geometry-result-formula{background:#E4D8C4;color:#1E293B;font-size:15px}
+#app-shell .geometry-calculator-page .geometry-substitution summary{font-size:11px}
+#app-shell .geometry-calculator-page .geometry-substitution p{font-size:13.5px;color:#475569}
+#app-shell .geometry-calculator-page .geometry-substitution>b{color:#1E293B}
+#app-shell .geometry-calculator-page .geometry-copy-result{font-size:11px}
+#app-shell .geometry-calculator-page .geometry-calculator-note{font-size:14px;color:#596474}
+@media(max-width:900px){#app-shell .biology-cycle-grid{grid-template-columns:1fr}#app-shell .geometry-calculator-toolbar-three{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){#app-shell .cell-atlas-image-grid{grid-template-columns:1fr}#app-shell .geometry-open-calculator{align-items:flex-start;flex-direction:column}#app-shell .geometry-calculator-toolbar-three{grid-template-columns:1fr}#app-shell .cycle-image-hotspot{width:28px;height:28px}}
+
+
+/* ASTRA NØVA · Calculator field correction and cream control surfaces */
+#app-shell .geometry-calculator-page .geometry-input-field{min-width:0;gap:8px;font-size:16px!important;color:#27394F!important;line-height:1.45}
+#app-shell .geometry-calculator-page .geometry-input-field>span{font-size:16px!important;color:#27394F!important;font-weight:800}
+#app-shell .geometry-calculator-page .geometry-input-wrap{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:stretch!important;min-width:0;width:100%;overflow:hidden;border:1px solid #C7B795!important;border-radius:11px!important;background:#E8DCC5!important;box-shadow:inset 0 1px 2px rgba(72,55,30,.06)}
+#app-shell .geometry-calculator-page .geometry-input-wrap input{display:block!important;min-width:0!important;width:100%!important;min-height:52px!important;padding:12px 14px!important;border:0!important;border-radius:0!important;background:#E8DCC5!important;color:#25384F!important;-webkit-text-fill-color:#25384F!important;font:700 19px Manrope,'Segoe UI',sans-serif!important;box-shadow:none!important;outline:none!important}
+#app-shell .geometry-calculator-page .geometry-input-wrap input::placeholder{color:#9B896B!important;opacity:1!important;-webkit-text-fill-color:#9B896B!important}
+#app-shell .geometry-calculator-page .geometry-input-wrap input:focus{background:#F4EBDD!important;box-shadow:inset 0 0 0 2px #A78245!important}
+#app-shell .geometry-calculator-page .geometry-input-wrap small{display:flex!important;align-items:center;justify-content:center;min-width:76px;padding:0 12px!important;border-left:1px solid #C7B795;background:#D9C8A9!important;color:#5D4A2D!important;font:800 11px 'DM Mono',monospace!important;white-space:nowrap}
+#app-shell .geometry-calculator-page .geometry-input-panel,#app-shell .geometry-calculator-page .geometry-model-panel{min-width:0}
+#app-shell .geometry-calculator-page .geometry-input-panel h3,#app-shell .geometry-calculator-page .geometry-model-panel h3{font-size:17px!important;color:#263A52!important}
+#app-shell .geometry-calculator-page .geometry-calculator-heading h2{font-size:clamp(27px,3vw,34px)!important}
+#app-shell .geometry-calculator-page .geometry-calculator-heading p{font-size:18px!important}
+#app-shell .geometry-calculator-page .geometry-formula-preview strong{font-size:clamp(23px,2.6vw,30px)!important}
+#app-shell .geometry-calculator-page .geometry-result-top{font-size:16px!important}
+#app-shell .geometry-calculator-page .geometry-result-formula{font-size:17px!important}
+#app-shell .geometry-calculator-page .geometry-substitution summary{font-size:13px!important}
+#app-shell .geometry-calculator-page .geometry-substitution p{font-size:15px!important}
+#app-shell .geometry-calculator-page .geometry-copy-result{font-size:13px!important;padding:9px 12px}
+@media(max-width:620px){#app-shell .geometry-calculator-page .geometry-input-wrap input{min-height:49px;font-size:18px!important}#app-shell .geometry-calculator-page .geometry-input-wrap small{min-width:68px;padding:0 8px!important}}

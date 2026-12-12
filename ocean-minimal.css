@@ -2542,6 +2542,7 @@ body{font-weight:500;}
 @media(max-width:980px){#app-shell .brand{min-width:160px}#app-shell .brand img{width:158px;max-height:48px}}
 @media(max-width:700px){#app-shell .dashboard-geometry-promo{grid-template-columns:64px minmax(0,1fr);padding:13px;gap:11px}#app-shell .dashboard-geometry-icon{width:58px;height:58px}#app-shell .dashboard-geometry-icon svg{width:53px;height:53px}#app-shell .dashboard-geometry-copy h3{font-size:19px}#app-shell .dashboard-geometry-copy p{font-size:12.5px}#app-shell .dashboard-geometry-promo>.btn{grid-column:1/-1}#app-shell .vault-geometry-launch{grid-template-columns:52px minmax(0,1fr);padding:12px}#app-shell .vault-geometry-launch-icon{width:48px;height:48px}#app-shell .vault-geometry-launch-icon svg{width:40px;height:40px}#app-shell .vault-geometry-launch>.btn{grid-column:1/-1}}
 
+#app-shell .brand img{filter:drop-shadow(0 3px 7px rgba(211,182,109,.22));}
 
 
 /* ASTRA NØVA · Geometry routing recovery + five-part reference library */
@@ -2571,53 +2572,43 @@ body{font-weight:500;}
 @media(max-width:620px){#app-shell .cell-atlas-choice-grid{grid-template-columns:1fr;}}
 
 
-/* ASTRA NØVA · compact geometry cards, separate calculator and unread indicators */
-#app-shell .geometry-poster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;}
-#app-shell .geometry-poster-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(132px,38%);align-items:center;gap:10px;min-height:156px;padding:14px 15px;border:1px solid #d6cebe;border-radius:13px;background:#f7f1e5;color:#1e293b;box-shadow:0 2px 8px rgba(34,45,58,.045);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease;}
-#app-shell .geometry-poster-card:hover{transform:translateY(-2px);border-color:#b28f51;background:#fbf6ec;box-shadow:0 9px 20px rgba(42,51,62,.11),0 0 0 2px rgba(183,145,75,.10);}
-#app-shell .geometry-poster-copy{grid-column:1;grid-row:1;min-width:0;}
-#app-shell .geometry-poster-copy h4{margin:0 0 8px;color:#1e293b;font-size:16px;line-height:1.25;}
-#app-shell .geometry-poster-copy p{margin:5px 0;color:#334155;font-size:13.5px;line-height:1.45;overflow-wrap:anywhere;}
-#app-shell .geometry-hover-hint{display:inline-block;margin-top:5px;color:#8b6c3b;font:700 8px 'DM Mono',monospace;letter-spacing:.08em;opacity:.75;}
-#app-shell .geometry-poster-art{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:center;min-width:0;min-height:120px;max-height:145px;padding:5px;border:1px solid #e1d8c8;border-radius:9px;background:linear-gradient(145deg,#f1eadb,#faf6ec);transition:box-shadow .18s ease,border-color .18s ease;}
-#app-shell .geometry-poster-card:hover .geometry-poster-art{border-color:#c2a56e;box-shadow:inset 0 0 0 1px rgba(194,165,110,.22),0 0 13px rgba(194,165,110,.18);}
-#app-shell .geometry-poster-art svg{display:block;width:100%;height:132px;max-height:132px;overflow:visible;}
-#app-shell .geometry-poster-art svg text{font-size:11.5px;}
-#app-shell .geometry-section-head h3{font-size:20px;}
-#app-shell .geometry-section-head p{font-size:14px;}
-#app-shell .geometry-calculator-launch{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:14px 0 20px;padding:17px 20px;background:#f3ecdf;color:#1e293b;border:1px solid #d6cebe;border-radius:13px;}
-#app-shell .geometry-calculator-launch h2{margin:3px 0 5px;font-size:21px;color:#1e293b;}
-#app-shell .geometry-calculator-launch p{margin:0;max-width:760px;color:#475569;font-size:14px;line-height:1.6;}
-#app-shell .geometry-personal-formulas{margin-top:16px;padding:17px;background:#f4eddf;color:#1e293b;}
-#app-shell .geometry-personal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
-#app-shell .geometry-personal-grid article{padding:12px;border:1px solid #d6cebe;border-radius:9px;background:#fbf7ed;}
-#app-shell .geometry-personal-grid h4{margin:0 0 7px;font-size:15px;}
-#app-shell .geometry-personal-grid strong{display:block;color:#805f2f;font-size:15px;}
-#app-shell .geometry-personal-grid p{margin:6px 0 0;color:#475569;font-size:13px;line-height:1.5;}
-#app-shell .geometry-calculator-page .geometry-calculator-panel{margin-top:14px;}
-#app-shell .geometry-calculator-heading h2{font-size:25px;}
-#app-shell .geometry-calculator-heading p{font-size:15px;line-height:1.65;}
-#app-shell .brand{min-width:58px!important;width:58px!important;height:52px!important;}
-#app-shell .brand img{width:46px!important;height:46px!important;max-height:46px!important;object-fit:contain!important;filter:none!important;box-shadow:none!important;}
-#app-shell .nav-link .unread-count-badge{margin-left:auto;}
-#app-shell .unread-count-badge{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#c86f72;color:#fff;font:800 10px 'DM Mono',monospace;line-height:1;vertical-align:middle;box-shadow:0 0 0 2px rgba(13,27,43,.55);}
-#app-shell .unread-count-badge.hidden{display:none!important;}
-#app-shell .quick-action{position:relative;}
-#app-shell .quick-action .unread-count-badge{position:absolute;top:7px;right:8px;}
-#app-shell .chat-person .unread-count-badge{margin-left:auto;flex:0 0 auto;}
-#app-shell .quick-action b{display:block;}
-@media(max-width:760px){#app-shell .geometry-poster-grid{grid-template-columns:1fr;}#app-shell .geometry-poster-card{grid-template-columns:minmax(0,1fr) minmax(128px,38%);min-height:145px;}#app-shell .geometry-personal-grid{grid-template-columns:1fr;}#app-shell .geometry-calculator-launch{align-items:flex-start;flex-direction:column;}#app-shell .geometry-calculator-launch>.btn{width:100%;}}
-@media(max-width:430px){#app-shell .geometry-poster-card{grid-template-columns:minmax(0,1fr) 126px;padding:11px;}#app-shell .geometry-poster-art{min-height:108px;max-height:120px;}#app-shell .geometry-poster-art svg{height:110px;max-height:110px;}#app-shell .geometry-poster-copy h4{font-size:14px;}#app-shell .geometry-poster-copy p{font-size:12px;}}
-#app-shell .geometry-calculator-toolbar{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:12px;}
-#app-shell .geometry-selected-formula{display:grid;gap:5px;margin:12px 0 16px;padding:15px 17px;border:1px solid #d6cebe;border-left:4px solid #b28f51;border-radius:10px;background:#f7f1e5;color:#1e293b;}
-#app-shell .geometry-selected-kicker{font:800 9px 'DM Mono',monospace;letter-spacing:.12em;color:#8b6c3b;}
-#app-shell .geometry-selected-formula b{font-size:16px;color:#1e293b;}
-#app-shell .geometry-selected-formula strong{font-size:21px;color:#805f2f;}
-#app-shell .geometry-selected-formula small{font-size:13px;line-height:1.5;color:#475569;}
-@media(max-width:760px){#app-shell .geometry-calculator-toolbar{grid-template-columns:1fr;}}
-#app-shell .geometry-index-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
-#app-shell .geometry-index-card-top h4{min-width:0;}
-#app-shell .geometry-index-card-top span{flex:0 0 auto;color:#947546;font:700 9px 'DM Mono',monospace;}
-#app-shell .geometry-personal-grid article strong{overflow-wrap:anywhere;}
-#app-shell .geometry-study-guides{margin-top:20px;padding:17px;border:1px solid #d6cebe;border-radius:14px;background:#f4eddf;color:#1e293b;}
-#app-shell .geometry-study-guides .vault-guide-grid{margin-top:12px;}
+/* ASTRA NØVA · readability pass (+ approximately 3px for primary reading UI) */
+#app-shell .page-content{font-size:18px}
+#app-shell .page-heading h1{font-size:clamp(30px,3.2vw,39px)}
+#app-shell .page-heading p{font-size:18px;line-height:1.75}
+#app-shell .card-head h3{font-size:18px}
+#app-shell .nav-group>summary{font-size:14px}
+#app-shell .nav-link{font-size:15px}
+#app-shell .quick-launch-top .quick-action b{font-size:14.5px}
+#app-shell .dashboard-reference-buttons button{font-size:15px}
+#app-shell .simple-machine-feature-panel{margin:18px 0 22px;padding:18px;border:1px solid #D6CEBE;border-radius:16px;background:#F4EDDF;color:#1E293B;box-shadow:0 10px 24px rgba(14,25,38,.12)}
+#app-shell .simple-machine-feature-intro{margin:0 0 12px}
+#app-shell .simple-machine-feature-intro h3{margin:8px 0 5px;color:#1E293B;font:800 26px 'Space Grotesk',sans-serif}
+#app-shell .simple-machine-feature-intro p{margin:0;color:#475569;font-size:17px;line-height:1.7}
+#app-shell .simple-machine-lab{margin:0!important;padding:18px!important;background:linear-gradient(145deg,#FBF6EB,#EEE3CF)!important;color:#293D51!important}
+#app-shell .simple-machine-heading h3{font-size:25px!important}
+#app-shell .simple-machine-heading p{font-size:17px!important}
+#app-shell .simple-machine-tab{font-size:14px!important;padding:10px 13px!important}
+#app-shell .simple-machine-control{font-size:16px!important;padding:12px 14px!important}
+#app-shell .simple-machine-control output{font-size:14px!important}
+#app-shell .simple-machine-control select{font-size:15px!important;min-height:42px!important}
+#app-shell .simple-machine-label{font-size:14px!important}
+#app-shell .simple-machine-dim,#app-shell .simple-machine-caption{font-size:13px!important}
+#app-shell .simple-machine-readout{font-size:16px!important;line-height:1.75!important}
+#app-shell .simple-machine-readout b{font-size:18px!important}
+#app-shell .simple-machine-footnote{font-size:13px!important}
+@media(max-width:680px){#app-shell .simple-machine-feature-panel{padding:11px}#app-shell .simple-machine-feature-intro h3{font-size:22px}#app-shell .simple-machine-feature-intro p{font-size:15px}#app-shell .simple-machine-tab{font-size:12px!important}}
+
+/* ASTRA NØVA · controlled +3px readability pass for common page content */
+
+#app-shell .page-content p,#app-shell .page-content li{font-size:17px;line-height:1.78}
+#app-shell .page-content .muted-text{font-size:14px}
+#app-shell .page-content .tiny{font-size:13px;line-height:1.65}
+#app-shell .page-content .field,#app-shell .page-content .field>span,#app-shell .page-content .field label{font-size:15px}
+#app-shell .page-content .field input,#app-shell .page-content .field textarea,#app-shell .page-content .field select,#app-shell .page-content .control{font-size:16px}
+#app-shell .page-content .btn{font-size:15px}
+#app-shell .page-content th{font-size:12px}
+#app-shell .page-content td{font-size:14px}
+#app-shell .page-content .vault-guide-title b{font-size:19px}
+#app-shell .page-content .vault-guide-section h4{font-size:20px}
+#app-shell .page-content .vault-guide-section p,#app-shell .page-content .vault-guide-section li{font-size:17px;line-height:1.82}

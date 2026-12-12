@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#EFE8D8">
-  <title>ASTRA NØVA · GEOMETRY</title>
+  <title>ASTRA NØVA · FORMULA CALCULATOR</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../ocean-minimal.css">
-  <link rel="stylesheet" href="geometry.css">
+  <link rel="stylesheet" href="geometry.css?v=20261212-geometry-styles-v4-fields-machines">
   <style>
     body{margin:0;background:#111C2B;color:#EFE8D8;font-family:Manrope,sans-serif}
     .standalone-geometry-shell{max-width:1500px;margin:0 auto;padding:24px clamp(14px,3vw,38px) 48px}
@@ -22,12 +22,12 @@
 </head>
 <body>
   <div id="app-shell" class="standalone-geometry-shell">
-    <header class="standalone-geometry-header"><b>ASTRA NØVA · GEOMETRY REFERENCE</b><a href="../index.html?page=geometry">OPEN INSIDE ASTRA NØVA ↗</a></header>
+    <header class="standalone-geometry-header"><b>FORMULA CALCULATOR</b><a href="../index.html?page=geometry">OPEN GEOMETRY REFERENCE ↗</a></header>
     <div id="standalone-geometry-content"></div>
   </div>
-  <script src="../geometry-calculators.js?v=20261212-geometry-split-1"></script>
+  <script src="../geometry-calculators.js?v=20261212-interactive-geometry-v4"></script>
   <script>
-    document.getElementById('standalone-geometry-content').innerHTML = window.ASTRA_GEOMETRY.render();
+    document.getElementById('standalone-geometry-content').innerHTML = window.ASTRA_GEOMETRY.renderCalculator();
   </script>
 </body>
 </html>
