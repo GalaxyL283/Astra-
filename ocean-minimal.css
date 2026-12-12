@@ -2542,7 +2542,7 @@ body{font-weight:500;}
 @media(max-width:980px){#app-shell .brand{min-width:160px}#app-shell .brand img{width:158px;max-height:48px}}
 @media(max-width:700px){#app-shell .dashboard-geometry-promo{grid-template-columns:64px minmax(0,1fr);padding:13px;gap:11px}#app-shell .dashboard-geometry-icon{width:58px;height:58px}#app-shell .dashboard-geometry-icon svg{width:53px;height:53px}#app-shell .dashboard-geometry-copy h3{font-size:19px}#app-shell .dashboard-geometry-copy p{font-size:12.5px}#app-shell .dashboard-geometry-promo>.btn{grid-column:1/-1}#app-shell .vault-geometry-launch{grid-template-columns:52px minmax(0,1fr);padding:12px}#app-shell .vault-geometry-launch-icon{width:48px;height:48px}#app-shell .vault-geometry-launch-icon svg{width:40px;height:40px}#app-shell .vault-geometry-launch>.btn{grid-column:1/-1}}
 
-#app-shell .brand img{filter:drop-shadow(0 3px 7px rgba(211,182,109,.22));}
+#app-shell .brand img{filter:none!important;}
 
 
 /* ASTRA NØVA · Geometry routing recovery + five-part reference library */
@@ -2652,3 +2652,79 @@ body{font-weight:500;}
 #app-shell .cycle-image-hotspot{cursor:pointer}
 #app-shell .cycle-image-hotspot:hover{filter:drop-shadow(0 0 8px rgba(169,130,72,.85));transform:translate(-50%,-50%) scale(1.12)}
 #app-shell .cycle-image-hotspot.active{box-shadow:0 0 0 4px rgba(169,130,72,.24)}
+
+
+/* ASTRA NØVA · unified Navy / Warm Beige / restrained Cherry Blossom design system */
+:root{--astra-navy:#111e2d;--astra-navy-2:#1b2d42;--astra-beige:#efe8d8;--astra-beige-2:#f8f3e9;--astra-border:#d6cebe;--astra-gold:#c4a36a;--astra-pink:#c9879c;--astra-ink:#1e293b;--astra-muted:#657183;}
+#app-shell{color:var(--astra-beige);background:var(--astra-navy);}
+#app-shell .page-content{color:#e9e1d3;}
+#app-shell .page-heading{margin-bottom:22px;padding-bottom:15px;border-bottom:1px solid rgba(214,206,190,.16);}
+#app-shell .page-heading h1{font-family:'Space Grotesk',Manrope,sans-serif;letter-spacing:-.045em;color:#f2eadb;}
+#app-shell .page-heading p{max-width:900px;color:#c5cbd1;}
+#app-shell .card,#app-shell .card.dark{border:1px solid rgba(214,206,190,.18);border-radius:16px;box-shadow:0 10px 28px rgba(2,10,19,.17);}
+#app-shell .card.dark{background:linear-gradient(145deg,#1a2c41,#101d2d);color:#efe8d8;}
+#app-shell .card:not(.dark){background:linear-gradient(145deg,#f8f2e7,#eee5d5);color:#1e293b;border-color:#d6cebe;}
+#app-shell .card-head h3{font-family:'Space Grotesk',Manrope,sans-serif;letter-spacing:-.02em;}
+#app-shell .eyebrow{color:#d1b57f;letter-spacing:.14em;}
+#app-shell .btn{border-radius:10px;font-weight:800;letter-spacing:.01em;transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease;}
+#app-shell .btn:hover{transform:translateY(-1px);box-shadow:0 7px 18px rgba(0,0,0,.16);}
+#app-shell .btn-primary{background:linear-gradient(135deg,#d2b77f,#b28e52);border-color:#b28e52;color:#17283c;}
+#app-shell .btn-primary:hover{background:linear-gradient(135deg,#e2c995,#c09a5d);}
+#app-shell .btn-secondary{background:#243a52;border-color:#52677e;color:#f0e7d8;}
+#app-shell .btn-quiet{border-color:rgba(214,206,190,.3);color:#e6ddcd;}
+#app-shell .control,#app-shell input.control,#app-shell select.control,#app-shell textarea.control{border:1px solid #c9bea9;border-radius:10px;background:#efe8d8;color:#1e293b;}
+#app-shell .control::placeholder,#app-shell input::placeholder,#app-shell textarea::placeholder{color:#aa9777;opacity:1;}
+#app-shell .control:focus,#app-shell input:focus,#app-shell select:focus,#app-shell textarea:focus{outline:none;border-color:#c9879c;box-shadow:0 0 0 3px rgba(201,135,156,.16);}
+#app-shell .nav-group>summary{border-radius:12px;border:1px solid rgba(214,206,190,.17);background:linear-gradient(145deg,#1a2d43,#132337);color:#efe8d8;transition:border-color .16s ease,background .16s ease;}
+#app-shell .nav-group[open]>summary,#app-shell .nav-group>summary:hover{border-color:rgba(201,135,156,.55);background:#21364e;}
+#app-shell .nav-link{border-radius:9px;color:#d9dfe3;}
+#app-shell .nav-link:hover,#app-shell .nav-link.active{background:rgba(201,135,156,.13);color:#f2dbe2;border-color:rgba(201,135,156,.36);}
+#app-shell .quick-action{border:1px solid rgba(214,206,190,.18);border-radius:13px;background:linear-gradient(145deg,#1b2f45,#122237);transition:transform .18s ease,border-color .18s ease,background .18s ease;}
+#app-shell .quick-action:hover{transform:translateY(-3px);border-color:rgba(201,135,156,.6);background:linear-gradient(145deg,#24384e,#17283d);}
+#app-shell .quick-action>span{color:#d9bd89;}
+#app-shell .tag,#app-shell .vault-grade-pill{border-color:#d1c0a5;}
+#app-shell .notice,#app-shell .empty{border-radius:12px;}
+#app-shell .simple-machine-feature-panel{border-radius:18px!important;background:linear-gradient(135deg,#f6efe2,#e9dfcc)!important;box-shadow:0 16px 34px rgba(4,13,23,.2)!important;}
+#app-shell .simple-machine-lab{border:1px solid #d6cebe!important;border-radius:15px!important;background:linear-gradient(145deg,#fffaf0,#efe5d3)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.65);}
+#app-shell .simple-machine-tabs{gap:8px!important;border-bottom-color:#d9cdb9!important;}
+#app-shell .simple-machine-tab{border:1px solid #d5c7ad!important;border-radius:9px!important;background:#f5eddf!important;color:#42536a!important;transition:all .16s ease;}
+#app-shell .simple-machine-tab.active,#app-shell .simple-machine-tab:hover{background:#1d3047!important;border-color:#1d3047!important;color:#f4ead8!important;box-shadow:0 4px 12px rgba(22,39,57,.18);}
+#app-shell .simple-machine-control{border:1px solid #ded2bd!important;border-radius:11px!important;background:#f8f2e7!important;color:#33465d!important;}
+#app-shell .simple-machine-control output{color:#9a6d7d!important;}
+#app-shell .simple-machine-control input[type=range]{accent-color:#bd8193;}
+#app-shell .simple-machine-control select{background:#efe8d8!important;color:#26384c!important;border-color:#cfc2ad!important;}
+#app-shell .simple-machine-stage{margin-top:13px;padding:12px;border:1px solid #ded2bd;border-radius:13px;background:radial-gradient(circle at 50% 22%,#fffdf5,#eee5d6 78%);overflow:hidden;}
+#app-shell .simple-machine-svg{max-width:820px;}
+#app-shell .simple-machine-label{fill:#24384e!important;font-weight:900!important;}
+#app-shell .simple-machine-dim{fill:#5b6571!important;}
+#app-shell .simple-machine-caption{fill:#826b46!important;}
+#app-shell .simple-machine-readout{margin-top:12px;padding:14px 16px;border:1px solid #d7cbb8;border-radius:11px;background:#f6efe3;color:#35485d;}
+#app-shell .simple-machine-readout b{color:#1e293b;}
+#app-shell .simple-machine-footnote{color:#77808b;}
+#app-shell .arcade-page-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+#app-shell .arcade-page-card{display:grid;grid-template-rows:128px minmax(0,1fr);min-height:310px;padding:0;overflow:hidden;border:1px solid rgba(214,206,190,.24);border-radius:17px;background:linear-gradient(150deg,#1b3047,#101d2c);box-shadow:0 12px 25px rgba(2,10,19,.2);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;}
+#app-shell .arcade-page-card:hover{transform:translateY(-4px);border-color:rgba(201,135,156,.62);box-shadow:0 18px 36px rgba(2,10,19,.28);}
+#app-shell .arcade-card-art{position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,rgba(214,190,145,.2),transparent 68%),linear-gradient(130deg,#253e57,#15253a);border-bottom:1px solid rgba(214,206,190,.16);}
+#app-shell .arcade-card-art:before{content:'';position:absolute;width:230px;height:230px;border:1px solid rgba(239,232,216,.15);border-radius:50%;box-shadow:0 0 0 16px rgba(239,232,216,.025),0 0 0 34px rgba(239,232,216,.018);animation:astraCardOrbit 24s linear infinite;}
+#app-shell .arcade-card-art svg{position:relative;z-index:1;width:min(85%,280px);height:106px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.18));transition:transform .24s ease;}
+#app-shell .arcade-page-card:hover .arcade-card-art svg{transform:scale(1.07) translateY(-2px);}
+#app-shell .arcade-card-art>span:last-child{position:absolute;left:13px;bottom:10px;color:#f0dfbd;font:800 9px 'DM Mono',monospace;letter-spacing:.16em;}
+#app-shell .arcade-card-aero .arcade-card-art{background:linear-gradient(135deg,#315879,#172e48 70%);}
+#app-shell .arcade-card-rex .arcade-card-art{background:linear-gradient(135deg,#546d5a,#1b3a3a 72%);}
+#app-shell .arcade-card-venom .arcade-card-art{background:linear-gradient(135deg,#2c5a55,#122f3c 72%);}
+#app-shell .arcade-card-apex .arcade-card-art{background:linear-gradient(135deg,#454c76,#202d4d 72%);}
+#app-shell .arcade-card-pursuit .arcade-card-art{background:linear-gradient(135deg,#674e68,#273650 72%);}
+#app-shell .arcade-page-copy{display:flex;flex-direction:column;align-items:flex-start;padding:16px 17px 17px;min-height:175px;}
+#app-shell .arcade-game-index{color:#c9ab76;font:800 9px 'DM Mono',monospace;letter-spacing:.13em;}
+#app-shell .arcade-page-copy h3{margin:7px 0 5px;color:#f2e9da;font:800 21px 'Space Grotesk',sans-serif;}
+#app-shell .arcade-page-copy p{margin:0 0 13px;min-height:48px;color:#c2cbd1;font:500 13px/1.65 Manrope,sans-serif;}
+#app-shell .arcade-page-copy .btn{margin-top:auto;}
+#app-shell .arcade-page-card .btn-primary{background:linear-gradient(135deg,#d8bd88,#b8945d);color:#17283a;border-color:#b8945d;}
+#app-shell .arcade-album-art .album-stack{font-size:54px;color:#e9d7b6;text-shadow:0 6px 14px rgba(0,0,0,.3);}
+#app-shell .arcade-board-wrap{border-radius:16px;border-color:rgba(214,206,190,.27);box-shadow:0 12px 28px rgba(0,0,0,.22);}
+#app-shell .arcade-overlay-card{border-radius:17px;border-color:#d6cebe;background:linear-gradient(145deg,#fff8ec,#e9dfcc);box-shadow:0 22px 55px rgba(0,0,0,.36);}
+#app-shell .arcade-toolbar .btn{min-height:38px;}
+#app-shell .arcade-help{color:#d2d8db;font-size:12px;}
+#app-shell .arcade-help b{color:#d6b77b;}
+@keyframes astraCardOrbit{to{transform:rotate(360deg)}}
+@media(max-width:680px){#app-shell .arcade-page-grid{grid-template-columns:1fr;}#app-shell .arcade-page-card{grid-template-rows:114px auto;min-height:278px;}#app-shell .arcade-page-copy{min-height:160px;padding:13px 14px;}}

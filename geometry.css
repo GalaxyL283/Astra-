@@ -185,3 +185,39 @@
 #app-shell .geometry-calculator-page .geometry-substitution p{font-size:15px!important}
 #app-shell .geometry-calculator-page .geometry-copy-result{font-size:13px!important;padding:9px 12px}
 @media(max-width:620px){#app-shell .geometry-calculator-page .geometry-input-wrap input{min-height:49px;font-size:18px!important}#app-shell .geometry-calculator-page .geometry-input-wrap small{min-width:68px;padding:0 8px!important}}
+
+
+/* ASTRA Geometry visual refinement — compact cards with an intentional expand action. */
+#app-shell .geometry-poster-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#app-shell .geometry-poster-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(145px,.9fr);align-items:center;gap:10px;min-height:190px;padding:14px 15px;background:linear-gradient(135deg,#fbf7ed 0%,#f1e8d8 100%);border:1px solid #d6cebe;border-radius:15px;box-shadow:0 5px 16px rgba(22,35,51,.055);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+#app-shell .geometry-poster-card:hover{transform:translateY(-3px);border-color:#bd9f69;box-shadow:0 13px 28px rgba(22,35,51,.12)}
+#app-shell .geometry-poster-copy{grid-column:1;grid-row:1;min-width:0;padding:2px 0}
+#app-shell .geometry-card-kicker{display:block;margin-bottom:5px;color:#9a7a49;font:800 9px 'DM Mono',monospace;letter-spacing:.13em}
+#app-shell .geometry-poster-copy h4{font:800 17px 'Space Grotesk',sans-serif;color:#1e293b;margin:0 0 8px;line-height:1.3}
+#app-shell .geometry-poster-copy p{font:600 13px/1.55 'Manrope',sans-serif;color:#536174;margin:4px 0;overflow-wrap:anywhere}
+#app-shell .geometry-poster-art{grid-column:2;grid-row:1;min-width:0;min-height:132px;height:100%;display:grid;place-items:center;padding:8px;background:rgba(232,222,203,.62);border:1px solid rgba(214,206,190,.8);border-radius:11px}
+#app-shell .geometry-poster-art .geometry-diagram-svg{width:100%;max-width:235px;max-height:158px;height:auto;transition:transform .22s ease,filter .22s ease}
+#app-shell .geometry-poster-card:hover .geometry-poster-art .geometry-diagram-svg{transform:scale(1.025);filter:drop-shadow(0 5px 5px rgba(30,41,59,.12))}
+#app-shell .geometry-expand-button{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:7px 10px;border:1px solid #d1c1a5;border-radius:8px;background:#e9dfcd;color:#34475d;font:800 10px 'DM Mono',monospace;letter-spacing:.07em;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+#app-shell .geometry-expand-button span{color:#bd7890;font-size:14px}
+#app-shell .geometry-expand-button:hover{background:#f3e7d2;border-color:#b99a62;transform:translateY(-1px)}
+#app-shell .geometry-model-backdrop{position:fixed;inset:0;z-index:12000;display:grid;place-items:center;padding:clamp(12px,3vw,30px);background:rgba(8,18,30,.84);backdrop-filter:blur(9px)}
+#app-shell .geometry-model-dialog{width:min(1040px,calc(100vw - 24px));max-height:94vh;overflow:auto;padding:clamp(18px,3vw,34px);border:1px solid #d6cebe;border-radius:19px;background:linear-gradient(145deg,#fbf7ed,#eee4d3);color:#1e293b;box-shadow:0 28px 90px rgba(0,0,0,.45)}
+#app-shell .geometry-model-dialog header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid #d6cebe}
+#app-shell .geometry-model-dialog header span{font:800 10px 'DM Mono',monospace;letter-spacing:.14em;color:#987748}
+#app-shell .geometry-model-dialog h2{margin:6px 0 0;font:800 clamp(24px,3.5vw,36px) 'Space Grotesk',sans-serif;color:#1e293b}
+#app-shell .geometry-model-return{min-height:42px;padding:9px 14px;border:1px solid #cbb995;border-radius:9px;background:#e9dfcd;color:#26394f;font:800 11px 'DM Mono',monospace;cursor:pointer}
+#app-shell .geometry-model-art{display:grid;place-items:center;min-height:280px;padding:24px;border:1px solid #d6cebe;border-radius:14px;background:radial-gradient(circle at 50% 35%,#fffdf6,#eee5d5 75%)}
+#app-shell .geometry-model-art .geometry-diagram-svg{width:min(100%,760px);max-height:58vh;height:auto;font-size:17px}
+#app-shell .geometry-model-formulas{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+#app-shell .geometry-model-formulas p{margin:0;padding:9px 12px;border:1px solid #d6cebe;border-radius:9px;background:#f4eddf;color:#34475d;font:700 14px/1.5 'DM Mono',monospace}
+#app-shell .geometry-model-hint{margin:13px 0 0;color:#8a7b66;font-size:12px;text-align:right}
+#app-shell .geometry-calculator-page .geometry-input-wrap{background:#e8dcc5!important}
+#app-shell .geometry-calculator-page .geometry-input-wrap input{background:#e8dcc5!important;color:#25384f!important;-webkit-text-fill-color:#25384f!important}
+#app-shell .geometry-calculator-page .geometry-input-wrap input::placeholder{color:#b49a73!important;-webkit-text-fill-color:#b49a73!important;opacity:1!important}
+#app-shell .geometry-calculator-page .geometry-input-wrap input:focus{background:#f5ecdc!important}
+@media(max-width:900px){#app-shell .geometry-poster-grid{grid-template-columns:1fr}}
+@media(max-width:600px){#app-shell .geometry-poster-card{grid-template-columns:minmax(0,1fr) 125px;gap:8px;padding:11px;min-height:160px}#app-shell .geometry-poster-art{min-height:115px;padding:5px}#app-shell .geometry-poster-art .geometry-diagram-svg{max-height:120px}#app-shell .geometry-poster-copy h4{font-size:15px}#app-shell .geometry-poster-copy p{font-size:11.5px}#app-shell .geometry-expand-button{font-size:9px;padding:6px 7px}#app-shell .geometry-model-art{min-height:200px;padding:10px}}
+
+/* The Geometry page uses a typography-first header; no oversized compass/triangle mark. */
+#app-shell .geometry-compass-icon,#app-shell .geometry-hero-logo,#app-shell .geometry-brand-mark{display:none!important;}
