@@ -173,6 +173,24 @@
     }
   ];
 
+
+  const class12Formulas = [
+    {title:'Matrices: order and equality',expression:'A = [aᵢⱼ]ₘₓₙ',category:'Mathematics',gradeBand:['12'],explanation:'A matrix has m rows and n columns. Two matrices are equal only when they have the same order and all corresponding entries are equal.'},
+    {title:'Determinant of a 2 × 2 matrix',expression:'|a  b; c  d| = ad − bc',category:'Mathematics',gradeBand:['12'],explanation:'For a square matrix of order two, multiply the main diagonal and subtract the product of the other diagonal.'},
+    {title:'Inverse of a 2 × 2 matrix',expression:'A⁻¹ = 1/(ad−bc) [d −b; −c a]',category:'Mathematics',gradeBand:['12'],explanation:'The inverse exists only when det(A) = ad − bc is non-zero.'},
+    {title:'Derivative: power rule',expression:'d(xⁿ)/dx = nxⁿ⁻¹',category:'Mathematics',gradeBand:['12'],explanation:'For a differentiable power function, bring the exponent down and reduce the exponent by one.'},
+    {title:'Derivative: product rule',expression:'d(uv)/dx = u(dv/dx) + v(du/dx)',category:'Mathematics',gradeBand:['12'],explanation:'Differentiate the first factor and keep the second, then keep the first and differentiate the second.'},
+    {title:'Derivative: quotient rule',expression:'d(u/v)/dx = [v u′ − u v′]/v²',category:'Mathematics',gradeBand:['12'],explanation:'Use this form when one differentiable function is divided by another and v is non-zero.'},
+    {title:'Indefinite integral: power rule',expression:'∫xⁿ dx = xⁿ⁺¹/(n+1) + C  (n ≠ −1)',category:'Mathematics',gradeBand:['12'],explanation:'Integration reverses differentiation. Always include the constant of integration C.'},
+    {title:'Definite integral: basic evaluation',expression:'∫ₐᵇ f(x) dx = F(b) − F(a)',category:'Mathematics',gradeBand:['12'],explanation:'If F′(x) = f(x), evaluate the antiderivative at the upper limit and subtract its value at the lower limit.'},
+    {title:'Differential equation: order',expression:'Order = highest order derivative present',category:'Mathematics',gradeBand:['12'],explanation:'The order is identified by the highest derivative in the differential equation.'},
+    {title:'Vector: magnitude from components',expression:'|a| = √(a₁² + a₂² + a₃²)',category:'Mathematics',gradeBand:['12'],geoKey:'shape-vector',explanation:'The magnitude is the length of the vector. In three dimensions, use the Pythagorean theorem across the three perpendicular components.'},
+    {title:'Vector: dot product',expression:'a · b = |a||b|cos θ = a₁b₁ + a₂b₂ + a₃b₃',category:'Mathematics',gradeBand:['12'],geoKey:'shape-vector',explanation:'The dot product is a scalar. It is zero for non-zero perpendicular vectors.'},
+    {title:'Vector: cross-product magnitude',expression:'|a × b| = |a||b|sin θ',category:'Mathematics',gradeBand:['12'],geoKey:'shape-vector',explanation:'The magnitude is the area of the parallelogram formed by the two vectors.'},
+    {title:'Conditional probability',expression:'P(A|B) = P(A ∩ B) / P(B),  P(B) > 0',category:'Mathematics',gradeBand:['12'],explanation:'This is the probability of A when event B is known to have occurred.'},
+    {title:'Bayes’ theorem',expression:'P(Aᵢ|B) = P(Aᵢ)P(B|Aᵢ) / ΣⱼP(Aⱼ)P(B|Aⱼ)',category:'Mathematics',gradeBand:['12'],explanation:'Bayes’ theorem updates probabilities for mutually exclusive and exhaustive causes after observing B.'},
+  ];
+  vault.formulas.push(...class12Formulas);
   vault.formulas.push(...formulas);
   const guideKeys = new Set(vault.guides.map(g => `${g.subject}|${g.title}|${(g.gradeBand || []).join(',')}`));
   for (const guide of guides) {
@@ -200,7 +218,7 @@
     Mathematics:[
       {label:'CBSE Class IX Mathematics · 2026–27',url:'https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf'},
       {label:'CBSE Class X Mathematics · 2026–27',url:'https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf'},
-      {label:'CBSE Class XI Mathematics · 2026–27',url:'https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Maths_SecP2_2026-27.pdf'}
+      {label:'CBSE Mathematics Classes XI–XII · 2026–27',url:'https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Maths_SecP2_2026-27.pdf'}
     ],
     Physics:[
       {label:'CBSE Secondary Curriculum IX–X · 2026–27',url:'https://cbseacademic.nic.in/curriculum_2027.html'},

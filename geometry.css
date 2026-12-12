@@ -1,0 +1,70 @@
+:root{
+  --geometry-bg:#EFE8D8;--geometry-ink:#1E293B;--geometry-muted:#475569;--geometry-border:#D6CEBE;
+  --geometry-gold:#A78245;--geometry-gold-light:#D9C79F;--geometry-blue:#526D82;--geometry-teal:#B9D5D0;
+}
+#app-shell .geometry-page{display:grid;gap:22px;color:var(--geometry-ink);font-family:Manrope,'Segoe UI',sans-serif}
+#app-shell .geometry-hero{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 32px;border:1px solid rgba(209,197,174,.7);border-radius:17px;background:linear-gradient(120deg,#f4eddf,#e8ddc8);color:var(--geometry-ink);box-shadow:0 12px 30px rgba(0,0,0,.10)}
+#app-shell .geometry-eyebrow,#app-shell .geometry-section-head>div>span,#app-shell .geometry-calculator-heading>span{font:800 11px 'DM Mono',monospace;letter-spacing:.15em;color:#8B6C3B}
+#app-shell .geometry-hero h1{margin:8px 0 5px;font:800 clamp(30px,4vw,46px) 'Space Grotesk',sans-serif;letter-spacing:-.05em;color:#1E293B}
+#app-shell .geometry-hero p{margin:0;color:#475569;font-size:16px;line-height:1.65}
+#app-shell .geometry-hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+#app-shell .geometry-hero-pills span{padding:6px 10px;border:1px solid #d0c2a7;border-radius:999px;background:#f8f2e7;color:#384a5c;font:800 10px 'DM Mono',monospace;letter-spacing:.06em}
+#app-shell .geometry-compass-icon{display:grid;place-items:center;flex:0 0 120px;width:120px;height:120px;border:1px solid #d3c4a7;border-radius:18px;background:#f8f2e7}
+#app-shell .geometry-compass-icon svg{width:94px;height:94px}
+#app-shell .geometry-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#app-shell .geometry-overview-card{display:grid;gap:6px;padding:15px 17px;border:1px solid var(--geometry-border);border-radius:12px;background:#F5EFE3;color:var(--geometry-ink)}
+#app-shell .geometry-overview-card b{font:800 11px 'DM Mono',monospace;letter-spacing:.1em;color:#8B6C3B}
+#app-shell .geometry-overview-card span{font-size:14px;color:#475569;line-height:1.5}
+#app-shell .geometry-poster-block{padding:20px;border:1px solid rgba(214,206,190,.9);border-radius:16px;background:#F5EFE3;color:var(--geometry-ink)}
+#app-shell .geometry-section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:14px}
+#app-shell .geometry-section-head h3{margin:4px 0;font-size:23px;color:var(--geometry-ink)}
+#app-shell .geometry-section-head p{margin:0;color:#596474;font-size:14px;line-height:1.55}
+#app-shell .geometry-section-head>b{padding:6px 9px;border:1px solid #d6c9b1;border-radius:999px;background:#f9f4ea;color:#806439;font:800 10px 'DM Mono',monospace;white-space:nowrap}
+#app-shell .geometry-poster-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#app-shell .geometry-poster-card{overflow:hidden;border:1px solid #d7cbb6;border-radius:12px;background:#FBF7ED}
+#app-shell .geometry-poster-art{display:grid;place-items:center;min-height:164px;padding:8px;background:#f4eddf;border-bottom:1px solid #ded3c1}
+#app-shell .geometry-diagram-svg{display:block;width:100%;max-width:330px;height:auto;overflow:visible;font:700 13px Manrope,sans-serif;fill:#30465a}
+#app-shell .geometry-poster-copy{padding:12px 14px}
+#app-shell .geometry-poster-copy h4{margin:0 0 7px;font-size:16px;color:#1e293b}
+#app-shell .geometry-poster-copy p{margin:4px 0;color:#445467;font:600 13px/1.55 'DM Mono',monospace}
+#app-shell .geometry-calculator-panel{padding:22px;border:1px solid rgba(179,148,89,.55);border-radius:17px;background:linear-gradient(145deg,#f8f1e4,#ece1ce);color:var(--geometry-ink);box-shadow:0 10px 25px rgba(0,0,0,.09)}
+#app-shell .geometry-calculator-heading h2{margin:7px 0;font-size:clamp(22px,3vw,30px);letter-spacing:-.035em;color:#1e293b}
+#app-shell .geometry-calculator-heading p{margin:0;color:#596474;font-size:15px;line-height:1.7}
+#app-shell .geometry-calculator-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;margin:18px 0}
+#app-shell .geometry-calculator-toolbar label,#app-shell .geometry-input-field{display:grid;gap:7px;color:#344256;font-size:13px;font-weight:800}
+#app-shell .geometry-calculator-toolbar label>span{font:800 10px 'DM Mono',monospace;letter-spacing:.12em;color:#8B6C3B}
+#app-shell .geometry-calculator-toolbar select,#app-shell .geometry-input-wrap input{width:100%;min-height:46px;padding:10px 12px;border:1px solid #cfc2ad;border-radius:9px;background:#fffaf0;color:#1e293b;font:600 15px Manrope,sans-serif;outline:none}
+#app-shell .geometry-calculator-toolbar select:focus,#app-shell .geometry-input-wrap input:focus{border-color:#9b7741;box-shadow:0 0 0 3px rgba(155,119,65,.15)}
+#app-shell .geometry-calculator-grid{display:grid;grid-template-columns:minmax(280px,.86fr) minmax(0,1.14fr);gap:14px}
+#app-shell .geometry-input-panel,#app-shell .geometry-model-panel{padding:16px;border:1px solid #d8cbb6;border-radius:12px;background:#fbf7ed}
+#app-shell .geometry-input-panel h3,#app-shell .geometry-model-panel h3,#app-shell .geometry-results-heading h3{margin:0 0 12px;color:#283a50;font:800 13px 'DM Mono',monospace;letter-spacing:.1em}
+#app-shell #geometry-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#app-shell .geometry-input-wrap{display:flex;align-items:center;border:1px solid #cfc2ad;border-radius:9px;background:#fffaf0;overflow:hidden}
+#app-shell .geometry-input-wrap input{min-width:0;border:0;border-radius:0;background:transparent;box-shadow:none!important}
+#app-shell .geometry-input-wrap small{flex:0 0 auto;padding:0 9px;color:#7a6b56;font:700 10px 'DM Mono',monospace}
+#app-shell .geometry-field-help{color:#6e7783;font-size:11px;font-weight:500}
+#app-shell .geometry-model-panel #geometry-live-diagram{display:grid;place-items:center;min-height:220px;padding:10px;border:1px solid #e0d5c4;border-radius:10px;background:#f4eddf}
+#app-shell .geometry-model-panel .geometry-diagram-svg{max-width:430px;max-height:250px}
+#app-shell .geometry-model-panel>p{margin:8px 0 0;color:#667181;font-size:12px;line-height:1.5}
+#app-shell .geometry-validation{margin-top:12px;padding:10px 12px;border:1px solid #d5a99a;border-radius:8px;background:#f7eae4;color:#893e32;font-size:13px;line-height:1.5}
+#app-shell .geometry-validation.hidden{display:none}
+#app-shell .geometry-results-panel{margin-top:14px;padding:16px;border:1px solid #d8cbb6;border-radius:12px;background:#fbf7ed}
+#app-shell .geometry-results-heading{display:flex;justify-content:space-between;gap:12px;align-items:center}
+#app-shell .geometry-results-heading>span{font:800 10px 'DM Mono',monospace;letter-spacing:.1em;color:#8B6C3B}
+#app-shell #geometry-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#app-shell .geometry-result-card{position:relative;padding:13px;border:1px solid #ddd1bd;border-radius:10px;background:#f7f0e4}
+#app-shell .geometry-result-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;color:#415165;font-size:12px;font-weight:800}
+#app-shell .geometry-result-top b{color:#1e293b;font:800 18px 'Space Grotesk',sans-serif;text-align:right}
+#app-shell .geometry-result-formula{margin:8px 0;padding:7px 9px;border-radius:7px;background:#eae1d2;color:#33485e;font:700 13px 'DM Mono',monospace;line-height:1.5}
+#app-shell .geometry-substitution summary{cursor:pointer;color:#806439;font:800 10px 'DM Mono',monospace;letter-spacing:.06em}
+#app-shell .geometry-substitution p{margin:8px 0;color:#526174;font:600 12px/1.7 'DM Mono',monospace;overflow-wrap:anywhere}
+#app-shell .geometry-substitution>b{color:#1e293b;font-size:13px}
+#app-shell .geometry-copy-result{margin-top:9px;padding:7px 10px;border:1px solid #bca77f;border-radius:7px;background:#f9f2e4;color:#6e5731;font:800 10px 'DM Mono',monospace;letter-spacing:.08em;cursor:pointer}
+#app-shell .geometry-copy-result:hover{background:#eadcc0}
+#app-shell .geometry-result-empty{grid-column:1/-1;padding:14px;color:#657181;font-size:13px}
+#app-shell .geometry-calculator-note,#app-shell .geometry-reference-note{margin:12px 0 0;color:#626e7b;font-size:13px;line-height:1.7}
+#app-shell .geometry-reference-note{padding:15px 17px;border-left:3px solid #a78245;border-radius:0 9px 9px 0;background:rgba(244,237,223,.7)}
+#app-shell .geometry-reference-note b{font:800 10px 'DM Mono',monospace;letter-spacing:.12em;color:#8b6c3b}
+#app-shell .geometry-reference-note p{margin:5px 0 0}
+@media(max-width:900px){#app-shell .geometry-poster-grid{grid-template-columns:repeat(2,minmax(0,1fr));}#app-shell .geometry-calculator-grid{grid-template-columns:1fr;}}
+@media(max-width:620px){#app-shell .geometry-hero{padding:20px;}.geometry-compass-icon{flex-basis:80px;width:80px;height:80px;}#app-shell .geometry-compass-icon svg{width:68px;height:68px;}#app-shell .geometry-overview{grid-template-columns:1fr;}#app-shell .geometry-poster-grid{grid-template-columns:1fr;}#app-shell #geometry-fields,#app-shell #geometry-results{grid-template-columns:1fr;}#app-shell .geometry-calculator-toolbar{grid-template-columns:1fr 110px;}#app-shell .geometry-poster-art{min-height:180px;}}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#EFE8D8">
+  <title>ASTRA NØVA · GEOMETRY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../ocean-minimal.css">
+  <link rel="stylesheet" href="geometry.css">
+  <style>
+    body{margin:0;background:#111C2B;color:#EFE8D8;font-family:Manrope,sans-serif}
+    .standalone-geometry-shell{max-width:1500px;margin:0 auto;padding:24px clamp(14px,3vw,38px) 48px}
+    .standalone-geometry-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;padding:13px 17px;border:1px solid rgba(214,206,190,.28);border-radius:12px;background:#172536;color:#EFE8D8}
+    .standalone-geometry-header b{font:800 12px 'DM Mono',monospace;letter-spacing:.12em}
+    .standalone-geometry-header a{color:#E5D2A7;text-decoration:none;font-size:13px;font-weight:800}
+    .standalone-geometry-header a:hover{text-decoration:underline}
+    @media(max-width:560px){.standalone-geometry-header{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div id="app-shell" class="standalone-geometry-shell">
+    <header class="standalone-geometry-header"><b>ASTRA NØVA · GEOMETRY REFERENCE</b><a href="../index.html?page=geometry">OPEN INSIDE ASTRA NØVA ↗</a></header>
+    <div id="standalone-geometry-content"></div>
+  </div>
+  <script src="geometry-calculators.js"></script>
+  <script>
+    document.getElementById('standalone-geometry-content').innerHTML = window.ASTRA_GEOMETRY.render();
+  </script>
+</body>
+</html>

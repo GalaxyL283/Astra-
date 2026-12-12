@@ -2431,3 +2431,115 @@ body{font-weight:500;}
 #app-shell .vault-featured-machine .simple-machine-svg{width:min(100%,800px);}
 #app-shell .cell-organelle-feature-art{background:transparent;}
 #app-shell .organelle-hero-svg{background:transparent;}
+
+
+/* ASTRA Formula Vault readability and exam-diagram refinement · Dec 2026 */
+#app-shell .vault-guide-section p,#app-shell .vault-guide-section li{font-size:15.5px;line-height:1.82;}
+#app-shell .vault-guide-section h4{font-size:18px;}
+#app-shell .formula-card-main>small{font-size:14.5px;line-height:1.82;}
+#app-shell .formula-card-title-row>b{font-size:17px;}
+#app-shell .formula-expression{font-size:clamp(19px,2vw,25px);}
+#app-shell .vault-subject-intro p{font-size:16px;line-height:1.85;}
+#app-shell .vault-grade-tab{font-size:12px;min-height:40px;padding:10px 14px;}
+#app-shell .cycle-scene-kicker{font-size:11px;letter-spacing:.1em;}
+#app-shell .cycle-node-label{font:800 13.5px 'Manrope',sans-serif;fill:#263b52;}
+#app-shell .cycle-node-icon{font:800 16px 'Manrope',sans-serif;}
+#app-shell .cycle-node-card{stroke-width:2;}
+#app-shell .cycle-explanation{font-size:16px;line-height:1.8;min-height:92px;padding:15px 18px;border-radius:10px;}
+#app-shell .cycle-explanation b{font-size:17px;}
+#app-shell .cycle-explanation p{font-size:15.5px;margin-top:5px;}
+#app-shell .cell-diagram-scroll{width:100%;overflow-x:auto;padding:4px 0;}
+#app-shell .cell-atlas-svg{display:block;width:100%;min-width:760px;max-height:none;height:auto;margin:0 auto;}
+#app-shell .cell-part-label{font:700 15px 'Manrope',sans-serif;fill:#25394f;paint-order:stroke;stroke:#f5efe3;stroke-width:4px;stroke-linejoin:round;pointer-events:none;}
+#app-shell .cell-callout-line{fill:none;stroke:#738192;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;}
+#app-shell .cell-click-part{cursor:pointer;outline:none;filter:url(#none);}
+#app-shell .cell-click-part:hover,#app-shell .cell-click-part:focus-visible{filter:drop-shadow(0 0 5px rgba(155,119,61,.7));}
+#app-shell .cell-click-part:focus-visible .cell-part-label{fill:#8a6234;}
+#app-shell .quadratic-review-block{margin-top:18px;padding:18px;border:1px solid rgba(171,137,75,.48);border-radius:14px;background:linear-gradient(135deg,#f8f0df,#efe2c9);}
+#app-shell .quadratic-review-head{margin-bottom:12px;}
+#app-shell .quadratic-review-head h3{margin:9px 0 5px;color:#263c53;font-size:20px;}
+#app-shell .quadratic-review-head p{margin:0;color:#5b6570;font-size:14.5px;line-height:1.7;}
+#app-shell .quadratic-review-block .formula-card{background:rgba(255,252,245,.8);}
+#app-shell .geo-panel{padding:18px;}
+#app-shell .geo-panel h4{font-size:19px;}
+#app-shell .geo-panel>p{font-size:15px;line-height:1.8;}
+#app-shell .geo-selected-explanation{font-size:15px;line-height:1.8;min-height:76px;}
+#app-shell .geo-selected-explanation b{font-size:16px;}
+#app-shell .geo-svg .geo-small{font-size:12px;}
+#app-shell .geo-svg .geo-caption{font-size:14px;font-weight:800;}
+#app-shell .cube-partition-svg .cube-block-label{font-size:12px;font-weight:900;paint-order:stroke;stroke:#f4ead7;stroke-width:2px;}
+@media(max-width:760px){
+  #app-shell .vault-guide-section p,#app-shell .vault-guide-section li{font-size:14.5px;}
+  #app-shell .cycle-illustration{min-width:700px;}
+  #app-shell .cell-atlas-svg{min-width:780px;}
+  #app-shell .quadratic-review-block{padding:12px;}
+}
+
+
+/* Reference-led Biology diagrams: clearer stage controls and exam-style cell labels. */
+#app-shell .cycle-scene{padding:17px;background:linear-gradient(145deg,#faf5e9,#eee4d2);}
+#app-shell .cycle-scene-kicker{font-size:12px;letter-spacing:.1em;color:#7c653f;margin-bottom:8px;}
+#app-shell .cycle-illustration-scroll{width:100%;overflow-x:auto;border:1px solid #d5c8af;border-radius:13px;background:#edf1e8;}
+#app-shell .cycle-illustration{display:block;width:100%;min-width:760px;height:auto;border:0;border-radius:12px;}
+#app-shell .cycle-hotspot{cursor:pointer;outline:none;}
+#app-shell .cycle-hotspot-ring{transition:fill .15s ease,stroke-width .15s ease;}
+#app-shell .cycle-hotspot:hover .cycle-hotspot-ring,#app-shell .cycle-hotspot:focus-visible .cycle-hotspot-ring{fill:#fffaf0;stroke:#6e5837;stroke-width:4;}
+#app-shell .cycle-hotspot.active .cycle-hotspot-ring{fill:#d6bd86;stroke:#334b62;stroke-width:4;}
+#app-shell .cycle-stage-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px;}
+#app-shell .cycle-stage-chip{display:flex;align-items:center;gap:10px;min-width:0;min-height:46px;padding:9px 12px;border:1px solid rgba(154,128,82,.34);border-radius:10px;background:#fbf7ed;color:#293f55;text-align:left;font:700 14px 'Manrope',sans-serif;cursor:pointer;}
+#app-shell .cycle-stage-chip:hover,#app-shell .cycle-stage-chip:focus-visible{background:#fffaf0;border-color:#9e804c;outline:2px solid rgba(158,128,76,.22);}
+#app-shell .cycle-stage-chip.active{background:#e8d8b8;border-color:#81683f;}
+#app-shell .cycle-stage-num{display:inline-grid;place-items:center;flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:#e7d8b8;color:#334b62;font:800 11px 'DM Mono',monospace;}
+#app-shell .cycle-explanation{margin-top:12px;min-height:82px;padding:15px 17px;border:1px solid rgba(151,126,87,.24);border-radius:11px;background:#eae1d1;color:#2c4055;font-size:16px;line-height:1.8;}
+#app-shell .cycle-explanation-prompt{color:#657181;font-size:14px;}
+#app-shell .cycle-explanation b{font-size:17px;}
+#app-shell .cell-atlas-exam-note{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:12px;padding:12px 15px;border:1px solid rgba(154,130,92,.25);border-radius:10px;background:#f6f0e4;color:#30455c;}
+#app-shell .cell-atlas-exam-note b{font:800 11px 'DM Mono',monospace;letter-spacing:.1em;color:#8a7048;}
+#app-shell .cell-atlas-exam-note span{font-size:14px;line-height:1.55;color:#566477;}
+#app-shell .cell-part-label{font:700 16px 'Manrope',sans-serif;stroke-width:4.5px;}
+#app-shell .cell-callout-line{stroke-width:1.8;}
+#app-shell .cell-atlas-choice-head{font-size:14px;}
+#app-shell .cell-atlas-choice-head span{font-size:12px;}
+@media(max-width:760px){
+ #app-shell .cycle-stage-picker{grid-template-columns:repeat(2,minmax(0,1fr));}
+ #app-shell .cycle-stage-chip{font-size:12.5px;min-height:42px;padding:7px 9px;}
+ #app-shell .cycle-scene{padding:10px;}
+ #app-shell .cell-atlas-exam-note{align-items:flex-start;flex-direction:column;gap:5px;}
+}
+
+
+/* ASTRA NØVA · Geometry Library & Formula Calculators · Dec 2026 */
+#app-shell .dashboard-geometry-promo{display:grid;grid-template-columns:92px minmax(0,1fr) auto;align-items:center;gap:17px;margin:14px 0 18px;padding:17px 20px;border:1px solid rgba(201,166,90,.55);background:linear-gradient(110deg,#F2EAD9,#E5DBC5);color:#1E293B;box-shadow:0 10px 25px rgba(0,0,0,.10)}
+#app-shell .dashboard-geometry-icon{display:grid;place-items:center;width:78px;height:78px;border:1px solid #d1c4ac;border-radius:13px;background:#f8f2e7}
+#app-shell .dashboard-geometry-icon svg{width:70px;height:70px}
+#app-shell .dashboard-geometry-copy .eyebrow{font-size:10px;letter-spacing:.12em;color:#8B6C3B}
+#app-shell .dashboard-geometry-copy h3{margin:4px 0;font-size:23px;color:#1E293B}
+#app-shell .dashboard-geometry-copy p{margin:0;max-width:760px;font-size:14px;line-height:1.65;color:#475569}
+#app-shell .vault-geometry-launch{display:grid;grid-template-columns:68px minmax(0,1fr) auto;align-items:center;gap:14px;margin:14px 0;padding:14px 17px;background:linear-gradient(110deg,#f4ecdd,#e9dfcc);color:#1E293B}
+#app-shell .vault-geometry-launch-icon{display:grid;place-items:center;width:60px;height:60px;border-radius:12px;background:#f9f3e8;border:1px solid #d6c8ae}
+#app-shell .vault-geometry-launch-icon svg{width:50px;height:50px}
+#app-shell .vault-geometry-launch h3{margin:3px 0;font-size:19px;color:#1E293B}
+#app-shell .vault-geometry-launch p{margin:0;color:#475569;font-size:13.5px;line-height:1.6}
+#app-shell .simple-machine-control select{min-height:36px;width:100%;padding:8px 10px;border:1px solid #cfc2ad;border-radius:8px;background:#fbf7ed;color:#25394f;font:700 13px Manrope,sans-serif}
+#app-shell .simple-machine-balance{display:block;margin-top:7px;padding:8px 10px;border-radius:8px;font-size:13px;font-weight:800}
+#app-shell .simple-machine-balance.is-balanced{background:#e2eee2;color:#315b3c}
+#app-shell .simple-machine-balance.effort-wins{background:#e6edf2;color:#31506c}
+#app-shell .simple-machine-balance.load-wins{background:#f3e5df;color:#895144}
+
+/* Slightly larger dashboard typography and clearer workspace emblem. Login artwork is intentionally unaffected. */
+#app-shell .brand{min-width:205px;height:56px}
+#app-shell .brand img{width:198px;max-height:54px;object-fit:contain}
+#app-shell .nav-group>summary{font-size:11px;padding:12px 14px}
+#app-shell .nav-link{font-size:12px}
+#app-shell .page-content{font-size:15px}
+#app-shell .page-heading h1{font-size:clamp(27px,3vw,36px)}
+#app-shell .page-heading p{font-size:15px;line-height:1.7}
+#app-shell .card-head h3{font-size:15px}
+#app-shell .quick-launch-top .quick-grid{grid-template-columns:repeat(auto-fit,minmax(106px,1fr))}
+#app-shell .quick-launch-top .quick-action b{font-size:11.5px}
+#app-shell .dashboard-reference-widget p{font-size:14.5px;line-height:1.7}
+#app-shell .dashboard-reference-buttons button{font-size:12px}
+@media(max-width:980px){#app-shell .brand{min-width:160px}#app-shell .brand img{width:158px;max-height:48px}}
+@media(max-width:700px){#app-shell .dashboard-geometry-promo{grid-template-columns:64px minmax(0,1fr);padding:13px;gap:11px}#app-shell .dashboard-geometry-icon{width:58px;height:58px}#app-shell .dashboard-geometry-icon svg{width:53px;height:53px}#app-shell .dashboard-geometry-copy h3{font-size:19px}#app-shell .dashboard-geometry-copy p{font-size:12.5px}#app-shell .dashboard-geometry-promo>.btn{grid-column:1/-1}#app-shell .vault-geometry-launch{grid-template-columns:52px minmax(0,1fr);padding:12px}#app-shell .vault-geometry-launch-icon{width:48px;height:48px}#app-shell .vault-geometry-launch-icon svg{width:40px;height:40px}#app-shell .vault-geometry-launch>.btn{grid-column:1/-1}}
+
+#app-shell .brand img{filter:drop-shadow(0 3px 7px rgba(211,182,109,.22));}

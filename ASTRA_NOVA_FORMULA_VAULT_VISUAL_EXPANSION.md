@@ -39,3 +39,6 @@ Official references:
 - `index.html` — loads the new curriculum extension before `app.js`.
 
 No database migration is required for this Formula Vault update. The login form, authentication handler, Supabase project configuration and Edge Function source are not changed.
+
+
+December 2026 refinement: added Grade XII Mathematics references (matrices, determinants, calculus, vectors, 3D vector basics and probability) aligned to the CBSE 2026–27 senior-secondary Mathematics course. Quadratic-equation references are grouped at the end of the Mathematics list as a Grade 10 core topic and senior-secondary algebra revision bridge; they are not mislabelled as a new Grade XI/XII chapter. Cell diagram reference code supplied in Pasted text.txt was an incomplete HTML fragment; its beige palette and labelled-cell approach were adapted into the app's existing interactive SVG cell atlas.
