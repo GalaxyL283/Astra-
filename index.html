@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#100321">
+  <meta name="theme-color" content="#101E2E">
   <meta name="description" content="ASTRA NØVA — Student Performance & Productivity System">
   <title>ASTRA NØVA</title>
   <link rel="icon" href="ASTRA_app_icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=JetBrains+Mono:wght@700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=JetBrains+Mono:wght@700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="ocean-minimal.css?v=20261212-aesthetic-pass-v2">
   <link rel="stylesheet" href="GEOMETRY/geometry.css?v=20261212-geometry-widget-aesthetic-v2">
+  <link rel="stylesheet" href="astra-premium.css?v=20261212-final-system-v2">
   <style>
     .auth-feedback{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.55;font-weight:600}
     .auth-feedback[data-state="info"]{background:#e8edf2;border:1px solid #c4d0db;color:#173247}
@@ -40,7 +41,7 @@
   </style>
 </head>
 <body>
-  <div id="boot-screen" class="boot-screen"><img src="ASTRA_logo_gold.png" alt="ASTRA NØVA emblem"><div class="boot-pulse"></div><p>INITIALISING ASTRA NØVA</p></div>
+  <div id="boot-screen" class="boot-screen"><img src="ASTRA_logo_gold_transparent.png" alt="ASTRA NØVA emblem"><div class="boot-pulse"></div><p>INITIALISING ASTRA NØVA</p></div>
 
   <section id="auth-screen" class="auth-screen hidden">
     <div class="auth-art"><img src="ASTRA_NOVA_Brand_Lockup.png" alt="ASTRA NØVA"><div class="auth-hero-row"><div class="auth-clock"><div class="auth-clock-face"><svg class="nova-art-clock login-art-clock" viewBox="0 0 236 236" role="img" aria-label="NOVA art clock">
@@ -93,7 +94,7 @@
 
   <div id="app-shell" class="app-shell hidden">
     <aside class="sidebar" id="sidebar">
-      <div class="brand"><img src="ASTRA_logo_gold.png" alt="ASTRA NØVA"></div>
+      <div class="brand"><img src="ASTRA_logo_gold_transparent.png" alt="ASTRA NØVA"></div>
       <div class="workspace-label">WORKSPACE</div>
       <nav id="main-nav" class="main-nav">
         <details class="nav-group" data-group="HOME"><summary><span>⌂</span> HOME <i>⌄</i></summary><div class="nav-submenu">
@@ -137,12 +138,27 @@
       <div class="sidebar-bottom"><div class="mini-status"><span class="status-led"></span><span id="connection-label">LOCAL PREVIEW</span></div><button id="logout-button" class="nav-link logout"><span>↪</span> Sign out</button></div>
     </aside>
 
+    <nav class="global-quick-launch" aria-label="Quick launch">
+      <span class="global-quick-label">QUICK LAUNCH</span>
+      <button type="button" data-page="formulas"><span>∑</span><b>Formula Vault</b></button>
+      <button type="button" data-page="calculator"><span>＋</span><b>Calculator</b></button>
+      <button type="button" data-page="time"><span>◷</span><b>Focus Timer</b></button>
+      <button type="button" data-page="calendar"><span>▦</span><b>Calendar</b></button>
+    </nav>
+
     <main class="main-area">
       <header class="topbar"><button id="mobile-menu" class="icon-btn" aria-label="Open navigation">☰</button><div><div class="breadcrumb">ASTRA NØVA <span>/</span> <b id="page-name">Overview</b></div><div class="top-date" id="top-date"></div></div><div class="top-actions"><button id="homework-mode-toggle" class="homework-mode-toggle" type="button" data-action="toggle-homework-mode" aria-pressed="false">EXAM MODE</button><div class="top-clock" id="top-clock">--:--:--</div><button class="icon-btn" data-page="announcements" title="Announcements">♧</button><div class="top-user" id="top-user"><span class="avatar small" id="top-avatar">AN</span><span id="top-user-name">Student</span></div></div></header>
       <section id="page-content" class="page-content"></section>
       <footer class="app-footer"><span>ASTRA NØVA <b>MK–III WEB</b></span><span>Built for curiosity. Designed for progress.</span></footer>
     </main>
+    <nav class="floating-quick-tools" aria-label="Floating quick tools">
+      <button type="button" data-page="formulas" title="Formula Vault"><span>∑</span><i>Formula Vault</i></button>
+      <button type="button" data-page="calculator" title="Calculator"><span>＋</span><i>Calculator</i></button>
+      <button type="button" data-page="time" title="Focus Timer"><span>◷</span><i>Focus Timer</i></button>
+      <button type="button" data-page="calendar" title="Calendar"><span>▦</span><i>Calendar</i></button>
+    </nav>
   </div>
+  <div id="astra-offline-banner" class="astra-offline-banner hidden" role="status" aria-live="polite"><span class="offline-led"></span><span id="astra-offline-copy">Connection interrupted. Your open form contents are preserved.</span><button type="button" class="btn btn-quiet small" data-action="retry-connection">Retry connection</button></div>
   <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
   <div id="modal-root"></div>
 
@@ -152,6 +168,6 @@
   <script src="vault-curriculum-2026.js"></script>
   <script src="vault-advanced-extension-2026.js"></script>
   <script src="geometry-calculators.js?v=20261212-widget-expand-v6"></script>
-  <script src="app.js?v=20261212-aesthetic-arcade-machines-v2"></script>
+  <script src="app.js?v=20261212-premium-round5"></script>
 </body>
 </html>
