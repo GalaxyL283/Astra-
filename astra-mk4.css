@@ -165,3 +165,95 @@
  #app-shell .formula-card {min-height:0!important;padding:16px!important}
  #app-shell .page-heading p {font-size:14px!important}
 }
+
+
+/* MK-IV visual refinement: navy formula gallery, paper cards, larger readable controls. */
+#app-shell .formula-card-grid{
+  background:#101E2E!important;
+  padding:16px!important;
+  gap:16px!important;
+  border:1px solid rgba(239,232,216,.16)!important;
+  border-radius:15px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+#app-shell .formula-card-grid>.formula-card{
+  background:#EFE8D8!important;
+  color:#1E293B!important;
+  border:1px solid #D8CEBD!important;
+  border-radius:12px 5px 12px 5px!important;
+  min-height:190px!important;
+  padding:20px!important;
+  box-shadow:0 5px 15px rgba(0,0,0,.13)!important;
+}
+#app-shell .formula-card-grid>.formula-card:hover{
+  transform:translateY(-3px)!important;
+  border-color:#C5A66F!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.2)!important;
+}
+#app-shell .formula-card-title-row>b{font-size:18px!important;line-height:1.45!important}
+#app-shell .formula-expression{font-size:clamp(21px,2vw,29px)!important;line-height:1.48!important}
+#app-shell .formula-card-main>small{font-size:14px!important;line-height:1.75!important}
+#app-shell .formula-card .btn-quiet,
+#app-shell .formula-card .formula-expand-btn{font-size:13px!important;min-height:38px!important;padding:8px 11px!important}
+#app-shell .formula-card .geo-disclosure>summary{font-size:14px!important;min-height:52px!important;padding:15px!important}
+#app-shell .formula-card .geo-disclosure>summary span{font-size:19px!important}
+
+/* Stronger, consistent reading scale across the application content. */
+#app-shell .page-content{font-size:17px!important;line-height:1.65!important}
+#app-shell .page-content h1{font-size:clamp(27px,2.6vw,36px)!important;line-height:1.2!important}
+#app-shell .page-content h2{font-size:clamp(23px,2.1vw,30px)!important;line-height:1.25!important}
+#app-shell .page-content h3{font-size:20px!important;line-height:1.35!important}
+#app-shell .page-content h4{font-size:17px!important;line-height:1.4!important}
+#app-shell .page-content p,
+#app-shell .page-content li,
+#app-shell .page-content label,
+#app-shell .page-content .muted,
+#app-shell .page-content .muted-text{font-size:15px!important;line-height:1.75!important}
+#app-shell .page-content small,
+#app-shell .page-content .tiny,
+#app-shell .page-content .eyebrow,
+#app-shell .page-content .tag{font-size:12px!important;line-height:1.55!important}
+#app-shell .page-content input,
+#app-shell .page-content select,
+#app-shell .page-content textarea,
+#app-shell .page-content .control{font-size:15px!important;min-height:44px!important}
+#app-shell .page-content button,
+#app-shell .page-content .btn{font-size:14px!important}
+#app-shell .card-head h3{font-size:19px!important}
+#app-shell .stat-value,
+#app-shell .metric-value{font-size:26px!important}
+
+/* Quick Launch: larger hit targets, clearer labels and more breathing room. */
+#app-shell .global-quick-launch{
+  min-height:66px!important;
+  gap:11px!important;
+  padding:10px clamp(18px,3vw,44px)!important;
+  background:#142538!important;
+}
+#app-shell .global-quick-label{
+  font-size:11px!important;
+  letter-spacing:.15em!important;
+  margin-right:9px!important;
+}
+#app-shell .global-quick-launch button{
+  min-height:46px!important;
+  padding:9px 15px!important;
+  gap:10px!important;
+  border-radius:9px!important;
+  font-size:14px!important;
+  font-weight:700!important;
+}
+#app-shell .global-quick-launch button>span{font-size:20px!important}
+#app-shell .global-quick-launch button>b{font-size:14px!important}
+#app-shell .global-quick-launch button:focus-visible{
+  outline:2px solid #C5A66F!important;
+  outline-offset:2px!important;
+}
+@media(max-width:760px){
+  #app-shell .formula-card-grid{padding:11px!important;gap:12px!important}
+  #app-shell .formula-card-grid>.formula-card{min-height:0!important;padding:17px!important}
+  #app-shell .global-quick-launch{min-height:60px!important;padding:8px 13px!important}
+  #app-shell .global-quick-launch button{min-height:42px!important;padding:8px 12px!important;font-size:13px!important}
+  #app-shell .page-content h1{font-size:27px!important}
+  #app-shell .page-content h2{font-size:23px!important}
+}
