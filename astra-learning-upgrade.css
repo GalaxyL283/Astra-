@@ -1,0 +1,534 @@
+
+/* ASTRA NØVA · Learning upgrade · 13 Dec 2026
+   Diagram hit-zones, Formula Vault density, Physics Lab scenes and Arcade presentation. */
+
+#app-shell .cell-explorer-workspace{
+  grid-template-columns:minmax(0,1fr) minmax(320px,360px)!important;
+  gap:18px!important;
+  align-items:stretch!important;
+}
+#app-shell .cell-explorer-viewer-card,
+#app-shell .cell-explorer-index-card{
+  min-width:0!important;
+  border-radius:14px!important;
+}
+#app-shell .cell-explorer-index-card{
+  max-height:min(850px,82vh)!important;
+  min-height:520px!important;
+  overflow:hidden!important;
+  gap:13px!important;
+}
+#app-shell .cell-explorer-index-head{align-items:center!important;gap:12px!important}
+#app-shell .cell-explorer-index-head h2{
+  max-width:100%!important;
+  font-size:clamp(20px,1.8vw,25px)!important;
+  line-height:1.18!important;
+  letter-spacing:-.025em!important;
+  overflow-wrap:normal!important;
+}
+#app-shell .cell-explorer-index-head>b{flex:0 0 38px!important;width:38px!important;height:38px!important}
+#app-shell .cell-explorer-search{
+  flex:0 0 auto!important;
+  min-height:48px!important;
+  border-radius:10px!important;
+  font-size:15px!important;
+}
+#app-shell .cell-explorer-item-list{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:auto!important;
+  gap:7px!important;
+  padding:1px 5px 2px 0!important;
+  overscroll-behavior:contain;
+}
+#app-shell .cell-explorer-item{
+  display:grid!important;
+  grid-template-columns:30px minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;
+  align-items:start!important;
+  gap:3px 11px!important;
+  min-height:62px!important;
+  padding:11px 12px!important;
+  border:1px solid rgba(214,206,190,.16)!important;
+  border-radius:9px!important;
+  background:#20364D!important;
+  text-align:left!important;
+}
+#app-shell .cell-explorer-item>span{
+  grid-row:1/3!important;
+  align-self:center!important;
+  font-size:11px!important;
+}
+#app-shell .cell-explorer-item>b{
+  display:block!important;
+  min-width:0!important;
+  color:#F1E8D6!important;
+  font:650 14px/1.35 "Space Grotesk",sans-serif!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+}
+#app-shell .cell-explorer-item>small{
+  display:block!important;
+  min-width:0!important;
+  color:#C7D0D8!important;
+  font:500 11px/1.4 Manrope,sans-serif!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+}
+#app-shell .cell-explorer-index-foot{
+  flex:0 0 auto!important;
+  margin:0!important;
+  padding-top:9px!important;
+  border-top:1px solid rgba(239,232,216,.12)!important;
+  font-size:11px!important;
+  line-height:1.5!important;
+}
+
+/* Invisible, but fully clickable hotspots on the original diagrams. */
+#app-shell .cell-explorer-toolbar label{display:none!important}
+#app-shell .cell-explorer-image-holder{position:relative!important}
+#app-shell .cell-image-stage,
+#app-shell .cycle-image-stage{position:relative!important}
+#app-shell .cell-image-hotspots,
+#app-shell .cycle-image-hotspots{
+  position:absolute!important;
+  inset:0!important;
+  z-index:5!important;
+  opacity:1!important;
+  pointer-events:none!important;
+}
+#app-shell .cell-image-hotspot,
+#app-shell .cycle-image-hotspot,
+#app-shell .cycle-node{
+  position:absolute!important;
+  display:grid!important;
+  place-items:center!important;
+  width:clamp(32px,2.5vw,44px)!important;
+  height:clamp(32px,2.5vw,44px)!important;
+  min-width:0!important;
+  min-height:0!important;
+  padding:0!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:transparent!important;
+  opacity:0!important;
+  pointer-events:none!important;
+  cursor:default!important;
+  transform:translate(-50%,-50%)!important;
+  -webkit-tap-highlight-color:transparent;
+}
+#app-shell .cell-image-hotspot span,
+#app-shell .cycle-image-hotspot span,
+#app-shell .cycle-node span{display:none!important}
+#app-shell .cell-image-hotspot:hover,
+#app-shell .cycle-image-hotspot:hover,
+#app-shell .cycle-node:hover,
+#app-shell .cell-image-hotspot:focus-visible,
+#app-shell .cycle-image-hotspot:focus-visible,
+#app-shell .cycle-node:focus-visible{
+  opacity:0!important;
+  outline:2px solid transparent!important;
+  box-shadow:none!important;
+}
+#app-shell .cell-explorer-workspace.hide-cell-pins .cell-image-hotspots{
+  opacity:1!important;
+  pointer-events:none!important;
+}
+#app-shell .cell-explorer-viewer-note{
+  color:#D4DDE4!important;
+  font-size:13px!important;
+  line-height:1.55!important;
+}
+
+/* Formula Vault: remove the curricular preamble and retain the usable controls. */
+#app-shell .vault-intro,
+#app-shell .vault-curriculum-note,
+#app-shell .vault-subject-sources{display:none!important}
+#app-shell .formula-subject-section{min-width:0!important}
+#app-shell .formula-card-grid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:11px!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  background:transparent!important;
+}
+#app-shell .formula-card{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:space-between!important;
+  min-width:0!important;
+  min-height:142px!important;
+  padding:13px!important;
+  border:1px solid rgba(23,42,63,.08)!important;
+  border-radius:10px 4px 10px 4px!important;
+  background:#EFE8D8!important;
+  color:#172A3F!important;
+  box-shadow:0 5px 14px rgba(4,16,28,.07)!important;
+  cursor:zoom-in!important;
+  transition:transform .18s ease,box-shadow .18s ease!important;
+}
+#app-shell .formula-card:hover{
+  transform:translateY(-3px)!important;
+  box-shadow:0 10px 22px rgba(4,16,28,.13)!important;
+}
+#app-shell .formula-card-title-row{
+  display:flex!important;
+  align-items:flex-start!important;
+  gap:7px!important;
+}
+#app-shell .formula-card-title-row>b{
+  min-width:0!important;
+  font-size:14px!important;
+  line-height:1.35!important;
+  overflow-wrap:anywhere!important;
+}
+#app-shell .formula-card-grades{flex:0 0 auto!important}
+#app-shell .formula-expression{
+  margin:9px 0 6px!important;
+  color:#203A55!important;
+  font:600 clamp(17px,1.35vw,22px)/1.28 "Space Grotesk",sans-serif!important;
+  overflow-wrap:anywhere!important;
+}
+#app-shell .formula-card-main>small{
+  color:#596779!important;
+  font-size:11px!important;
+  line-height:1.5!important;
+}
+#app-shell .formula-card-actions{margin-top:9px!important}
+#app-shell .formula-card .btn-quiet{
+  min-height:30px!important;
+  padding:5px 9px!important;
+  font-size:11px!important;
+}
+#app-shell .vault-subject-intro{
+  grid-template-columns:44px minmax(0,1fr) auto!important;
+  gap:11px!important;
+  padding:14px 16px!important;
+  margin-bottom:12px!important;
+}
+#app-shell .vault-subject-symbol{width:40px!important;height:40px!important}
+#app-shell .vault-subject-intro h2{font-size:18px!important;line-height:1.3!important}
+#app-shell .vault-subject-intro p{font-size:12px!important;line-height:1.5!important}
+#app-shell .vault-guides-heading{
+  margin:16px 0 9px!important;
+  padding-bottom:7px!important;
+  font-size:11px!important;
+}
+#app-shell .formula-expanded-dialog{
+  width:min(980px,calc(100vw - 34px))!important;
+  max-height:min(90vh,920px)!important;
+  padding:25px!important;
+  overflow:auto!important;
+}
+#app-shell .formula-expanded-dialog .formula-card-main>small{
+  font-size:14px!important;
+  line-height:1.7!important;
+}
+#app-shell .formula-expanded-dialog .geo-disclosure{
+  display:block!important;
+  margin-top:18px!important;
+  padding:15px!important;
+  border:1px solid rgba(23,42,63,.14)!important;
+  border-radius:10px!important;
+  background:#F7F2E8!important;
+}
+#app-shell .formula-expanded-dialog .geo-disclosure>summary{
+  font-size:13px!important;
+  font-weight:800!important;
+  color:#172A3F!important;
+  cursor:pointer!important;
+}
+#app-shell .formula-expanded-dialog .geo-disclosure[open]>summary{margin-bottom:12px!important}
+#app-shell .formula-quick-example{
+  margin-top:16px!important;
+  padding:17px!important;
+  border:1px solid rgba(23,42,63,.14)!important;
+  border-left:4px solid #D98AA8!important;
+  border-radius:9px!important;
+  background:#F7F2E8!important;
+  color:#172A3F!important;
+}
+#app-shell .formula-quick-example h3{
+  margin:0 0 9px!important;
+  color:#172A3F!important;
+  font:700 16px "Space Grotesk",sans-serif!important;
+}
+#app-shell .formula-quick-example p,
+#app-shell .formula-quick-example li{
+  color:#34465A!important;
+  font-size:13px!important;
+  line-height:1.7!important;
+}
+#app-shell .formula-quick-example .example-answer{
+  margin-top:9px!important;
+  padding:10px 12px!important;
+  border-radius:7px!important;
+  background:#EDE3D3!important;
+  font:600 14px/1.6 "DM Mono",monospace!important;
+}
+
+/* Pink return actions: clear and intentional, used only for navigation back. */
+#app-shell #modal-root [data-action="close-formula-expanded"],
+#app-shell #modal-root [data-action="close-cycle-dialog"],
+#app-shell #modal-root [data-action="close-cell-organelle-modal"],
+#app-shell .cell-explorer-topline [data-action="back-to-vault"],
+#app-shell .cell-detail-page [data-action="back-cell-atlas"],
+#app-shell .form-actions [data-page="games"]{
+  border:1px solid #F2A0BA!important;
+  background:#F08BA9!important;
+  color:#172A3F!important;
+  font-weight:800!important;
+  box-shadow:0 5px 15px rgba(205,93,134,.18)!important;
+}
+#app-shell #modal-root [data-action="close-formula-expanded"]:hover,
+#app-shell #modal-root [data-action="close-cycle-dialog"]:hover,
+#app-shell #modal-root [data-action="close-cell-organelle-modal"]:hover,
+#app-shell .cell-explorer-topline [data-action="back-to-vault"]:hover{
+  background:#F6A6BF!important;
+  transform:translateY(-1px)!important;
+}
+
+/* Physics Lab: give the stage the feel of a physical apparatus bench. */
+#app-shell .simple-machine-lab{
+  border:1px solid rgba(23,42,63,.12)!important;
+  border-radius:13px!important;
+  background:#EFE8D8!important;
+  color:#172A3F!important;
+}
+#app-shell .simple-machine-stage{
+  min-height:330px!important;
+  border:1px solid #D1C5B3!important;
+  border-radius:11px!important;
+  background:linear-gradient(180deg,#F9F5EB 0%,#EDE4D5 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55)!important;
+}
+#app-shell .simple-machine-stage svg{
+  display:block!important;
+  width:100%!important;
+  max-width:980px!important;
+  max-height:460px!important;
+  height:auto!important;
+}
+#app-shell .simple-machine-controls{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr))!important;
+  gap:10px!important;
+}
+#app-shell .simple-machine-control{
+  padding:11px 12px!important;
+  border:1px solid #D9CEBD!important;
+  border-radius:9px!important;
+  background:#F8F3E9!important;
+}
+#app-shell .simple-machine-control>span{
+  font-size:12px!important;
+  font-weight:750!important;
+  line-height:1.4!important;
+}
+#app-shell .simple-machine-control output{
+  color:#986F81!important;
+  font:700 12px "DM Mono",monospace!important;
+}
+#app-shell .simple-machine-readout{
+  gap:9px!important;
+}
+#app-shell .simple-machine-readout>*{
+  border:1px solid #D9CEBD!important;
+  border-radius:9px!important;
+  background:#E8DFD0!important;
+  padding:13px!important;
+  color:#253A50!important;
+  font-size:13px!important;
+  line-height:1.6!important;
+}
+#app-shell .simple-machine-tab[data-machine-tab="two-stroke-engine"]{
+  border-color:#CB8BA1!important;
+  color:#8E536A!important;
+}
+#app-shell .simple-machine-tab[data-machine-tab="two-stroke-engine"].active{
+  background:#172A3F!important;
+  color:#F3E8D9!important;
+}
+#app-shell .astra-machine-scene text{
+  font-family:"Manrope",sans-serif;
+  fill:#26384C;
+  font-size:12px;
+  font-weight:650;
+}
+#app-shell .astra-machine-scene .scene-label{
+  fill:#526477;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.08em;
+}
+#app-shell .astra-machine-scene .metal{
+  fill:#AAB7C0;
+  stroke:#40566B;
+  stroke-width:3;
+}
+#app-shell .astra-machine-scene .wood{
+  fill:#C89A5D;
+  stroke:#765637;
+  stroke-width:3;
+}
+#app-shell .astra-machine-scene .pink{
+  fill:#D98BA6;
+  stroke:#91566D;
+  stroke-width:2.5;
+}
+
+/* Arcade: make the landing feel like a deliberate game lobby, not a list. */
+#app-shell .arcade-selection-shell{
+  position:relative!important;
+  overflow:hidden!important;
+  padding:clamp(22px,3vw,36px)!important;
+  border:1px solid rgba(216,190,145,.22)!important;
+  border-radius:17px!important;
+  background:
+    radial-gradient(ellipse at 82% 12%,rgba(207,139,166,.16),transparent 34%),
+    radial-gradient(ellipse at 10% 90%,rgba(189,157,103,.12),transparent 36%),
+    linear-gradient(135deg,#0C1D30 0%,#142C43 52%,#0B1B2C 100%)!important;
+  box-shadow:0 22px 54px rgba(4,12,22,.24)!important;
+}
+#app-shell .arcade-selection-shell:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.23;
+  background-image:radial-gradient(rgba(239,232,216,.5) .65px,transparent .75px);
+  background-size:23px 23px;
+  mask-image:linear-gradient(115deg,black,transparent 75%);
+}
+#app-shell .arcade-selection-intro{
+  position:relative!important;
+  z-index:1!important;
+  min-height:160px!important;
+  align-items:center!important;
+  padding:15px 4px 25px!important;
+  border-bottom:1px solid rgba(239,232,216,.17)!important;
+}
+#app-shell .arcade-selection-intro h2{
+  max-width:690px!important;
+  font-size:clamp(30px,4.4vw,54px)!important;
+  line-height:1.02!important;
+  letter-spacing:-.055em!important;
+  color:#F1E8D6!important;
+}
+#app-shell .arcade-selection-intro p{
+  max-width:630px!important;
+  color:#C2CCD5!important;
+  font-size:14px!important;
+  line-height:1.75!important;
+}
+#app-shell .arcade-selection-mark{
+  min-width:120px!important;
+  padding:18px!important;
+  border:1px solid rgba(217,192,146,.25)!important;
+  border-radius:14px!important;
+  background:rgba(239,232,216,.045)!important;
+}
+#app-shell .arcade-selection-mark b{
+  font-size:64px!important;
+  color:#E9D5AF!important;
+}
+#app-shell .arcade-picker-list{
+  position:relative!important;
+  z-index:1!important;
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+  padding:22px 0!important;
+}
+#app-shell .arcade-picker-row{
+  grid-template-columns:28px 124px minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;
+  min-height:126px!important;
+  gap:10px 13px!important;
+  padding:13px!important;
+  border:1px solid rgba(239,232,216,.13)!important;
+  border-radius:12px!important;
+  background:rgba(239,232,216,.055)!important;
+  backdrop-filter:blur(3px);
+}
+#app-shell .arcade-picker-row:hover{
+  transform:translateY(-3px)!important;
+  border-color:rgba(233,181,199,.68)!important;
+  background:rgba(239,232,216,.095)!important;
+  box-shadow:0 14px 28px rgba(0,0,0,.18)!important;
+}
+#app-shell .arcade-picker-index{
+  grid-row:1/3!important;
+  align-self:start!important;
+  padding-top:4px!important;
+  color:#D6BD91!important;
+  font-size:11px!important;
+}
+#app-shell .arcade-picker-art{
+  grid-row:1/3!important;
+  height:94px!important;
+  border:1px solid rgba(239,232,216,.2)!important;
+  border-radius:9px!important;
+  background:linear-gradient(145deg,#203B54,#0E2135)!important;
+}
+#app-shell .arcade-picker-art svg{max-width:190px!important}
+#app-shell .arcade-picker-copy b{
+  color:#F2E8D8!important;
+  font-size:17px!important;
+}
+#app-shell .arcade-picker-copy small{
+  color:#BCC8D2!important;
+  font-size:11px!important;
+  line-height:1.5!important;
+}
+#app-shell .arcade-picker-open{
+  grid-column:3!important;
+  justify-self:start!important;
+  align-self:end!important;
+  color:#E7B2C3!important;
+  font-size:9px!important;
+}
+#app-shell .arcade-selection-footer{position:relative;z-index:1}
+#app-shell .arcade-shell{
+  border:1px solid rgba(218,191,150,.28)!important;
+  border-radius:15px!important;
+  background:#0D2034!important;
+  box-shadow:0 18px 45px rgba(0,0,0,.2)!important;
+}
+#app-shell .arcade-board-wrap{
+  border-radius:12px!important;
+  overflow:hidden!important;
+  background:#081725!important;
+}
+#app-shell #arcade-canvas{display:block!important;width:100%!important;height:auto!important}
+#app-shell .arcade-overlay-card{
+  border:1px solid rgba(239,232,216,.22)!important;
+  border-radius:14px!important;
+  background:rgba(11,28,45,.94)!important;
+  color:#F1E8D6!important;
+  box-shadow:0 22px 65px rgba(0,0,0,.42)!important;
+  backdrop-filter:blur(10px);
+}
+@media(max-width:1080px){
+  #app-shell .cell-explorer-workspace{grid-template-columns:minmax(0,1fr) 310px!important}
+  #app-shell .formula-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:760px){
+  #app-shell .cell-explorer-workspace{grid-template-columns:1fr!important}
+  #app-shell .cell-explorer-index-card{min-height:0!important;max-height:620px!important}
+  #app-shell .cell-explorer-item-list{max-height:390px!important}
+  #app-shell .formula-card-grid{grid-template-columns:1fr!important}
+  #app-shell .arcade-picker-list{grid-template-columns:1fr!important}
+  #app-shell .arcade-picker-row{grid-template-columns:24px 94px minmax(0,1fr)!important;min-height:112px!important}
+  #app-shell .arcade-picker-art{height:82px!important}
+  #app-shell .arcade-selection-mark{min-width:82px!important;padding:11px!important}
+  #app-shell .arcade-selection-mark b{font-size:42px!important}
+  #app-shell .formula-expanded-dialog{padding:16px!important}
+  #app-shell .simple-machine-stage{min-height:250px!important;padding:7px!important}
+}
