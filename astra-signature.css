@@ -1,0 +1,271 @@
+/* ASTRA NØVA — SIGNATURE DESIGN SYSTEM
+   One restrained navy / warm-beige language across every module.
+   Visual-only layer: does not alter application logic, data, or authentication. */
+:root{
+  --astra-night:#081827;
+  --astra-navy:#102338;
+  --astra-slate:#1B3047;
+  --astra-paper:#F1E8D6;
+  --astra-ivory:#F8F4EB;
+  --astra-sand:#E4D8C3;
+  --astra-gold:#B69A68;
+  --astra-gold-soft:#D2BD91;
+  --astra-ink:#172A3F;
+  --astra-muted:#657184;
+  --astra-line:rgba(182,154,104,.24);
+  --astra-radius:12px;
+  --astra-ease:cubic-bezier(.2,.7,.2,1);
+}
+html{scroll-behavior:smooth}
+body{background:var(--astra-night);color:var(--astra-paper);font-family:Manrope,Inter,system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+button{ -webkit-tap-highlight-color:transparent }
+#app-shell{background:var(--astra-night);color:var(--astra-paper);font-size:16px}
+#app-shell .sidebar{background:#0B1A29;border-right:1px solid rgba(210,189,145,.16);box-shadow:8px 0 28px rgba(0,0,0,.10)}
+#app-shell .brand{padding:23px 18px 18px}
+#app-shell .workspace-label{font-size:11px;letter-spacing:.18em;color:var(--astra-gold-soft)}
+#app-shell .nav-group{background:transparent;border:1px solid rgba(210,189,145,.12);border-radius:9px}
+#app-shell .nav-group>summary{font-size:12px;letter-spacing:.105em;padding:13px 13px;color:#E9E1D2}
+#app-shell .nav-group>summary>span{color:var(--astra-gold)}
+#app-shell .nav-group[open]>summary{background:#172B40}
+#app-shell .nav-submenu{gap:3px;padding:5px 7px 8px}
+#app-shell .nav-link{min-height:39px;padding:9px 11px;font-size:13px;font-weight:650;border-radius:7px;color:#D9D4C9}
+#app-shell .nav-link>span{font-size:16px;color:#B69A68}
+#app-shell .nav-link:hover{background:#E9DFC9;color:#13263A}
+#app-shell .nav-link.active{background:#233B54;color:#F4EBDD;box-shadow:inset 2px 0 var(--astra-gold)}
+#app-shell .nav-link.active>span{color:var(--astra-gold-soft)}
+#app-shell .sidebar-bottom{border-top-color:rgba(210,189,145,.15)}
+#app-shell .mini-status{font-size:10px;letter-spacing:.11em}
+#app-shell .main-area{background:var(--astra-night)}
+#app-shell .topbar{min-height:76px;background:rgba(8,24,39,.96);border-bottom:1px solid rgba(210,189,145,.16);backdrop-filter:blur(18px);padding-inline:clamp(18px,3vw,42px)}
+#app-shell .breadcrumb{font-size:12px;letter-spacing:.13em;color:#AAB5C0}
+#app-shell .breadcrumb b{font-size:14px;color:var(--astra-paper)}
+#app-shell .top-date{font-size:12px;color:#A8B1BB}
+#app-shell .top-clock{font-size:13px;color:var(--astra-gold-soft)}
+#app-shell .top-user{font-size:13px;color:var(--astra-paper)}
+#app-shell .page-content{max-width:1680px;padding:clamp(22px,3vw,42px);font-size:16px;line-height:1.65}
+#app-shell .page-heading{align-items:flex-end;gap:22px;margin-bottom:28px}
+#app-shell .page-heading h1{font:650 clamp(29px,3vw,40px)/1.12 Manrope,sans-serif;letter-spacing:-.055em;color:#F3EBDD;margin:6px 0 9px}
+#app-shell .page-heading p{max-width:760px;color:#B8C1C9;font-size:15px;line-height:1.7}
+#app-shell .page-kicker{font:700 10px/1.4 "DM Mono",monospace;letter-spacing:.18em;color:var(--astra-gold-soft)}
+#app-shell .card{background:var(--astra-paper);color:var(--astra-ink);border:0;border-radius:var(--astra-radius);padding:22px;box-shadow:0 7px 22px rgba(0,0,0,.10)}
+#app-shell .card.dark{background:var(--astra-paper);color:var(--astra-ink);border:0;box-shadow:0 7px 22px rgba(0,0,0,.10)}
+#app-shell .card.transparent{background:transparent;color:var(--astra-paper);border:1px solid rgba(210,189,145,.2);box-shadow:none}
+#app-shell .card-head{margin-bottom:17px}
+#app-shell .card-head h3{font:650 19px/1.35 Manrope,sans-serif;letter-spacing:-.025em;color:var(--astra-ink)}
+#app-shell .card-head .muted,#app-shell .card-head .muted-text{font-size:12px;color:#727B84}
+#app-shell .card p{font-size:15px;line-height:1.75}
+#app-shell .card .muted-text,#app-shell .card .muted{color:#667384;font-size:13px;line-height:1.65}
+#app-shell .card.dark .muted-text,#app-shell .card.dark .muted{color:#667384}
+#app-shell .divider{height:1px;background:rgba(23,42,63,.12);margin:17px 0}
+#app-shell .btn{min-height:42px;padding:10px 16px;border-radius:8px;font-size:14px;font-weight:700;letter-spacing:.005em;transition:background .18s var(--astra-ease),color .18s var(--astra-ease),border-color .18s var(--astra-ease),transform .18s var(--astra-ease)}
+#app-shell .btn:active{transform:translateY(1px)}
+#app-shell .btn-primary{background:#17314A;color:#F3EBDD;border:1px solid #17314A;box-shadow:none}
+#app-shell .btn-primary:hover{background:#24445F;border-color:#24445F}
+#app-shell .btn-secondary{background:#DCCFB8;color:#172A3F;border:1px solid #DCCFB8}
+#app-shell .btn-quiet{background:transparent;color:#29435D;border:1px solid rgba(182,154,104,.72)}
+#app-shell .btn-quiet:hover{background:#E7DDCB;color:#172A3F}
+#app-shell .btn.small{min-height:36px;padding:8px 12px;font-size:12px}
+#app-shell input.control,#app-shell select.control,#app-shell textarea.control,#app-shell .control,#app-shell .search-input,
+#app-shell .card input:not([type=checkbox]):not([type=radio]):not([type=range]),#app-shell .card select,#app-shell .card textarea{
+  min-height:44px;padding:10px 12px;border:1px solid #D2C6B2;border-radius:8px;background:#FBF8F1;color:#172A3F;font-size:15px;line-height:1.45;box-shadow:none
+}
+#app-shell input:focus-visible,#app-shell select:focus-visible,#app-shell textarea:focus-visible,#app-shell button:focus-visible{outline:2px solid var(--astra-gold);outline-offset:2px}
+#app-shell .field>span,#app-shell .field label{font-size:12px;font-weight:750;letter-spacing:.025em;color:#596779}
+#app-shell .field{gap:7px}
+#app-shell .tag{font:700 10px/1.3 "DM Mono",monospace;padding:6px 9px;background:#E5DAC7;color:#334A61}
+#app-shell .eyebrow{font:700 10px/1.4 "DM Mono",monospace;letter-spacing:.12em;color:#92784E}
+#app-shell .list-row{padding:12px 2px;border-bottom-color:rgba(23,42,63,.12)}
+#app-shell .list-main b{font-size:15px;line-height:1.45;color:#1B3047}
+#app-shell .list-main small{font-size:12px;line-height:1.5;color:#77818B}
+#app-shell .table-wrap{border-radius:9px}
+#app-shell table{font-size:14px}
+#app-shell th{font-size:10px;letter-spacing:.1em;color:#687587;padding:13px 12px}
+#app-shell td{font-size:14px;line-height:1.55;padding:13px 12px}
+#app-shell .app-footer{background:#0B1A29;border-top:1px solid rgba(210,189,145,.14);color:#9DA9B4;font-size:10px;padding:17px clamp(18px,3vw,42px)}
+#app-shell .toast{font-size:14px;border-radius:10px;background:#172D43;border:1px solid rgba(210,189,145,.35);padding:14px 17px}
+#app-shell .global-quick-launch{background:#102338;border-bottom:1px solid rgba(210,189,145,.15);padding:11px clamp(18px,3vw,42px);gap:10px}
+#app-shell .global-quick-label{font-size:10px;letter-spacing:.16em;color:#B8A37A}
+#app-shell .global-quick-launch button{min-height:44px;padding:9px 14px;border-radius:8px;background:#1A3047;border:1px solid rgba(210,189,145,.16);color:#F1E8D6;font-size:13px}
+#app-shell .global-quick-launch button:hover{background:#E9DFC9;color:#172A3F;border-color:#E9DFC9}
+#app-shell .global-quick-launch button>span{font-size:18px;color:var(--astra-gold-soft)}
+#app-shell .global-quick-launch button>b{font-size:13px}
+#app-shell .dashboard-hero{border-radius:14px;overflow:hidden}
+#app-shell .dashboard-identity-hero{background:#102338;border:1px solid rgba(210,189,145,.2);box-shadow:0 14px 34px rgba(0,0,0,.18)}
+#app-shell .dashboard-identity-hero .student-id-card{background:var(--astra-paper);color:var(--astra-ink);border-radius:10px}
+#app-shell .student-id-photo{width:clamp(112px,12vw,158px);height:clamp(128px,13vw,174px);border-radius:9px;background:#DCCFB8;overflow:hidden}
+#app-shell .student-id-photo img{width:100%;height:100%;object-fit:cover}
+#app-shell .student-id-info h2{font-size:clamp(23px,2vw,30px);color:#172A3F}
+#app-shell .student-id-username{font-size:14px;color:#687587}
+#app-shell .student-id-grid{gap:13px 18px}
+#app-shell .student-id-grid small{font-size:10px;letter-spacing:.08em;color:#7B7E7C}
+#app-shell .student-id-grid b{font-size:14px;color:#172A3F}
+#app-shell .dashboard-stats{gap:14px}
+#app-shell .dashboard-stats>.card{min-height:104px}
+#app-shell .stat-value{font:600 27px/1.2 "DM Mono",monospace;color:#172A3F}
+#app-shell .stat-label{font-size:11px;letter-spacing:.1em;color:#7B7E7C}
+#app-shell .stat-icon{width:46px;height:46px;border-radius:10px;background:#E5DAC7;color:#304B65}
+#app-shell .profile-card{grid-template-columns:170px minmax(0,1fr);gap:24px}
+#app-shell .profile-photo{width:160px;height:176px;border-radius:10px;background:#E2D6C2}
+#app-shell .profile-kv{gap:12px}
+#app-shell .profile-kv .kv{padding:14px;background:#E7DDCB;border-radius:8px}
+#app-shell .profile-kv .kv small{font-size:10px;letter-spacing:.08em;color:#7A7D7D}
+#app-shell .profile-kv .kv b{font-size:14px;line-height:1.5;color:#172A3F}
+#app-shell .kv{border-radius:8px}
+#app-shell .page-content .grid{gap:16px}
+#app-shell .page-content .grid.two,#app-shell .page-content .grid.three,#app-shell .page-content .grid.four{align-items:stretch}
+#app-shell .page-content .grid>.card{height:100%}
+#app-shell .calendar-layout{gap:16px}
+#app-shell .calendar-view-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+#app-shell .calendar-view-switch{padding:4px;border-radius:9px;background:#142A40;border:1px solid rgba(210,189,145,.17)}
+#app-shell .calendar-view-switch button{min-height:38px;padding:8px 14px;border:0;border-radius:6px;background:transparent;color:#E7E0D4;font-size:13px}
+#app-shell .calendar-view-switch button.active{background:#E9DFC9;color:#172A3F}
+#app-shell .calendar-toolbar b{font:600 18px Manrope,sans-serif;color:#172A3F}
+#app-shell .calendar-day{min-height:78px;padding:10px;border:1px solid rgba(210,189,145,.18);border-radius:8px;background:#142A40;color:#F1E8D6;transition:background .16s,border-color .16s}
+#app-shell .calendar-day .num{font:600 13px "DM Mono",monospace}
+#app-shell .calendar-day.today{border:1px solid var(--astra-gold);box-shadow:inset 0 0 0 1px rgba(182,154,104,.15)}
+#app-shell .calendar-day.selected{background:#E9DFC9;color:#172A3F}
+#app-shell .calendar-day-name{font:700 10px "DM Mono",monospace;letter-spacing:.1em;color:#AEB9C2}
+#app-shell .calendar-event-row{padding:12px 0;border-bottom:1px solid rgba(23,42,63,.12)}
+#app-shell .calendar-event-row b{font-size:14px}
+#app-shell .calendar-event-row small{font-size:12px;line-height:1.5}
+#app-shell .calendar-agenda-day{padding:12px;border-radius:9px;background:#F1E8D6;margin-bottom:10px}
+#app-shell .calendar-agenda-date b{font:650 22px Manrope,sans-serif}
+#app-shell .calendar-day .dot{width:6px;height:6px}
+#app-shell .calendar-day .event-label{font-size:11px}
+#app-shell .world-city-select{min-height:78px;padding:12px;border-radius:9px;background:#F1E8D6;border:1px solid #D8CEBD;color:#172A3F;text-align:left}
+#app-shell .world-city-select b{font-size:14px}
+#app-shell .world-city-select .world-time{font:600 20px "DM Mono",monospace}
+#app-shell .world-city-select small{font-size:12px}
+#app-shell .focus-console{gap:clamp(20px,4vw,48px)}
+#app-shell .focus-console-readout{min-width:0}
+#app-shell .time-large-readout{font:600 clamp(38px,5vw,58px)/1.1 "DM Mono",monospace;letter-spacing:-.06em;color:#172A3F}
+#app-shell .timer-track{height:7px;background:#D9CEBC;border-radius:20px}
+#app-shell .timer-track span{background:linear-gradient(90deg,#294863,#B69A68)}
+#app-shell .timer-actions{gap:9px;flex-wrap:wrap}
+#app-shell .time-section.card.dark{background:#F1E8D6;color:#172A3F}
+#app-shell .time-section.card.dark .card-head h3{color:#172A3F}
+#app-shell .time-section.card.dark .muted-text,#app-shell .time-section.card.dark .tiny{color:#667384}
+#app-shell .simple-machine-lab{margin:18px 0;padding:22px;border:0;border-radius:13px;background:#F1E8D6;color:#172A3F;box-shadow:0 8px 22px rgba(0,0,0,.1)}
+#app-shell .simple-machine-heading h3{font-size:22px;line-height:1.35;color:#172A3F}
+#app-shell .simple-machine-heading p{font-size:15px;line-height:1.7;color:#596779}
+#app-shell .simple-machine-badge{font:700 10px "DM Mono",monospace;letter-spacing:.1em;color:#8C744A}
+#app-shell .simple-machine-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:7px;margin:16px 0;border-radius:9px;background:#E4D8C3}
+#app-shell .simple-machine-tab{min-height:42px;padding:9px 15px;border:1px solid transparent;border-radius:7px;background:transparent;color:#344A60;font-size:13px;font-weight:700}
+#app-shell .simple-machine-tab.active{background:#17314A;color:#F1E8D6;border-color:#17314A;box-shadow:0 3px 9px rgba(8,24,39,.14)}
+#app-shell .simple-machine-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+#app-shell .simple-machine-control{display:grid;gap:8px;padding:13px 14px;border:1px solid #D8CEBD;border-radius:9px;background:#F8F4EB}
+#app-shell .simple-machine-control>span{font-size:13px;font-weight:750;color:#31475D}
+#app-shell .simple-machine-control>div{display:flex;align-items:center;gap:12px}
+#app-shell .simple-machine-control input[type=range]{width:100%;accent-color:#294863;min-height:24px}
+#app-shell .simple-machine-control output{min-width:58px;text-align:right;font:600 14px "DM Mono",monospace;color:#172A3F}
+#app-shell .simple-machine-control select{width:100%;min-height:42px;border:1px solid #D2C6B2;border-radius:7px;background:#FBF8F1;color:#172A3F;font-size:14px;padding:8px 10px}
+#app-shell .simple-machine-stage{display:grid;place-items:center;min-height:260px;margin:14px 0;padding:16px;border:1px solid #D8CEBD;border-radius:10px;background:#F8F4EB;overflow:hidden}
+#app-shell .simple-machine-stage svg{display:block;width:100%;max-width:900px;height:auto;max-height:430px}
+#app-shell .simple-machine-readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}
+#app-shell .simple-machine-readout>*{min-width:0;padding:14px;border:1px solid #D8CEBD;border-radius:9px;background:#E8DECD;color:#172A3F;font-size:14px;line-height:1.6}
+#app-shell .simple-machine-readout strong,#app-shell .simple-machine-readout b{font:650 21px "DM Mono",monospace;color:#17314A}
+#app-shell .simple-machine-footnote{font-size:13px!important;line-height:1.65;color:#687587;margin:14px 0 0}
+#app-shell .geometry-page{gap:18px;color:#172A3F}
+#app-shell .geometry-hero{padding:24px 26px!important;border:0!important;border-radius:13px!important;background:#F1E8D6!important;box-shadow:0 8px 22px rgba(0,0,0,.1)!important}
+#app-shell .geometry-hero h1{font:650 clamp(29px,3vw,39px)/1.12 Manrope,sans-serif!important;color:#172A3F!important;letter-spacing:-.05em!important}
+#app-shell .geometry-hero p{font-size:15px!important;line-height:1.7!important;color:#596779!important}
+#app-shell .geometry-eyebrow,#app-shell .geometry-card-kicker{font:700 10px "DM Mono",monospace!important;letter-spacing:.13em!important;color:#8C744A!important}
+#app-shell .geometry-overview{gap:12px!important}
+#app-shell .geometry-overview-card{min-height:76px!important;padding:14px 16px!important;border:1px solid #D8CEBD!important;border-radius:9px!important;background:#F8F4EB!important}
+#app-shell .geometry-overview-card b{font-size:17px!important;color:#172A3F!important}
+#app-shell .geometry-overview-card span{font-size:13px!important;color:#667384!important}
+#app-shell .geometry-category-grid{gap:18px!important;align-items:stretch!important}
+#app-shell .geometry-category-widget{padding:19px!important;border:0!important;border-radius:11px!important;background:#F1E8D6!important;color:#172A3F!important;box-shadow:0 8px 22px rgba(0,0,0,.1)!important}
+#app-shell .geometry-widget-head{padding-bottom:13px!important;margin-bottom:14px!important;border-bottom:1px solid rgba(23,42,63,.12)!important}
+#app-shell .geometry-widget-head h3{font:650 20px Manrope,sans-serif!important;color:#172A3F!important}
+#app-shell .geometry-widget-head p{font-size:13px!important;line-height:1.5!important;color:#667384!important}
+#app-shell .geometry-widget-head>b{padding:6px 9px!important;border:0!important;border-radius:6px!important;background:#17314A!important;color:#F1E8D6!important;font:700 10px "DM Mono",monospace!important}
+#app-shell .geometry-shape-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+#app-shell .geometry-shape-tile{grid-template-rows:68px auto auto!important;min-height:116px!important;padding:10px 8px!important;gap:5px!important;border:1px solid #D8CEBD!important;border-radius:8px!important;background:#F8F4EB!important}
+#app-shell .geometry-shape-tile:hover,#app-shell .geometry-shape-tile:focus-visible{transform:translateY(-2px)!important;border-color:#B69A68!important;background:#FFFDF8!important;box-shadow:0 7px 16px rgba(23,42,63,.09)!important}
+#app-shell .geometry-shape-index{font-size:9px!important;color:#8B806F!important}
+#app-shell .geometry-shape-art{height:68px!important}
+#app-shell .geometry-shape-art .geometry-diagram-svg{max-width:110px!important;max-height:64px!important;height:64px!important}
+#app-shell .geometry-shape-tile>b{font:650 13px/1.35 Manrope,sans-serif!important;white-space:normal!important;color:#172A3F!important}
+#app-shell .geometry-shape-tile>small{font:600 10px "DM Mono",monospace!important;color:#7A756C!important}
+#app-shell .geometry-shape-card{padding:20px!important;border-radius:10px!important;background:#F1E8D6!important;color:#172A3F!important}
+#app-shell .geometry-shape-card-head b{font-size:17px!important}
+#app-shell .geometry-shape-description,#app-shell .geometry-shape-approach-body{font-size:14px!important;line-height:1.7!important}
+#app-shell .geometry-shape-formula{font-size:16px!important}
+#app-shell .geometry-open-calculator{padding:18px!important;border:0!important;border-radius:10px!important;background:#F1E8D6!important;color:#172A3F!important}
+#app-shell .geometry-open-calculator h2{font-size:21px!important;color:#172A3F!important}
+#app-shell .geometry-open-calculator p{font-size:14px!important;color:#596779!important}
+#app-shell .geometry-calculator-page{gap:17px!important}
+#app-shell .geometry-calculator-intro,#app-shell .geometry-calculator-panel,#app-shell .geometry-input-panel,#app-shell .geometry-model-panel,#app-shell .geometry-results-panel{padding:20px!important;border:0!important;border-radius:11px!important;background:#F1E8D6!important;color:#172A3F!important;box-shadow:0 8px 22px rgba(0,0,0,.1)!important}
+#app-shell .geometry-calculator-intro h1,#app-shell .geometry-calculator-heading h2{font-size:25px!important;color:#172A3F!important}
+#app-shell .geometry-calculator-intro p,#app-shell .geometry-calculator-note{font-size:14px!important;line-height:1.7!important;color:#596779!important}
+#app-shell .geometry-calculator-toolbar{gap:12px!important}
+#app-shell .geometry-calculator-toolbar select,#app-shell .geometry-input-field input,#app-shell .geometry-input-field select{min-height:46px!important;padding:10px 12px!important;border:1px solid #D2C6B2!important;border-radius:8px!important;background:#FBF8F1!important;color:#172A3F!important;font-size:15px!important}
+#app-shell .geometry-input-field label,#app-shell .geometry-input-field>span{font-size:13px!important;color:#42566B!important}
+#app-shell .geometry-results-panel{background:#102338!important;color:#F1E8D6!important}
+#app-shell .geometry-results-panel h2,#app-shell .geometry-results-panel h3,#app-shell .geometry-results-panel p{color:#F1E8D6!important}
+#app-shell .geometry-result-card{padding:18px!important;border:1px solid rgba(210,189,145,.22)!important;border-radius:9px!important;background:#F1E8D6!important;color:#172A3F!important}
+#app-shell .geometry-result-feature{font:650 clamp(27px,3vw,38px)/1.2 "DM Mono",monospace!important;color:#172A3F!important}
+#app-shell .geometry-result-formula,#app-shell .geometry-substitution{font-size:15px!important;line-height:1.8!important}
+#app-shell .geometry-formula-label{font-size:10px!important;letter-spacing:.12em!important}
+#app-shell .geometry-copy-result{min-height:40px!important;padding:9px 13px!important;border-radius:7px!important;font-size:13px!important}
+#app-shell .geometry-model-dialog{border-radius:13px!important;padding:22px!important}
+#app-shell .geometry-model-dialog h2{font-size:25px!important}
+#app-shell .geometry-model-hint{font-size:14px!important;line-height:1.65!important}
+#app-shell .geometry-validation{font-size:13px!important;line-height:1.6!important}
+#app-shell .vault-guide-card{border-radius:10px!important}
+#app-shell .vault-guide-card>summary{padding:18px!important;font-size:15px!important}
+#app-shell .vault-guide-title b{font-size:17px!important}
+#app-shell .vault-guide-title small{font-size:12px!important}
+#app-shell .vault-guide-content{padding:18px!important}
+#app-shell .vault-guide-card p,#app-shell .vault-guide-card li{font-size:15px!important;line-height:1.75!important}
+#app-shell .simple-machine-lab .eyebrow{font-size:10px!important}
+#app-shell .app-footer span{font-size:10px}
+@media(max-width:1100px){
+ #app-shell .geometry-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #app-shell .geometry-shape-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #app-shell .simple-machine-controls{grid-template-columns:1fr}
+ #app-shell .profile-card{grid-template-columns:145px minmax(0,1fr)}
+}
+@media(max-width:760px){
+ #app-shell .page-content{padding:20px 14px 28px}
+ #app-shell .topbar{min-height:64px;padding-inline:12px}
+ #app-shell .page-heading{margin-bottom:20px}
+ #app-shell .page-heading h1{font-size:28px!important}
+ #app-shell .page-heading p{font-size:14px!important}
+ #app-shell .card,#app-shell .card.dark{padding:17px}
+ #app-shell .global-quick-launch{overflow-x:auto;justify-content:flex-start;scrollbar-width:thin;padding:8px 12px}
+ #app-shell .global-quick-launch button{flex:0 0 auto}
+ #app-shell .dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app-shell .student-id-photo{width:112px;height:126px}
+ #app-shell .student-id-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app-shell .profile-card{grid-template-columns:1fr;text-align:left}
+ #app-shell .profile-photo{width:142px;height:154px;margin:0}
+ #app-shell .profile-kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app-shell .geometry-category-grid{grid-template-columns:1fr!important}
+ #app-shell .geometry-shape-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #app-shell .geometry-category-widget{padding:15px!important}
+ #app-shell .geometry-shape-tile{min-height:108px!important}
+ #app-shell .geometry-calculator-grid{grid-template-columns:1fr!important}
+ #app-shell .geometry-calculator-intro,#app-shell .geometry-calculator-panel,#app-shell .geometry-input-panel,#app-shell .geometry-model-panel,#app-shell .geometry-results-panel{padding:15px!important}
+ #app-shell .simple-machine-lab{padding:15px}
+ #app-shell .simple-machine-heading h3{font-size:19px}
+ #app-shell .simple-machine-tabs{overflow-x:auto;flex-wrap:nowrap}
+ #app-shell .simple-machine-tab{flex:0 0 auto}
+ #app-shell .simple-machine-stage{min-height:190px;padding:8px}
+ #app-shell .simple-machine-readout{grid-template-columns:1fr}
+ #app-shell .calendar-day{min-height:52px;padding:6px}
+ #app-shell .calendar-day-name{font-size:9px}
+ #app-shell .time-large-readout{font-size:38px}
+ #app-shell .app-footer{padding:14px;gap:8px}
+}
+@media(max-width:390px){
+ #app-shell .geometry-shape-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #app-shell .student-id-grid{grid-template-columns:1fr 1fr}
+ #app-shell .dashboard-stats{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
