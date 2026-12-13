@@ -19,8 +19,7 @@
   }
   function controls(lab) {
     const host = lab.querySelector('.simple-machine-controls');
-    if (!host || host.dataset.engineControls === 'true') return;
-    host.dataset.engineControls = 'true';
+    if (!host || host.querySelector('[data-machine-input="crankAngle"]')) return;
     host.innerHTML =
       '<label class="simple-machine-control"><span>Crank angle · rotate the engine</span><div><input type="range" min="0" max="360" step="5" value="35" data-machine-input="crankAngle"><output>35°</output></div></label>' +
       '<label class="simple-machine-control"><span>Engine speed</span><div><input type="range" min="600" max="3600" step="100" value="1800" data-machine-input="rpm"><output>1800 rpm</output></div></label>';
@@ -131,6 +130,7 @@
     const stage=lab.querySelector('.simple-machine-stage'), readout=lab.querySelector('.simple-machine-readout');
     if(stage) stage.innerHTML=m.html;
     if(readout) readout.innerHTML='<article><b>'+m.title+'</b><span>'+m.detail+'</span></article>';
+    lab.querySelectorAll('[data-machine-input]').forEach(input=>{const output=input.parentElement.querySelector('output');if(output){const unit=input.dataset.machineInput==='crankAngle'?'°':input.dataset.machineInput==='rpm'?' rpm':input.dataset.machineInput==='pull'||input.dataset.machineInput==='position'?' cm':input.dataset.machineInput==='angle'?'°':input.dataset.machineInput==='rotation'?'°':'';output.textContent=input.value+unit;}});
   }
   function upgrade(lab) {
     if(!lab) return;
