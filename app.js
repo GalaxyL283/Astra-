@@ -1506,7 +1506,7 @@ g.reset=reset;g.step=step;g.draw=draw;g.onKey=e=>{if([' ','arrowup','w'].include
       const dh=duck?25:53,dw=duck?58:42,dx=120,dy=dinoY;for(const o of obstacles){const hit=dx+dw-8>o.x+4&&dx+7<o.x+o.width-3&&dy+dh-4>o.y+4&&dy+5<o.y+o.height;if(hit){g.end('The dinosaur hit an obstacle.');return;}}
     }
     function drawDino(){
-      const x=120,y=dinoY;c.save();c.translate(x,y);c.shadowColor='rgba(8,24,36,.35)';c.shadowBlur=8;c.shadowOffsetY=3;
+      const x=120,y=dinoY;c.save();c.translate(x,y);c.scale(.68,1);c.shadowColor='rgba(8,24,36,.35)';c.shadowBlur=8;c.shadowOffsetY=3;
       if(duck){
         c.fillStyle='#637D70';c.beginPath();c.moveTo(-6,28);c.quadraticCurveTo(3,9,22,12);c.lineTo(39,9);c.quadraticCurveTo(51,9,56,20);c.lineTo(67,20);c.lineTo(66,30);c.lineTo(51,32);c.lineTo(44,40);c.lineTo(30,39);c.lineTo(25,32);c.lineTo(8,37);c.closePath();c.fill();
         c.fillStyle='#E6D4AD';c.beginPath();c.ellipse(35,28,17,6,0,0,Math.PI*2);c.fill();c.fillStyle='#EADCBF';c.beginPath();c.arc(59,17,2.6,0,Math.PI*2);c.fill();
