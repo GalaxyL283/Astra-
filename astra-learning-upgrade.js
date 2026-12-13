@@ -218,7 +218,8 @@
 
   new MutationObserver(()=>{
     root.querySelectorAll('.cell-explorer-viewer-note').forEach(node=>{
-      node.textContent='Select an invisible target area on the illustration to open its structure reference, or choose a structure from the index.';
+      const note='Select any part of the illustration to open the nearest structure reference, or choose a structure from the index.';
+      if(node.textContent!==note) node.textContent=note;
     });
   }).observe(root,{subtree:true,childList:true});
 })();
