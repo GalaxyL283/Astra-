@@ -689,3 +689,16 @@
   color:#F1E8D6!important;
   text-shadow:0 0 12px rgba(220,191,143,.13);
 }
+
+/* Remaining Formula Vault labels on navy controls also use beige. */
+#app-shell .vault-subject-switcher>label,
+#app-shell .vault-grade-filter>span,
+#app-shell .vault-grade-tab,
+#app-shell .vault-grade-tab.active,
+#app-shell .vault-subject-count{
+  color:#F1E8D6!important;
+}
+#app-shell .vault-subject-switcher button,
+#app-shell .vault-subject-switcher select{
+  color:#F1E8D6!important;
+}
