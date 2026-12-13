@@ -166,6 +166,24 @@
   observer.observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:['data-machine']});
   root.querySelectorAll('[data-simple-machine-lab]').forEach(upgrade);
 
+  // A click anywhere on a diagram chooses the nearest invisible target.
+  // The explicit buttons remain the source of truth for which overlay opens.
+  root.addEventListener('click', event => {
+    const stage = event.target.closest('.cell-image-stage, .cycle-image-stage');
+    if (!stage || event.target.closest('button[data-action]')) return;
+    const targets = Array.from(stage.querySelectorAll('.cell-image-hotspot, .cycle-image-hotspot'));
+    if (!targets.length) return;
+    let nearest = null, nearestDistance = Infinity;
+    targets.forEach(target => {
+      const box = target.getBoundingClientRect();
+      const dx = event.clientX - (box.left + box.width/2);
+      const dy = event.clientY - (box.top + box.height/2);
+      const d = dx*dx + dy*dy;
+      if (d < nearestDistance) { nearestDistance = d; nearest = target; }
+    });
+    if (nearest) nearest.click();
+  });
+
   function improveFormula(dialog) {
     if(!dialog || dialog.dataset.astraEnhanced==='true') return;
     dialog.dataset.astraEnhanced='true';
