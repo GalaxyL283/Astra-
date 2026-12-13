@@ -269,3 +269,483 @@ button{ -webkit-tap-highlight-color:transparent }
  html{scroll-behavior:auto}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* =========================================================
+   FORMULA VAULT — FIVE-SUBJECT NAVY / BEIGE / BLOSSOM SYSTEM
+   Maths · Physics · Chemistry · Biology · Geometry
+   ========================================================= */
+:root{
+  --astra-blossom:#CC879D;
+  --astra-blossom-soft:#E9B7C6;
+  --astra-blossom-wash:#F4E5E9;
+  --astra-subject-canvas:#0B1D2E;
+  --astra-subject-paper:#F1E8D6;
+}
+
+/* Every subject sits on a continuous navy canvas. */
+#app-shell .vault-intro,
+#app-shell .formula-library-card,
+#app-shell .formula-subject-section,
+#app-shell .vault-content-block,
+#app-shell .quadratic-review-block,
+#app-shell .formula-geometry-host,
+#app-shell .formula-geometry-host .geometry-page{
+  background:var(--astra-subject-canvas)!important;
+  color:#F1E8D6!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#app-shell .vault-intro{
+  margin:16px 0!important;
+  padding:25px 27px!important;
+  border-radius:13px!important;
+  box-shadow:inset 0 0 0 1px rgba(210,189,145,.13)!important;
+}
+#app-shell .vault-intro h2{color:#F1E8D6!important;font-size:clamp(23px,2.3vw,30px)!important}
+#app-shell .vault-intro p{color:#C1C9D0!important;font-size:15px!important;line-height:1.75!important}
+#app-shell .vault-intro-stats{border-left-color:rgba(210,189,145,.2)!important}
+#app-shell .vault-intro-stats b{color:var(--astra-blossom-soft)!important;font-size:27px!important}
+#app-shell .vault-intro-stats span{color:#C3C9CF!important;font-size:10px!important}
+
+#app-shell .vault-grade-filter{
+  background:#10263B!important;
+  border:1px solid rgba(210,189,145,.16)!important;
+  border-radius:10px!important;
+  padding:12px 14px!important;
+}
+#app-shell .vault-grade-filter>span{color:#C6B38C!important;font-size:11px!important}
+#app-shell .vault-grade-tab{
+  min-height:36px!important;
+  padding:8px 12px!important;
+  border:1px solid transparent!important;
+  border-radius:7px!important;
+  color:#E6E1D8!important;
+  font:700 11px Manrope,sans-serif!important;
+  transition:background .2s var(--astra-ease),color .2s var(--astra-ease),border-color .2s var(--astra-ease),transform .2s var(--astra-ease)!important;
+}
+#app-shell .vault-grade-tab:hover,
+#app-shell .vault-grade-tab.active{
+  background:rgba(204,135,157,.17)!important;
+  border-color:rgba(204,135,157,.72)!important;
+  color:#F3DDE4!important;
+  transform:translateY(-1px);
+}
+
+/* The library is a navy frame; only the individual learning cards are beige. */
+#app-shell .formula-vault-layout{gap:16px!important;align-items:start!important}
+#app-shell .formula-library-card{
+  min-width:0!important;
+  padding:22px!important;
+  border-radius:13px!important;
+  background:var(--astra-subject-canvas)!important;
+  color:#F1E8D6!important;
+  box-shadow:inset 0 0 0 1px rgba(210,189,145,.14)!important;
+}
+#app-shell .formula-library-card .card-head h3,
+#app-shell .formula-library-card .card-head b,
+#app-shell .formula-library-card .card-head span{color:#F1E8D6!important}
+#app-shell .formula-library-card .card-head .muted,
+#app-shell .formula-library-card .tiny,
+#app-shell .formula-library-card .muted{color:#B9C4CF!important}
+#app-shell .formula-library-card .search-input{
+  min-height:46px!important;
+  margin:11px 0 17px!important;
+  padding:10px 13px!important;
+  border:1px solid rgba(210,189,145,.23)!important;
+  border-radius:8px!important;
+  background:#F8F4EB!important;
+  color:#172A3F!important;
+  font-size:15px!important;
+}
+#app-shell .formula-add-card{
+  background:var(--astra-subject-paper)!important;
+  color:#172A3F!important;
+  border:0!important;
+  border-radius:12px!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.13)!important;
+}
+#app-shell .formula-add-card .card-head h3,
+#app-shell .formula-add-card h3{color:#172A3F!important}
+#app-shell .formula-add-card p,
+#app-shell .formula-add-card .muted,
+#app-shell .formula-add-card .tiny{color:#5E6B79!important}
+
+/* Sub-headings and section labels are legible against navy, without pale divider seams. */
+#app-shell .vault-subject-intro{
+  margin:0 0 17px!important;
+  padding:20px!important;
+  border:1px solid rgba(210,189,145,.15)!important;
+  border-radius:11px!important;
+  background:#10263B!important;
+  color:#F1E8D6!important;
+}
+#app-shell .vault-subject-symbol{
+  background:#1A344D!important;
+  border:1px solid rgba(204,135,157,.35)!important;
+  color:var(--astra-blossom-soft)!important;
+}
+#app-shell .vault-subject-intro h2{color:#F1E8D6!important;font-size:clamp(20px,2vw,25px)!important}
+#app-shell .vault-subject-intro p{color:#CBD1D6!important;font-size:15px!important;line-height:1.7!important}
+#app-shell .vault-curriculum-note{color:#D2BD91!important;font-size:10px!important}
+#app-shell .vault-curriculum-note span{color:#BFC8D0!important;font-size:12px!important}
+#app-shell .vault-subject-sources a{color:#E6B8C6!important;font-size:12px!important}
+#app-shell .vault-subject-count{color:#E6B8C6!important;font-size:12px!important}
+#app-shell .vault-guides-heading{
+  color:#E6D7BA!important;
+  border-bottom:1px solid rgba(210,189,145,.2)!important;
+  font:700 11px "DM Mono",monospace!important;
+  letter-spacing:.13em!important;
+}
+#app-shell .vault-subgroup-title{
+  color:#E6D7BA!important;
+  font:700 11px "DM Mono",monospace!important;
+  letter-spacing:.12em!important;
+}
+#app-shell .vault-subgroup-title span,
+#app-shell .vault-guides-heading span{color:#E8B8C6!important}
+
+/* Premium beige reference cards on the navy canvas. */
+#app-shell .formula-card-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:15px!important;
+  padding:0!important;
+  margin:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#app-shell .formula-card-grid>.formula-card{
+  position:relative!important;
+  min-width:0!important;
+  min-height:190px!important;
+  padding:20px!important;
+  overflow:hidden!important;
+  border:1px solid rgba(23,42,63,.08)!important;
+  border-radius:10px!important;
+  background:var(--astra-subject-paper)!important;
+  color:#172A3F!important;
+  box-shadow:0 7px 18px rgba(0,0,0,.13)!important;
+  cursor:zoom-in!important;
+  transition:transform .24s var(--astra-ease),box-shadow .24s var(--astra-ease),border-color .24s var(--astra-ease),background .24s var(--astra-ease)!important;
+}
+#app-shell .formula-card-grid>.formula-card::before{
+  content:"";
+  position:absolute;
+  inset:0 auto 0 0;
+  width:3px;
+  background:var(--astra-blossom);
+  opacity:0;
+  transform:scaleY(.45);
+  transform-origin:center;
+  transition:opacity .22s var(--astra-ease),transform .22s var(--astra-ease);
+}
+#app-shell .formula-card-grid>.formula-card:hover,
+#app-shell .formula-card-grid>.formula-card:focus-within{
+  transform:translateY(-4px)!important;
+  border-color:var(--astra-blossom)!important;
+  background:#F5EBDD!important;
+  box-shadow:0 13px 27px rgba(204,135,157,.19),0 8px 20px rgba(0,0,0,.16)!important;
+}
+#app-shell .formula-card-grid>.formula-card:hover::before,
+#app-shell .formula-card-grid>.formula-card:focus-within::before{opacity:1;transform:scaleY(1)}
+#app-shell .formula-card-title-row{align-items:flex-start!important;gap:12px!important}
+#app-shell .formula-card-title-row>b{
+  color:#172A3F!important;
+  font:700 18px/1.4 Manrope,sans-serif!important;
+  letter-spacing:-.025em!important;
+}
+#app-shell .formula-card-grades{display:flex;gap:5px;flex-wrap:wrap}
+#app-shell .formula-card-grades .vault-grade-pill,
+#app-shell .formula-card .vault-grade-pill{
+  background:#E6DCCB!important;
+  color:#46596C!important;
+  border:1px solid #D8CBB7!important;
+  font:700 10px "DM Mono",monospace!important;
+}
+#app-shell .formula-card .formula-expression{
+  margin:13px 0 9px!important;
+  color:#142B43!important;
+  font:600 clamp(23px,2.1vw,31px)/1.4 "Space Grotesk",Manrope,sans-serif!important;
+  overflow-wrap:anywhere!important;
+}
+#app-shell .formula-card-main>small{
+  display:block!important;
+  color:#536274!important;
+  font-size:14px!important;
+  line-height:1.7!important;
+}
+#app-shell .formula-card-actions{margin-top:15px!important;gap:8px!important}
+#app-shell .formula-card .btn-quiet,
+#app-shell .formula-card .formula-expand-btn{
+  min-height:38px!important;
+  padding:8px 12px!important;
+  border:1px solid #D6C4C4!important;
+  border-radius:7px!important;
+  background:#F7F0E8!important;
+  color:#344A60!important;
+  font-size:13px!important;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease!important;
+}
+#app-shell .formula-card .btn-quiet:hover,
+#app-shell .formula-card .formula-expand-btn:hover{
+  background:#F2DFE5!important;
+  border-color:var(--astra-blossom)!important;
+  color:#75485A!important;
+  transform:translateY(-1px);
+}
+
+/* Expandable study guides: beige panels, navy information, pink open/hover feedback. */
+#app-shell .vault-guide-grid{display:grid!important;grid-template-columns:1fr!important;gap:11px!important}
+#app-shell .vault-guide-card{
+  overflow:hidden!important;
+  border:1px solid #DDD1BE!important;
+  border-radius:10px!important;
+  background:var(--astra-subject-paper)!important;
+  color:#172A3F!important;
+  box-shadow:0 6px 16px rgba(0,0,0,.11)!important;
+  transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease!important;
+}
+#app-shell .vault-guide-card:hover,
+#app-shell .vault-guide-card[open]{
+  border-color:var(--astra-blossom)!important;
+  box-shadow:0 10px 22px rgba(204,135,157,.16),0 5px 14px rgba(0,0,0,.12)!important;
+}
+#app-shell .vault-guide-card>summary{
+  min-height:68px!important;
+  padding:17px 19px!important;
+  color:#172A3F!important;
+  transition:background .2s ease,color .2s ease!important;
+}
+#app-shell .vault-guide-card>summary:hover,
+#app-shell .vault-guide-card[open]>summary{
+  background:var(--astra-blossom-wash)!important;
+}
+#app-shell .vault-guide-index{color:#A36B7E!important}
+#app-shell .vault-guide-title b{color:#172A3F!important;font-size:17px!important}
+#app-shell .vault-guide-title small{color:#657184!important;font-size:12px!important}
+#app-shell .vault-guide-open{color:#946779!important;font-size:11px!important}
+#app-shell .vault-guide-content{
+  padding:19px!important;
+  border-top:1px solid #E1D3C7!important;
+  background:#F8F4EB!important;
+  color:#172A3F!important;
+  animation:astraVaultReveal .24s var(--astra-ease) both;
+}
+#app-shell .vault-guide-content h4{color:#172A3F!important;font-size:17px!important}
+#app-shell .vault-guide-content p,
+#app-shell .vault-guide-content li{color:#4D5D6E!important;font-size:15px!important;line-height:1.75!important}
+#app-shell .vault-guide-content .vault-equation,
+#app-shell .vault-guide-content .vault-example,
+#app-shell .vault-guide-content .vault-note,
+#app-shell .vault-guide-content .vault-table-wrap{
+  border:1px solid #E0D5C4!important;
+  border-radius:9px!important;
+  background:#EFE6D6!important;
+  color:#172A3F!important;
+}
+#app-shell .vault-guide-content svg,
+#app-shell .vault-guide-content img,
+#app-shell .formula-expanded-dialog svg,
+#app-shell .formula-expanded-dialog img{
+  max-width:100%!important;
+  height:auto;
+}
+#app-shell .vault-guide-content .vault-table-wrap{overflow-x:auto}
+#app-shell .vault-guide-content table{color:#172A3F!important}
+#app-shell .vault-guide-content td{color:#34495D!important}
+
+/* Simple-machine lab is a premium paper panel within the Physics navy workspace. */
+#app-shell .vault-featured-machine,
+#app-shell .simple-machine-feature-panel{
+  margin:15px 0!important;
+  padding:20px!important;
+  border:0!important;
+  border-radius:12px!important;
+  background:var(--astra-subject-paper)!important;
+  color:#172A3F!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.13)!important;
+}
+#app-shell .simple-machine-feature-intro h3{color:#172A3F!important;font-size:21px!important}
+#app-shell .simple-machine-feature-intro p{color:#596779!important;font-size:14px!important}
+
+/* Chemistry periodic/elements reference and Biology cycle/diagram cards follow the same paper surface. */
+#app-shell .chemistry-reference-card,
+#app-shell .biology-exact-cycle-poster,
+#app-shell .biology-cycle-card,
+#app-shell .cycle-card,
+#app-shell .cell-explorer-viewer-card,
+#app-shell .cell-explorer-index-card{
+  background:var(--astra-subject-paper)!important;
+  color:#172A3F!important;
+  border:0!important;
+  border-radius:11px!important;
+}
+#app-shell .chemistry-reference-card h3,
+#app-shell .biology-exact-cycle-poster h3,
+#app-shell .biology-cycle-card h3{color:#172A3F!important}
+#app-shell .biology-cycle-grid{gap:14px!important}
+#app-shell .biology-cycle-card,
+#app-shell .cycle-card{padding:17px!important;box-shadow:0 7px 18px rgba(0,0,0,.1)!important}
+#app-shell .cell-explorer-workspace{gap:14px!important}
+#app-shell .cell-explorer-viewer-card,#app-shell .cell-explorer-index-card{
+  border:0!important;
+  box-shadow:0 7px 18px rgba(0,0,0,.11)!important;
+}
+#app-shell .cell-explorer-toolbar{border-bottom-color:#D7CCBA!important}
+#app-shell .cell-explorer-toolbar>div b,
+#app-shell .cell-explorer-index-head h2{color:#172A3F!important}
+#app-shell .cell-explorer-toolbar>div span{color:#9C7180!important}
+#app-shell .cell-explorer-viewer-note{color:#5D6A79!important}
+#app-shell .cell-explorer-item{background:#E8DECE!important;color:#172A3F!important;border-color:#D8CBB8!important}
+#app-shell .cell-explorer-item>b{color:#172A3F!important;font-size:14px!important}
+#app-shell .cell-explorer-item>small{color:#5C6876!important;font-size:12px!important}
+#app-shell .cell-explorer-item:hover,
+#app-shell .cell-explorer-item[aria-selected=true]{background:#F2DFE5!important;border-color:var(--astra-blossom)!important}
+#app-shell .cell-explorer-search{background:#FBF8F1!important;color:#172A3F!important;border-color:#D4C8B6!important}
+
+/* Expanded formula reference: generous reading area, clear figures and pink interaction details. */
+#app-shell .formula-expanded-dialog{
+  width:min(960px,calc(100vw - 32px))!important;
+  max-height:min(90vh,900px)!important;
+  padding:clamp(20px,3vw,32px)!important;
+  border:1px solid rgba(204,135,157,.7)!important;
+  border-radius:13px!important;
+  background:#F1E8D6!important;
+  color:#172A3F!important;
+  box-shadow:0 25px 80px rgba(0,0,0,.38),0 0 0 5px rgba(204,135,157,.08)!important;
+}
+#app-shell .formula-expanded-dialog .formula-expanded-head{
+  border-bottom:1px solid #D9C9BE!important;
+  padding-bottom:15px!important;
+}
+#app-shell .formula-expanded-dialog .eyebrow{color:#9B687B!important}
+#app-shell .formula-expanded-dialog .formula-card-title-row>b{font-size:23px!important;color:#172A3F!important}
+#app-shell .formula-expanded-dialog .formula-expression{font-size:clamp(29px,4vw,46px)!important;color:#142B43!important}
+#app-shell .formula-expanded-dialog .formula-card-main>small{font-size:15px!important;line-height:1.8!important;color:#536274!important}
+#app-shell .formula-expanded-dialog .geo-disclosure{
+  margin-top:17px!important;
+  padding:0!important;
+  border:1px solid #DCC8CC!important;
+  border-radius:9px!important;
+  background:#F8F4EB!important;
+  overflow:hidden!important;
+}
+#app-shell .formula-expanded-dialog .geo-disclosure>summary{
+  padding:13px 15px!important;
+  color:#75495A!important;
+  background:#F2E2E7!important;
+  font-size:14px!important;
+  font-weight:750!important;
+}
+#app-shell .formula-expanded-dialog .geo-disclosure[open]>summary{border-bottom:1px solid #DFC7CF}
+#app-shell .formula-expanded-dialog .geo-disclosure>*:not(summary){padding:15px!important}
+#app-shell .formula-expanded-dialog svg{display:block;max-width:100%!important;margin-inline:auto}
+#app-shell .formula-expand-backdrop{backdrop-filter:blur(8px)!important;background:rgba(4,13,23,.76)!important}
+
+/* Geometry subject — navy workspace, beige shape widgets and rose hover/model states. */
+#app-shell .formula-geometry-host{margin-top:14px!important;padding:15px!important;border-radius:13px!important}
+#app-shell .formula-geometry-host .geometry-vault-search{
+  background:#F1E8D6!important;color:#172A3F!important;border:0!important;border-radius:9px!important;
+  padding:12px 15px!important;margin-bottom:14px!important;
+}
+#app-shell .formula-geometry-host .geometry-vault-search label{color:#344A60!important;font-size:11px!important}
+#app-shell .formula-geometry-host .geometry-vault-search .search-input{font-size:15px!important;min-height:44px!important}
+#app-shell .geometry-page{background:transparent!important;color:#F1E8D6!important}
+#app-shell .geometry-hero,
+#app-shell .geometry-overview-card,
+#app-shell .geometry-category-widget,
+#app-shell .geometry-shape-card,
+#app-shell .geometry-open-calculator{
+  background:var(--astra-subject-paper)!important;
+  color:#172A3F!important;
+  border:0!important;
+  box-shadow:0 7px 18px rgba(0,0,0,.13)!important;
+}
+#app-shell .geometry-hero h1,
+#app-shell .geometry-widget-head h3,
+#app-shell .geometry-open-calculator h2{color:#172A3F!important}
+#app-shell .geometry-hero p,
+#app-shell .geometry-widget-head p,
+#app-shell .geometry-open-calculator p{color:#596779!important}
+#app-shell .geometry-category-widget{
+  border-radius:11px!important;
+  transition:transform .22s var(--astra-ease),box-shadow .22s ease!important;
+}
+#app-shell .geometry-category-widget:hover{
+  transform:translateY(-3px)!important;
+  box-shadow:0 12px 25px rgba(204,135,157,.18),0 7px 18px rgba(0,0,0,.13)!important;
+}
+#app-shell .geometry-shape-tile{
+  background:#FAF7F0!important;
+  color:#172A3F!important;
+  border:1px solid #DCD1C0!important;
+  border-radius:8px!important;
+  transition:transform .2s var(--astra-ease),background .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+}
+#app-shell .geometry-shape-tile>b{color:#172A3F!important;font-size:13px!important}
+#app-shell .geometry-shape-tile>small{color:#657184!important;font-size:10px!important}
+#app-shell .geometry-shape-tile:hover,
+#app-shell .geometry-shape-tile:focus-visible{
+  transform:translateY(-3px)!important;
+  background:#F7E8EC!important;
+  border-color:var(--astra-blossom)!important;
+  box-shadow:0 8px 18px rgba(204,135,157,.18)!important;
+}
+#app-shell .geometry-model-dialog{
+  border:1px solid var(--astra-blossom)!important;
+  border-radius:12px!important;
+  background:#F1E8D6!important;
+  color:#172A3F!important;
+  box-shadow:0 24px 80px rgba(0,0,0,.4),0 0 0 5px rgba(204,135,157,.08)!important;
+}
+#app-shell .geometry-model-dialog header span,
+#app-shell .geometry-model-dialog h2,
+#app-shell .geometry-model-formulas p,
+#app-shell .geometry-model-detail h3,
+#app-shell .geometry-model-detail p,
+#app-shell .geometry-model-hint{color:#172A3F!important}
+#app-shell .geometry-model-art,
+#app-shell .geometry-model-formulas p,
+#app-shell .geometry-model-detail{
+  background:#F8F4EB!important;
+  border-color:#DCD1C0!important;
+  border-radius:9px!important;
+}
+#app-shell .geometry-model-calculator,
+#app-shell .geometry-model-return{background:#17314A!important;color:#F1E8D6!important;border:1px solid #17314A!important}
+#app-shell .geometry-model-dialog button:hover{border-color:var(--astra-blossom)!important}
+#app-shell .geometry-results-panel{background:#10263B!important;color:#F1E8D6!important}
+#app-shell .geometry-result-card{background:#F1E8D6!important;color:#172A3F!important;border:1px solid rgba(204,135,157,.25)!important}
+
+/* Responsive: retain legibility and navy gutters; never squeeze the formula cards. */
+@media(max-width:980px){
+ #app-shell .formula-vault-layout{grid-template-columns:1fr!important}
+ #app-shell .formula-add-card{max-width:none}
+ #app-shell .formula-library-card{padding:17px!important}
+ #app-shell .formula-geometry-host{padding:10px!important}
+}
+@media(max-width:640px){
+ #app-shell .formula-card-grid{grid-template-columns:1fr!important;gap:12px!important}
+ #app-shell .formula-card-grid>.formula-card{min-height:0!important;padding:18px!important}
+ #app-shell .vault-intro{align-items:flex-start!important;flex-direction:column!important;padding:19px!important}
+ #app-shell .vault-intro-stats{border-left:0!important;border-top:1px solid rgba(210,189,145,.2)!important;padding:12px 0 0!important;width:100%}
+ #app-shell .vault-subject-intro{grid-template-columns:42px minmax(0,1fr)!important;padding:15px!important}
+ #app-shell .vault-subject-symbol{width:38px!important;height:38px!important}
+ #app-shell .vault-subject-count{grid-column:2}
+ #app-shell .formula-expanded-dialog{width:calc(100vw - 18px)!important;max-height:92vh!important;padding:17px!important}
+ #app-shell .geometry-shape-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #app-shell .geometry-shape-tile{min-height:105px!important}
+}
+@keyframes astraVaultReveal{
+ from{opacity:0;transform:translateY(5px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+ #app-shell .formula-card-grid>.formula-card,
+ #app-shell .vault-guide-card,
+ #app-shell .geometry-category-widget,
+ #app-shell .geometry-shape-tile{transition:none!important}
+ #app-shell .vault-guide-content{animation:none!important}
+}
