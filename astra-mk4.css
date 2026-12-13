@@ -73,3 +73,95 @@
 @media(prefers-reduced-motion:reduce){
  #app-shell .mk4-task-progress span{transition:none}
 }
+
+
+/* MK-IV readability pass: raise the type scale without making the layout loud. */
+#app-shell {font-size:16px!important}
+#app-shell .page-content {font-size:15px!important}
+#app-shell .page-heading p {font-size:15px!important;line-height:1.7!important}
+#app-shell .page-kicker {font-size:10px!important}
+#app-shell .breadcrumb {font-size:12px!important}
+#app-shell .breadcrumb b {font-size:14px!important}
+#app-shell .top-date,#app-shell .top-user {font-size:13px!important}
+#app-shell .nav-group>summary {font-size:12px!important}
+#app-shell .nav-link {font-size:13px!important}
+#app-shell .global-quick-launch button {font-size:12px!important}
+#app-shell .card-head h3 {font-size:16px!important}
+#app-shell .eyebrow,#app-shell .tag {font-size:10px!important}
+#app-shell .btn {font-size:13px!important;min-height:40px!important}
+#app-shell .btn.small {font-size:11px!important;min-height:34px!important}
+#app-shell input.control,#app-shell select.control,#app-shell textarea.control,#app-shell .control,#app-shell .search-input {font-size:14px!important;min-height:42px!important}
+#app-shell .field {font-size:13px!important}
+#app-shell .field>span {font-size:11px!important}
+#app-shell .notice {font-size:13px!important;line-height:1.65!important}
+#app-shell .list-main b {font-size:14px!important}
+#app-shell .list-main small {font-size:12px!important}
+#app-shell .stat-label {font-size:10px!important}
+#app-shell .profile-kv .kv small,#app-shell .kv small {font-size:10px!important}
+#app-shell .profile-kv .kv b,#app-shell .kv b {font-size:13px!important}
+#app-shell .student-id-grid small {font-size:10px!important}
+#app-shell .student-id-grid b {font-size:13px!important}
+#app-shell .dashboard-geometry-copy p {font-size:13px!important}
+#app-shell .mk4-task-title {font-size:13px!important}
+#app-shell .mk4-task-meta {font-size:11px!important}
+#app-shell .mk4-plan-stat {font-size:13px!important}
+#app-shell .mk4-plan-note {font-size:12px!important}
+#app-shell .mk4-task-priority {font-size:9px!important}
+
+/* Formula Vault: every learning/reference card uses the same warm beige paper surface. */
+#app-shell .formula-card,
+#app-shell .formula-add-card,
+#app-shell .formula-library-card,
+#app-shell .vault-guide-card,
+#app-shell .quadratic-review-block,
+#app-shell .quadratic-review-card,
+#app-shell .vault-content-block>.card,
+#app-shell .formula-vault-layout>.card,
+#app-shell .formula-subject-section .card,
+#app-shell .vault-featured-machine,
+#app-shell .simple-machine-feature-panel {
+  background:var(--astra-beige,#EFE8D8)!important;
+  color:var(--astra-ink,#1E293B)!important;
+  border:1px solid #D6CCBB!important;
+  border-radius:12px 5px 12px 5px!important;
+  box-shadow:0 5px 16px rgba(5,16,28,.08)!important;
+}
+#app-shell .formula-card-grid {gap:14px!important}
+#app-shell .formula-card {min-height:166px!important;padding:18px!important;gap:12px!important}
+#app-shell .formula-card-title-row b {font-size:16px!important;line-height:1.35!important}
+#app-shell .formula-expression {font-size:clamp(22px,2.2vw,30px)!important;line-height:1.4!important;margin:13px 0 10px!important;color:#203A55!important}
+#app-shell .formula-card-main>small {font-size:13px!important;line-height:1.7!important;color:#596779!important}
+#app-shell .formula-card .btn-quiet {font-size:12px!important;min-height:34px!important;background:#E8DFCF!important;color:#34465B!important}
+#app-shell .formula-card-grades .vault-grade-pill,
+#app-shell .vault-grade-pill {font-size:10px!important}
+#app-shell .vault-guide-card {overflow:hidden;margin:10px 0!important}
+#app-shell .vault-guide-card>summary {padding:17px 18px!important;color:#26364A!important;font-size:15px!important}
+#app-shell .vault-guide-card>summary b,
+#app-shell .vault-guide-title b {color:#1E293B!important;font-size:16px!important}
+#app-shell .vault-guide-card p,
+#app-shell .vault-guide-card li {color:#4F5E70!important;font-size:14px!important;line-height:1.75!important}
+#app-shell .vault-guide-card h4 {color:#26364A!important;font-size:16px!important}
+#app-shell .vault-guide-card .vault-equation {background:#E8DFCF!important;color:#203A55!important;font-size:19px!important}
+#app-shell .formula-add-card h3,
+#app-shell .formula-library-card h3,
+#app-shell .formula-vault-layout .card h3 {color:#1E293B!important;font-size:19px!important}
+#app-shell .formula-add-card p,
+#app-shell .formula-library-card p,
+#app-shell .formula-vault-layout .card p {font-size:14px!important;line-height:1.7!important;color:#596779!important}
+#app-shell .formula-vault-layout .field>span {color:#596779!important;font-size:12px!important}
+#app-shell .formula-vault-layout input,
+#app-shell .formula-vault-layout select,
+#app-shell .formula-vault-layout textarea {background:#FBF8F0!important;color:#1E293B!important;border-color:#D2C7B5!important;font-size:14px!important}
+#app-shell .quadratic-review-block {padding:20px!important}
+#app-shell .quadratic-review-block h3 {color:#1E293B!important;font-size:19px!important}
+#app-shell .vault-subgroup-title {font-size:11px!important}
+#app-shell .vault-guides-heading {font-size:11px!important}
+#app-shell .formula-expanded-dialog {font-size:15px!important}
+#app-shell .formula-expanded-dialog p,
+#app-shell .formula-expanded-dialog li {font-size:15px!important;line-height:1.75!important}
+#app-shell .formula-expanded-dialog .formula-expression {font-size:clamp(28px,4vw,44px)!important}
+@media(max-width:760px){
+ #app-shell .formula-card-grid {grid-template-columns:1fr!important}
+ #app-shell .formula-card {min-height:0!important;padding:16px!important}
+ #app-shell .page-heading p {font-size:14px!important}
+}
