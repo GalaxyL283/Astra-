@@ -859,3 +859,19 @@ button{ -webkit-tap-highlight-color:transparent }
 @media(max-width:390px){
  #app-shell .geometry-shape-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+
+/* The sign-in surface follows the same comfortable reading scale. */
+#auth-screen{font-size:20px!important;line-height:1.6!important}
+#auth-screen :is(p,label,.muted,.muted-text,.eyebrow,.setup-callout,.god-tool-link,.auth-feedback){font-size:19px!important;line-height:1.65!important}
+#auth-screen :is(input,select,textarea){min-height:54px!important;padding:12px 14px!important;font-size:20px!important}
+#auth-screen :is(button,.btn){min-height:50px!important;font-size:19px!important}
+#auth-screen .auth-card h2{font-size:30px!important;line-height:1.2!important}
+#auth-screen .auth-card .muted{font-size:19px!important}
+#auth-screen .auth-clock-digital{font-size:22px!important}
+#auth-screen .auth-clock-date{font-size:19px!important;line-height:1.5!important}
+#auth-screen .auth-card{padding:clamp(22px,3vw,34px)!important}
+@media(max-width:760px){
+ #auth-screen .auth-panel{padding:22px 18px!important}
+ #auth-screen .auth-card h2{font-size:27px!important}
+}
