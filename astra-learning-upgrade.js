@@ -130,7 +130,7 @@
     const stage=lab.querySelector('.simple-machine-stage'), readout=lab.querySelector('.simple-machine-readout');
     if(stage) stage.innerHTML=m.html;
     if(readout) readout.innerHTML='<article><b>'+m.title+'</b><span>'+m.detail+'</span></article>';
-    lab.querySelectorAll('[data-machine-input]').forEach(input=>{const output=input.parentElement.querySelector('output');if(output){const unit=input.dataset.machineInput==='crankAngle'?'°':input.dataset.machineInput==='rpm'?' rpm':input.dataset.machineInput==='pull'||input.dataset.machineInput==='position'?' cm':input.dataset.machineInput==='angle'?'°':input.dataset.machineInput==='rotation'?'°':'';output.textContent=input.value+unit;}});
+    lab.querySelectorAll('[data-machine-input]').forEach(input=>{const output=input.parentElement.querySelector('output');if(output){const unit=input.dataset.machineInput==='crankAngle'?'°':input.dataset.machineInput==='rpm'?' rpm':input.dataset.machineInput==='pull'?' cm':input.dataset.machineInput==='position'?'%':input.dataset.machineInput==='angle'?'°':input.dataset.machineInput==='rotation'?'°':'';output.textContent=input.value+unit;}});
   }
   function upgrade(lab) {
     if(!lab) return;
