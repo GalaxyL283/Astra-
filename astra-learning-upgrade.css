@@ -429,3 +429,22 @@
 #app-shell .formula-subject-section .vault-guides-heading:after,
 #app-shell .formula-subject-section .vault-subgroup-title:before,
 #app-shell .formula-subject-section .vault-subgroup-title:after{display:none!important;border:0!important;background:transparent!important}
+
+/* Keep every label on the Formula Vault's navy panels in warm beige;
+   formula cards themselves intentionally retain navy lettering on beige. */
+#app-shell .formula-subject-section .vault-subject-intro :is(h1,h2,h3,p,span,small,b,strong,a,.eyebrow),
+#app-shell .formula-subject-section .vault-content-block > .vault-guides-heading,
+#app-shell .formula-subject-section .vault-content-block > .vault-subgroup-title,
+#app-shell .formula-subject-section .vault-featured-machine :is(h1,h2,h3,p,span,small,b,strong,label,output),
+#app-shell .formula-subject-section .simple-machine-feature-panel :is(h1,h2,h3,p,span,small,b,strong,label,output),
+#app-shell .formula-subject-section .quadratic-review-head :is(h1,h2,h3,p,span,small,b,strong){
+  color:#F1E8D6!important;
+}
+#app-shell .formula-subject-section .vault-content-block{
+  background:#0D2034!important;
+  border:0!important;
+}
+#app-shell .formula-subject-section .vault-content-block > .vault-guides-heading,
+#app-shell .formula-subject-section .vault-content-block > .vault-subgroup-title{
+  border:0!important;outline:0!important;
+}
