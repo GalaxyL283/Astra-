@@ -448,3 +448,244 @@
 #app-shell .formula-subject-section .vault-content-block > .vault-subgroup-title{
   border:0!important;outline:0!important;
 }
+
+
+/* ASTRA refinement pass · Formula Vault, status, Arcade and Newton cradle. */
+
+/* 1. Formula Vault: remove every pale horizontal separator behind the reference cards.
+   This is deliberately scoped to the navy library canvas; beige formula cards keep their own finish. */
+#app-shell .formula-vault-layout .formula-library-card,
+#app-shell .formula-vault-layout .formula-library-card #formula-list,
+#app-shell .formula-vault-layout .formula-library-card #formula-list .formula-subject-section,
+#app-shell .formula-vault-layout .formula-library-card #formula-list .vault-content-block{
+  background:#0B1D2E!important;
+  border:0!important;
+  border-top:0!important;
+  border-right:0!important;
+  border-bottom:0!important;
+  border-left:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background-image:none!important;
+}
+#app-shell .formula-vault-layout .formula-library-card{
+  padding:22px!important;
+  border-radius:13px!important;
+}
+#app-shell .formula-vault-layout .formula-library-card .vault-subject-tabs-top,
+#app-shell .formula-vault-layout .formula-library-card #formula-list .vault-guides-heading,
+#app-shell .formula-vault-layout .formula-library-card #formula-list .vault-subgroup-title,
+#app-shell .formula-vault-layout .formula-library-card #formula-list .vault-content-block,
+#app-shell .formula-vault-layout .formula-library-card #formula-list .formula-subject-section,
+#app-shell .formula-vault-layout .formula-library-card #formula-list .quadratic-review-block,
+#app-shell .formula-vault-layout .formula-library-card #formula-list .quadratic-review-head{
+  border:0!important;
+  border-top:0!important;
+  border-right:0!important;
+  border-bottom:0!important;
+  border-left:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background-image:none!important;
+}
+#app-shell .formula-vault-layout .formula-library-card #formula-list .vault-guides-heading{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  margin:21px 0 12px!important;
+  padding:0!important;
+  min-height:0!important;
+  background:transparent!important;
+  color:#F1E8D6!important;
+}
+#app-shell .formula-vault-layout .formula-library-card #formula-list .vault-subgroup-title{
+  margin:18px 0 10px!important;
+  padding:0!important;
+  min-height:0!important;
+  background:transparent!important;
+  color:#F1E8D6!important;
+}
+#app-shell .formula-vault-layout .formula-library-card #formula-list hr,
+#app-shell .formula-vault-layout .formula-library-card #formula-list .divider,
+#app-shell .formula-vault-layout .formula-library-card #formula-list .vault-divider{
+  display:none!important;
+  height:0!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+}
+#app-shell .formula-vault-layout .formula-library-card #formula-list .vault-guides-heading::before,
+#app-shell .formula-vault-layout .formula-library-card #formula-list .vault-guides-heading::after,
+#app-shell .formula-vault-layout .formula-library-card #formula-list .vault-subgroup-title::before,
+#app-shell .formula-vault-layout .formula-library-card #formula-list .vault-subgroup-title::after,
+#app-shell .formula-vault-layout .formula-library-card #formula-list .vault-content-block::before,
+#app-shell .formula-vault-layout .formula-library-card #formula-list .vault-content-block::after,
+#app-shell .formula-vault-layout .formula-library-card #formula-list .formula-subject-section::before,
+#app-shell .formula-vault-layout .formula-library-card #formula-list .formula-subject-section::after{
+  content:none!important;
+  display:none!important;
+  border:0!important;
+  background:none!important;
+  box-shadow:none!important;
+}
+#app-shell .formula-vault-layout .formula-library-card #formula-list .vault-subject-intro{
+  border:0!important;
+  box-shadow:none!important;
+  background:#10263B!important;
+}
+#app-shell .formula-vault-layout .formula-library-card #formula-list .vault-subject-intro :is(h1,h2,h3,h4,p,span,small,b,strong,a,.eyebrow),
+#app-shell .formula-vault-layout .formula-library-card #formula-list .vault-guides-heading,
+#app-shell .formula-vault-layout .formula-library-card #formula-list .vault-guides-heading span,
+#app-shell .formula-vault-layout .formula-library-card #formula-list .vault-subgroup-title,
+#app-shell .formula-vault-layout .formula-library-card #formula-list .vault-subgroup-title span,
+#app-shell .formula-vault-layout .formula-library-card #formula-list .vault-subject-count,
+#app-shell .formula-vault-layout .formula-library-card #formula-list .quadratic-review-head :is(h1,h2,h3,h4,p,span,small,b,strong){
+  color:#F1E8D6!important;
+}
+/* Also cover the separate Geometry subject route. */
+#app-shell .formula-geometry-host,
+#app-shell .formula-geometry-host .geometry-page{
+  border:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+#app-shell .vault-subject-tabs-top{border-bottom:0!important;box-shadow:none!important}
+
+/* 2. CLOUD CONNECTED is a quiet status, not a toolbar headline. */
+#app-shell .mini-status,
+#app-shell #connection-label{
+  font-size:6px!important;
+  line-height:1.1!important;
+  letter-spacing:.055em!important;
+  font-weight:500!important;
+  opacity:.68!important;
+}
+#app-shell .mini-status .status-led{
+  width:5px!important;
+  height:5px!important;
+  flex:0 0 5px!important;
+  box-shadow:none!important;
+}
+
+/* 3. A retro cabinet-like Arcade lobby. The PREVIEW / open buttons and their
+   markup, sizing, placement, and click handlers are intentionally untouched. */
+#app-shell .arcade-selection-shell{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  padding:clamp(20px,2.7vw,32px)!important;
+  border:2px solid rgba(199,158,91,.72)!important;
+  border-radius:8px!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(72,160,175,.13),transparent 45%),
+    linear-gradient(180deg,#071626 0%,#0D2135 58%,#071522 100%)!important;
+  box-shadow:
+    inset 0 0 0 4px rgba(209,176,112,.09),
+    inset 0 0 38px rgba(0,0,0,.32),
+    0 20px 44px rgba(0,0,0,.26)!important;
+}
+#app-shell .arcade-selection-shell::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.25;
+  background:
+    repeating-linear-gradient(0deg,rgba(240,231,207,.13) 0 1px,transparent 1px 4px),
+    linear-gradient(90deg,transparent 0 49.8%,rgba(91,180,188,.08) 50%,transparent 50.2%);
+}
+#app-shell .arcade-selection-shell::after{
+  content:"ASTRA ARCADE  /  EST. 2026";
+  position:absolute;
+  top:10px;
+  right:15px;
+  pointer-events:none;
+  color:rgba(231,195,132,.55);
+  font:700 8px "DM Mono",monospace;
+  letter-spacing:.18em;
+}
+#app-shell .arcade-selection-intro{
+  position:relative!important;
+  border-bottom:1px dashed rgba(210,177,118,.35)!important;
+  padding-bottom:19px!important;
+}
+#app-shell .arcade-selection-intro .eyebrow{
+  color:#E0B77A!important;
+  font:700 10px "DM Mono",monospace!important;
+  letter-spacing:.18em!important;
+  text-shadow:0 0 12px rgba(224,183,122,.24);
+}
+#app-shell .arcade-selection-intro h2{
+  color:#F1E8D6!important;
+  font:700 clamp(27px,3vw,38px)/1.05 "Space Grotesk",sans-serif!important;
+  letter-spacing:-.04em!important;
+  text-shadow:0 0 18px rgba(97,187,195,.18);
+}
+#app-shell .arcade-selection-intro p{
+  color:#C5D0D7!important;
+  font-size:13px!important;
+}
+#app-shell .arcade-selection-mark{
+  border:1px solid rgba(219,177,110,.35)!important;
+  border-radius:6px!important;
+  padding:12px!important;
+  background:rgba(5,17,29,.48)!important;
+  color:#E6B77A!important;
+  box-shadow:inset 0 0 18px rgba(0,0,0,.25)!important;
+}
+#app-shell .arcade-selection-mark b{
+  color:#F1E8D6!important;
+  text-shadow:0 0 16px rgba(89,186,196,.23);
+}
+#app-shell .arcade-picker-art{
+  border:1px solid rgba(97,187,195,.34)!important;
+  border-radius:5px!important;
+  background:
+    linear-gradient(rgba(84,157,174,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(84,157,174,.08) 1px,transparent 1px),
+    radial-gradient(circle at 50% 50%,#18384A,#081827 78%)!important;
+  background-size:12px 12px,12px 12px,auto!important;
+  box-shadow:inset 0 0 18px rgba(0,0,0,.28),0 0 14px rgba(65,159,172,.08)!important;
+}
+#app-shell .arcade-picker-art svg{
+  image-rendering:pixelated!important;
+  filter:drop-shadow(0 0 5px rgba(102,194,199,.18));
+}
+#app-shell .arcade-picker-copy b{
+  color:#F1E8D6!important;
+  text-shadow:0 0 10px rgba(92,173,183,.12);
+}
+#app-shell .arcade-picker-copy small{color:#B9C7D0!important}
+#app-shell .arcade-selection-footer{
+  border-top:1px dashed rgba(210,177,118,.3)!important;
+  color:#D2B17A!important;
+}
+#app-shell .arcade-selection-footer button{
+  border-color:rgba(210,177,118,.34)!important;
+  color:#E7D8B9!important;
+}
+
+/* 4. Homepage Newton's cradle: navy instrument panel with a warm ivory cradle.
+   Screen blending removes the GIF's black field without replacing its animation. */
+#app-shell .cradle-dashboard-widget.card.dark{
+  background:
+    radial-gradient(circle at 50% 45%,rgba(57,103,128,.25),transparent 62%),
+    linear-gradient(145deg,#102941,#071827 76%)!important;
+  border:1px solid rgba(211,185,137,.30)!important;
+  border-radius:12px!important;
+  box-shadow:inset 0 0 0 1px rgba(241,232,214,.045),0 12px 30px rgba(0,0,0,.2)!important;
+}
+#app-shell .cradle-dashboard-widget img{
+  mix-blend-mode:screen!important;
+  filter:sepia(.62) saturate(.48) brightness(1.03) contrast(1.08)!important;
+  image-rendering:pixelated;
+}
+#app-shell .cradle-dashboard-widget .cradle-widget-kicker,
+#app-shell .cradle-dashboard-widget .cradle-widget-caption,
+#app-shell .cradle-dashboard-widget .cradle-widget-caption b{
+  color:#F1E8D6!important;
+  text-shadow:0 0 12px rgba(220,191,143,.13);
+}
