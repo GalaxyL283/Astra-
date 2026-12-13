@@ -1,14 +1,14 @@
-# ASTRA NØVA — GEOMETRY
+# ASTRA NØVA — Smrti Academy, Grade 9A
 
-The GEOMETRY folder contains the integrated Geometry Reference and its standalone browser page.
+A web workspace for students: clock, academics, calendar, notes, games, class chat and school announcements.
 
-- `geometry-calculators.js` — modular data-driven shape catalogue, poster diagrams, interactive calculators, validation, real-time results, substitution details and copy-to-clipboard.
-- `geometry.css` — theme variables and responsive cream/beige layout.
-- `calculator.html` — standalone page for the same posters and calculators; no database or login is needed to calculate.
+## Website deployment
 
-The ASTRA workspace opens this section at `?page=geometry`. `app.js` registers that route with the browser history, so the browser Back button returns to the previous workspace page. The home page and Academics menu both link to GEOMETRY.
+1. Upload the contents of this folder to your GitHub Pages repository.
+2. In `js/config.js`, add your Supabase Project URL and **publishable** key. Never use a secret/service-role key in this file.
+3. Deploy the Supabase Edge Function in `supabase/functions/username-login/index.ts` by following `USERNAME_LOGIN_SETUP.md`.
+4. Enable GitHub Pages for the repository.
 
-All calculations execute locally in the browser. The selected unit is applied to input dimensions and corresponding area/volume result units. Angles are in degrees. Slant heights for cones and frustums are derived from the entered perpendicular height and radii.
+Students sign in with the username stored in `public.profiles.username` and the password set on their existing Supabase Auth account. The website does not ask students to enter their email address.
 
-
-Geometry load recovery: the workspace loads the root-level `geometry-calculators.js` (the same source as the GEOMETRY module) so GitHub Pages resolves it consistently. `GEOMETRY/calculator.html` uses the same root-level script. The Formula Vault has five destinations: Mathematics, Geometry, Physics, Chemistry and Biology.
+This ZIP intentionally excludes SQL schema files, account rosters, passwords, private admin tools and exported student data. The Supabase project and its existing tables/accounts are not changed by uploading this website.

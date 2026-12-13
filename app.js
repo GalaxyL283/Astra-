@@ -406,7 +406,7 @@
   }
 
   function referenceLibraryTabs(active='Mathematics',fromGeometryPage=false){
-    const subjects=['Mathematics','Physics','Chemistry','Biology'];
+    const subjects=['Mathematics','Geometry','Physics','Chemistry','Biology'];
     return `<nav class="vault-subject-tabs vault-subject-tabs-top reference-library-tabs" aria-label="Reference library sections"><div class="vault-subject-switcher"><label for="vault-subject-select">SUBJECT</label><select id="vault-subject-select" aria-label="Choose formula subject">${subjects.map(name=>`<option value="${name}" ${active===name?'selected':''}>${name}</option>`).join('')}</select><button type="button" class="${fromGeometryPage?'active':''}" data-page="geometry" aria-pressed="${fromGeometryPage}">⌖ GEOMETRY</button></div></nav>`;
   }
   let geometryLoadPromise=null;
@@ -415,7 +415,7 @@
     if(geometryLoadPromise)return geometryLoadPromise;
     geometryLoadPromise=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src=new URL(`geometry-calculators.js?v=20261212-widget-expand-v6`,document.baseURI).href;
+      script.src=new URL(`geometry-calculators.js?v=20261213-shape-widgets-v3`,document.baseURI).href;
       script.async=false;
       script.onload=()=>window.ASTRA_GEOMETRY&&typeof window.ASTRA_GEOMETRY.render==='function'?resolve(window.ASTRA_GEOMETRY):reject(new Error('The Geometry script loaded but did not initialise. Check geometry-calculators.js for a runtime error.'));
       script.onerror=()=>reject(new Error(`The Geometry calculator file could not be loaded from ${script.src}. Upload the root geometry-calculators.js file from the update ZIP and preserve its filename.`));
@@ -808,7 +808,7 @@
     formulaLibraryCache=[...builtIns,...saved].filter(f=>{const key=`${String(f.title).trim().toLowerCase()}|${String(f.expression).trim().toLowerCase()}`;if(seen.has(key))return false;seen.add(key);return true;});
     return formulaLibraryCache;
   }
-  function formulaSubject(f){const c=String(f.category||'').toLowerCase();return c.includes('physics')?'Physics':c.includes('chemistry')?'Chemistry':c.includes('biology')?'Biology':'Mathematics';}
+  function formulaSubject(f){const c=String(f.category||'').toLowerCase();return c.includes('geometry')?'Geometry':c.includes('physics')?'Physics':c.includes('chemistry')?'Chemistry':c.includes('biology')?'Biology':'Mathematics';}
   function isGeometryShapeFormula(f){
     const title=String(f.title||'').toLowerCase().trim();
     const key=String(f.geoKey||'').toLowerCase();
@@ -1249,7 +1249,12 @@
     if(window.ASTRA_VAULT_STUDY_CONTENT?.cellDetailPage){const d=window.ASTRA_VAULT_STUDY_CONTENT.cellDetailPage;if(d.type==='organelle')return renderOrganellePage(d.key,d.cellType);if(d.type==='atlas')return renderCellAtlasPage(d.cellType);}
     const formulas=await getFormulaLibrary();
     const guideCount=window.ASTRA_VAULT_STUDY_CONTENT?.guides?.length||0;
-    const subjects=['Mathematics','Physics','Chemistry','Biology'];
+    const subjects=['Mathematics','Geometry','Physics','Chemistry','Biology'];
+    if(activeVaultSubject==='Geometry'){
+      const geometry=await ensureGeometryModule();
+      content.innerHTML=heading('REFERENCE LIBRARY','Formula Vault','Explore every shape in compact interactive widgets, then open any shape for its full diagram and formulas.')+referenceLibraryTabs(activeVaultSubject)+`<div class="formula-geometry-host"><div class="geometry-vault-search card"><label for="formula-search">FIND A SHAPE</label><input id="formula-search" class="search-input" placeholder="Search circles, solids, formulas and properties…" autocomplete="off"></div>${geometry.render()}</div>`;
+      return;
+    }
     const subjectIcons={Mathematics:'∑',Geometry:'⌖',Physics:'⌁',Chemistry:'⚗',Biology:'✿'};
     const subjectTabs=referenceLibraryTabs(activeVaultSubject);
     const gradeTabs=[['All','ALL LEVELS'],['7–8','7–8'],['9','GRADE 9'],['10','GRADE 10'],['11','GRADE 11'],['12','GRADE 12']].map(([value,label])=>`<button type="button" class="vault-grade-tab ${activeVaultGrade===value?'active':''}" data-action="vault-grade" data-grade="${value}" aria-pressed="${activeVaultGrade===value}">${label}</button>`).join('');
@@ -1683,7 +1688,7 @@
   document.addEventListener('input',e=>{
     if(e.target.id==='group-body')updateGroupMentionSuggestions(e.target);
     if(e.target.matches('[data-machine-input]'))drawSimpleMachineLab(e.target.closest('[data-simple-machine-lab]'));
-    if(e.target.id==='formula-search'){activeVaultSearchTerm=e.target.value.toLowerCase().trim();getFormulaLibrary().then(rows=>{const list=$('#formula-list');if(list&&list.isConnected){list.innerHTML=formulaListHtml(rows,activeVaultSubject);$$('.simple-machine-lab',list).forEach(lab=>setSimpleMachine(lab,'lever'));}});}
+    if(e.target.id==='formula-search'){activeVaultSearchTerm=e.target.value.toLowerCase().trim();if(activeVaultSubject==='Geometry'){const q=activeVaultSearchTerm;$$('.geometry-shape-tile',content).forEach(tile=>tile.hidden=Boolean(q&&!`${tile.dataset.geometryName||''} ${tile.dataset.formulaOne||''} ${tile.dataset.formulaTwo||''}`.toLowerCase().includes(q)));$$('.geometry-category-widget',content).forEach(widget=>widget.hidden=!widget.querySelector('.geometry-shape-tile:not([hidden])'));}else getFormulaLibrary().then(rows=>{const list=$('#formula-list');if(list&&list.isConnected){list.innerHTML=formulaListHtml(rows,activeVaultSubject);$$('.simple-machine-lab',list).forEach(lab=>setSimpleMachine(lab,'lever'));}});}
     if(e.target.id==='people-search'){const q=e.target.value.toLowerCase();const box=$('#people-search-results');if(box)getDirectory().then(people=>{if(!box.isConnected)return;const hits=people.filter(p=>canDirectMessage(p)&&(p.display_name||'').toLowerCase().includes(q));box.innerHTML=hits.map(p=>`<button type="button" class="chat-person" data-action="select-dm" data-id="${p.id}"><span class="chat-person-detail"><b>${esc(p.display_name)}</b></span></button>`).join('')||'<div class="tiny muted">No matching people.</div>';});}
   });
   document.addEventListener('click',async e=>{
