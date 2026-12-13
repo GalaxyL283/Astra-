@@ -659,3 +659,101 @@ html,body{font-size:16px!important;font-family:"Space Grotesk",Manrope,"Segoe UI
 #app-shell .formula-card .formula-expression{color:#101E2E!important}
 #app-shell .formula-card small{color:#1E293B!important}
 @media(min-width:901px){#app-shell .geometry-shape-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}#app-shell .geometry-shape-tile{min-height:74px!important;grid-template-rows:36px auto auto!important}#app-shell .geometry-shape-art{height:36px!important}#app-shell .geometry-shape-art .geometry-diagram-svg{max-height:35px!important;height:35px!important}}
+
+
+/* ASTRA NØVA · clearly enlarged identity portrait; the name/details stay beside it. */
+#app-shell .profile-card{display:grid!important;grid-template-columns:270px minmax(0,1fr)!important;align-items:center!important;gap:25px!important}
+#app-shell .profile-card .profile-photo{display:grid!important;place-items:center!important;width:270px!important;height:270px!important;min-width:270px!important;max-width:270px!important;flex:0 0 270px!important;aspect-ratio:1/1!important;border-radius:15px!important;overflow:hidden!important}
+#app-shell .profile-card .profile-photo img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important}
+#app-shell .profile-card>div:last-child{min-width:0!important;flex:1 1 auto!important}
+@media(max-width:1100px){#app-shell .profile-card{grid-template-columns:230px minmax(0,1fr)!important;gap:20px!important}#app-shell .profile-card .profile-photo{width:230px!important;height:230px!important;min-width:230px!important;max-width:230px!important;flex-basis:230px!important}}
+@media(max-width:760px){#app-shell .profile-card{grid-template-columns:195px minmax(0,1fr)!important;gap:18px!important}#app-shell .profile-card .profile-photo{width:195px!important;height:195px!important;min-width:195px!important;max-width:195px!important;flex-basis:195px!important}}
+@media(max-width:560px){#app-shell .profile-card{grid-template-columns:150px minmax(0,1fr)!important;gap:14px!important;text-align:left!important}#app-shell .profile-card .profile-photo{width:150px!important;height:164px!important;min-width:150px!important;max-width:150px!important;flex-basis:150px!important}}
+
+/* Geometry reference: one substantial formula card per shape, matching the supplied example. */
+#app-shell .geometry-shape-section{margin:18px 0 26px!important}
+#app-shell .geometry-shape-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:0 0 13px;padding:0 2px 10px;border-bottom:1px solid rgba(214,206,190,.3)}
+#app-shell .geometry-shape-section-head h2{margin:5px 0 3px;color:#EFE8D8;font:600 22px "Space Grotesk",sans-serif}
+#app-shell .geometry-shape-section-head p{margin:0;color:#B8C3CD;font-size:12px;line-height:1.5}
+#app-shell .geometry-shape-section-head>b{color:#D8C49A;font:700 10px "DM Mono",monospace;white-space:nowrap}
+#app-shell .geometry-shape-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+#app-shell .geometry-shape-card{display:flex;flex-direction:column;min-width:0;min-height:272px;padding:17px 18px 15px;border:1px solid #D6CEBE;border-radius:12px;background:#F7F2E7;color:#101E2E;box-shadow:none}
+#app-shell .geometry-shape-card-head{display:flex;align-items:center;gap:9px;min-width:0;margin-bottom:10px}
+#app-shell .geometry-shape-card-head h3{flex:1;min-width:0;margin:0;color:#101E2E;font:600 16px "Space Grotesk",sans-serif}
+#app-shell .geometry-shape-card .geometry-shape-index{display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;border:1px solid #CFC3AE;border-radius:6px;background:#EEE5D4;color:#6B5735;font:700 10px "DM Mono",monospace}
+#app-shell .geometry-shape-type{color:#7A6A50;font:700 8px "DM Mono",monospace;letter-spacing:.07em;white-space:nowrap}
+#app-shell .geometry-shape-formula{display:flex;align-items:center;min-height:66px;margin:0 0 9px;padding:12px 14px;border-left:3px solid #A88B51;border-radius:0 8px 8px 0;background:#ECE3D2;color:#101E2E;font:600 clamp(17px,1.7vw,25px)/1.35 "Space Grotesk",sans-serif;overflow-wrap:anywhere}
+#app-shell .geometry-shape-description{min-height:36px;margin:0 0 12px;color:#27384C;font-size:12px;line-height:1.55}
+#app-shell .geometry-shape-approach{margin:0 0 12px;border:1px solid #D3C7B2;border-radius:10px;background:#F5EFDF;color:#101E2E}
+#app-shell .geometry-shape-approach>summary{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:10px 13px;cursor:pointer;list-style:none;color:#71572D;font:700 10px "DM Mono",monospace;letter-spacing:.08em}
+#app-shell .geometry-shape-approach>summary::-webkit-details-marker{display:none}
+#app-shell .geometry-shape-approach>summary span{font-size:16px}
+#app-shell .geometry-shape-approach[open]>summary{border-bottom:1px solid #DED4C2}
+#app-shell .geometry-shape-approach-body{display:grid;grid-template-columns:minmax(120px,.72fr) minmax(0,1fr);gap:10px 14px;align-items:center;padding:13px}
+#app-shell .geometry-shape-mini-diagram{display:grid;place-items:center;min-height:102px;padding:5px;border-radius:8px;background:#F0E8D9}
+#app-shell .geometry-shape-mini-diagram .geometry-diagram-svg{max-height:108px;width:100%;height:auto}
+#app-shell .geometry-shape-approach-body>p{margin:0;color:#39495B;font-size:12px;line-height:1.6}
+#app-shell .geometry-shape-secondary-formula{grid-column:1/-1;display:grid;gap:5px;padding-top:9px;border-top:1px solid #DED4C2}
+#app-shell .geometry-shape-secondary-formula span{color:#87724D;font:700 8px "DM Mono",monospace;letter-spacing:.1em}
+#app-shell .geometry-shape-secondary-formula b{color:#172A3F;font:600 13px "Space Grotesk",sans-serif;overflow-wrap:anywhere}
+#app-shell .geometry-shape-card-actions{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin-top:auto;padding-top:4px}
+#app-shell .geometry-shape-expand{min-height:35px;padding:7px 11px;border:1px solid #D2C7B4;border-radius:8px;background:#FBF7ED;color:#172A3F;font:600 11px "Space Grotesk",sans-serif;cursor:pointer}
+#app-shell .geometry-shape-expand:hover{border-color:#9E8555;background:#EFE7D7}
+#app-shell .geometry-model-dialog{background:#F7F2E7!important;border-color:#D6CEBE!important;color:#101E2E!important}
+#app-shell .geometry-model-dialog header h2{color:#101E2E!important}
+#app-shell .geometry-model-detail h3{color:#101E2E!important}
+#app-shell .geometry-model-detail p{color:#34465B!important}
+@media(max-width:760px){#app-shell .geometry-shape-card-grid{grid-template-columns:1fr!important}#app-shell .geometry-shape-card{min-height:0!important}}
+@media(max-width:520px){#app-shell .geometry-shape-card{padding:14px!important}#app-shell .geometry-shape-type{font-size:7px}#app-shell .geometry-shape-approach-body{grid-template-columns:1fr}#app-shell .geometry-shape-mini-diagram{min-height:130px}}
+
+
+/* ASTRA NØVA · Biology explorer, modelled on the supplied image-viewer sample. */
+#app-shell .cell-explorer-page{display:grid;gap:14px}
+#app-shell .cell-explorer-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#app-shell .cell-explorer-tabs{display:flex;gap:7px;padding:4px;border:1px solid #D6CEBE;border-radius:9px;background:#F4EDDF}
+#app-shell .cell-explorer-tabs button{padding:8px 13px;border:1px solid transparent;border-radius:7px;background:transparent;color:#24364B;font:600 11px "Space Grotesk",sans-serif;cursor:pointer}
+#app-shell .cell-explorer-tabs button.active{border-color:#CFC2AA;background:#172A3F;color:#EFE8D8}
+#app-shell .cell-explorer-workspace{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+#app-shell .cell-explorer-viewer-card,#app-shell .cell-explorer-index-card{min-width:0;padding:16px;border:1px solid rgba(214,206,190,.35);border-radius:13px;background:#172A3F;color:#EFE8D8}
+#app-shell .cell-explorer-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:13px;border-bottom:1px solid rgba(239,232,216,.18)}
+#app-shell .cell-explorer-toolbar>div{display:grid;gap:4px}
+#app-shell .cell-explorer-toolbar>div b{color:#EFE8D8;font:600 14px "Space Grotesk",sans-serif}
+#app-shell .cell-explorer-toolbar>div span{color:#D2BD8E;font:700 8px "DM Mono",monospace;letter-spacing:.1em}
+#app-shell .cell-explorer-toolbar label{display:flex;align-items:center;gap:7px;color:#DCE2E6;font-size:11px;cursor:pointer}
+#app-shell .cell-explorer-image-holder{display:grid;place-items:center;min-height:380px;padding:12px;border:1px solid #D6CEBE;border-radius:10px;background:#EFE8D8}
+#app-shell .cell-explorer-image-holder .cell-exact-reference{width:100%;max-width:920px;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+#app-shell .cell-explorer-image-holder .cell-exact-title{color:#24364B}
+#app-shell .cell-explorer-image-holder .cell-exact-reference figcaption{margin-top:9px;color:#5C6672;font-size:11px;line-height:1.5;text-align:center}
+#app-shell .cell-explorer-workspace.hide-cell-pins .cell-image-hotspots{opacity:0;pointer-events:none}
+#app-shell .cell-explorer-viewer-note{margin:11px 2px 0;color:#B8C3CD;font-size:11px;line-height:1.5}
+#app-shell .cell-explorer-index-card{display:flex;flex-direction:column;gap:12px;max-height:820px}
+#app-shell .cell-explorer-index-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#app-shell .cell-explorer-index-head h2{margin:5px 0 0;color:#EFE8D8;font:600 17px "Space Grotesk",sans-serif}
+#app-shell .cell-explorer-index-head>b{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(239,232,216,.25);border-radius:8px;color:#EFE8D8;font:700 12px "DM Mono",monospace}
+#app-shell .cell-explorer-search{width:100%;min-height:40px;padding:9px 11px;border:1px solid rgba(239,232,216,.3);border-radius:8px;background:#101E2E;color:#EFE8D8;font-size:12px;outline:none}
+#app-shell .cell-explorer-search::placeholder{color:#AAB5BF}
+#app-shell .cell-explorer-search:focus{border-color:#D3BD8F}
+#app-shell .cell-explorer-item-list{display:flex;flex-direction:column;gap:6px;overflow:auto;max-height:610px;padding-right:3px}
+#app-shell .cell-explorer-item{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 9px;align-items:center;width:100%;padding:9px 10px;border:1px solid rgba(239,232,216,.14);border-radius:8px;background:#20364D;color:#EFE8D8;text-align:left;cursor:pointer;transition:background .15s,border-color .15s}
+#app-shell .cell-explorer-item>span{grid-row:span 2;color:#D3BD8F;font:700 9px "DM Mono",monospace}
+#app-shell .cell-explorer-item>b{color:#EFE8D8;font:600 11px "Space Grotesk",sans-serif}
+#app-shell .cell-explorer-item>small{color:#C3CDD4;font-size:9px;line-height:1.35}
+#app-shell .cell-explorer-item:hover{border-color:#D3BD8F;background:#29435D}
+#app-shell .cell-explorer-item[hidden]{display:none!important}
+#app-shell .cell-explorer-index-foot{margin:0;color:#B8C3CD;font-size:10px;line-height:1.5}
+#app-shell .cell-organelle-dialog{width:min(900px,96vw);max-height:90vh;overflow:auto;padding:22px;border:1px solid #D6CEBE;border-radius:15px;background:#F7F2E7;color:#101E2E}
+#app-shell .cell-organelle-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding-bottom:13px;border-bottom:1px solid #D9CFBD}
+#app-shell .cell-organelle-dialog-head h2{margin:5px 0 0;color:#101E2E;font:600 25px "Space Grotesk",sans-serif}
+#app-shell .cell-organelle-modal-feature{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:center;margin:15px 0;padding:14px;border:1px solid #DDD2C0;border-radius:11px;background:#F0E8D9}
+#app-shell .cell-organelle-modal-art{display:grid;place-items:center;min-height:140px}
+#app-shell .cell-organelle-modal-art .organelle-hero-svg{width:100%;max-width:190px;height:auto}
+#app-shell .cell-organelle-modal-summary{margin:0 0 10px;color:#26384C;font-size:14px;line-height:1.65}
+#app-shell .cell-organelle-modal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#app-shell .cell-organelle-detail-box{padding:13px;border:1px solid #DDD2C0;border-radius:9px;background:#FBF7ED}
+#app-shell .cell-organelle-detail-box>span{color:#8A7046;font:700 8px "DM Mono",monospace;letter-spacing:.1em}
+#app-shell .cell-organelle-detail-box h3{margin:5px 0;color:#172A3F;font:600 14px "Space Grotesk",sans-serif}
+#app-shell .cell-organelle-detail-box p{margin:0;color:#3A4A5D;font-size:12px;line-height:1.6}
+#app-shell .cell-organelle-exam-box{grid-column:1/-1}
+#app-shell .cell-organelle-modal-footer{display:flex;justify-content:space-between;gap:10px;margin-top:15px;padding-top:13px;border-top:1px solid #D9CFBD}
+@media(max-width:980px){#app-shell .cell-explorer-workspace{grid-template-columns:1fr}#app-shell .cell-explorer-index-card{max-height:none}#app-shell .cell-explorer-item-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:390px}}
+@media(max-width:620px){#app-shell .cell-explorer-image-holder{min-height:240px;padding:7px}#app-shell .cell-explorer-toolbar{align-items:flex-start}#app-shell .cell-explorer-item-list{grid-template-columns:1fr}#app-shell .cell-organelle-modal-feature{grid-template-columns:1fr;text-align:center}#app-shell .cell-organelle-modal-art .organelle-hero-svg{max-width:150px}#app-shell .cell-organelle-modal-grid{grid-template-columns:1fr}#app-shell .cell-organelle-exam-box{grid-column:auto}#app-shell .cell-organelle-dialog{padding:15px}}

@@ -166,11 +166,49 @@
     {title:'Coordinate geometry and vectors',subtitle:'Components, magnitude and direction in a coordinate plane',group:'2D',items:[['2D vector','v = xi + yj','|v| = √(x² + y²) · θ = atan2(y, x)',vectorSvg(3,4)]]},
     {title:'3D geometry',subtitle:'Curved/lateral surface area, total surface area and volume',group:'3D',items:[['Cube','LSA = 4a² · TSA = 6a²','V = a³',solidSvg('cube')],['Cuboid','LSA = 2h(l+b) · TSA = 2(lb+bh+hl)','V = lbh',solidSvg('cuboid')],['Cylinder','CSA = 2πrh · TSA = 2πr(r+h)','V = πr²h',solidSvg('cylinder')],['Cone','CSA = πrl · TSA = πr(l+r)','V = ⅓πr²h',solidSvg('cone')],['Sphere','SA = 4πr²','V = ⁴⁄₃πr³',solidSvg('sphere')],['Hemisphere','CSA = 2πr² · TSA = 3πr²','V = ⅔πr³',solidSvg('hemisphere')],['Frustum','CSA = π(R+r)l','V = ⅓πh(R²+Rr+r²)',solidSvg('frustum')],['Triangular prism','LSA = (a+b+c)L','V = ½bhL',solidSvg('triangular-prism')],['Square pyramid','LSA = 2as · TSA = a²+2as','V = ⅓a²h',solidSvg('square-pyramid')],['Hollow cylinder','CSA = 2πh(R+r)','V = πh(R²−r²)',solidSvg('hollow-cylinder')],['Torus','SA = 4π²Rr','V = 2π²Rr²',solidSvg('torus')],['Regular tetrahedron','TSA = √3a²','V = a³/(6√2)',solidSvg('tetrahedron')]]}
   ];
+  const SHAPE_DESCRIPTIONS={
+    'Full circle':'A circle contains all points in a plane that are a fixed distance r from its centre.',
+    'Semicircle':'A semicircle is half of a circle. Its perimeter includes both the curved arc and the diameter.',
+    'Sector':'A sector is the region enclosed by two radii and the arc between them.',
+    'Arc length':'An arc is a measured part of a circle’s circumference. Its length depends on the central angle.',
+    'Circular segment':'A circular segment is the region between a chord and its corresponding arc.',
+    'Annulus / ring':'An annulus is the area between two concentric circles with outer radius R and inner radius r.',
+    'Square':'A square has four equal sides and four right angles. Its diagonals are equal and perpendicular.',
+    'Rectangle':'A rectangle has two pairs of equal opposite sides and four right angles. Its diagonals are equal.',
+    'Parallelogram':'A parallelogram has two pairs of parallel opposite sides. Its area uses perpendicular height.',
+    'Rhombus':'A rhombus has four equal sides. Its diagonals bisect each other at right angles.',
+    'Trapezium':'A trapezium has one pair of parallel sides. The perpendicular distance between them is its height.',
+    'Triangle':'A triangle has three sides. Its area can be found from base and perpendicular height or Heron’s formula.',
+    'Kite':'A kite has two pairs of adjacent equal sides. Its diagonals intersect at right angles.',
+    'General quadrilateral':'A general quadrilateral has four sides. Splitting it along a diagonal helps find its area.',
+    '2D vector':'A vector has both magnitude and direction. Its components describe its horizontal and vertical parts.',
+    'Cube':'A cube has six equal square faces, twelve equal edges and eight vertices.',
+    'Cuboid':'A cuboid has six rectangular faces. Its length, breadth and height determine its volume.',
+    'Cylinder':'A cylinder has two parallel circular bases joined by one curved surface.',
+    'Cone':'A cone has one circular base and a curved surface that meets at a vertex. Slant height differs from perpendicular height.',
+    'Sphere':'A sphere is the set of points at a fixed distance r from its centre.',
+    'Hemisphere':'A hemisphere is half of a sphere, formed by a plane through its centre.',
+    'Frustum':'A frustum is the portion of a cone left after its top is cut by a plane parallel to the base.',
+    'Triangular prism':'A triangular prism has two congruent triangular bases joined by three rectangular faces.',
+    'Square pyramid':'A square pyramid has a square base and four triangular side faces meeting at one apex.',
+    'Hollow cylinder':'A hollow cylinder has an outer radius R and an inner radius r, leaving a circular tube wall.',
+    'Torus':'A torus is a ring-shaped solid formed by revolving a circle around an axis in its plane.',
+    'Regular tetrahedron':'A regular tetrahedron has four equilateral triangular faces and six equal edges.'
+  };
+  function shapeCard(name,f1,f2,svg,index,group){
+    const description=SHAPE_DESCRIPTIONS[name]||'Use the labelled diagram to connect each dimension with the matching geometric relation.';
+    return `<article class="geometry-shape-card" data-geometry-type="${group}" data-geometry-name="${esc(name)}" data-formula-one="${esc(f1)}" data-formula-two="${esc(f2)}">
+      <div class="geometry-shape-card-head"><span class="geometry-shape-index">${String(index).padStart(2,'0')}</span><h3>${esc(name)}</h3><span class="geometry-shape-type">${group} · ${group==='2D'?'PLANE FIGURE':'SOLID'}</span></div>
+      <div class="geometry-shape-formula">${esc(f1)}</div>
+      <p class="geometry-shape-description">${esc(description)}</p>
+      <details class="geometry-shape-approach"><summary>GEOMETRIC APPROACH <span>＋</span></summary><div class="geometry-shape-approach-body"><div class="geometry-shape-mini-diagram">${svg}</div><p>${esc(description)}</p><div class="geometry-shape-secondary-formula"><span>RELATED RELATION</span><b>${esc(f2)}</b></div></div></details>
+      <div class="geometry-shape-card-actions"><button type="button" class="geometry-shape-expand" data-geometry-expand aria-label="Expand ${esc(name)} reference">⛶ Expand</button></div>
+    </article>`;
+  }
   function shapeWidget(group){
-    const groups=POSTERS.filter(p=>p.group===group);
-    const items=groups.flatMap(p=>p.items);
+    const items=POSTERS.filter(p=>p.group===group).flatMap(p=>p.items);
     const subtitle=group==='2D'?'Circles, plane figures, quadrilaterals and vectors':'Solids, curved surfaces, area and volume';
-    return `<section class="geometry-poster-block geometry-category-widget geometry-category-${group.toLowerCase()}"><header class="geometry-widget-head"><div><span class="geometry-card-kicker">ASTRA GEOMETRY LIBRARY · ${group}</span><h3>${group==='2D'?'Plane geometry':'Solid geometry'}</h3><p>${subtitle}</p></div><b>${items.length} SHAPES</b></header><div class="geometry-shape-grid">${items.map(([name,f1,f2,svg],i)=>`<button type="button" class="geometry-shape-tile" data-geometry-expand data-geometry-name="${esc(name)}" data-formula-one="${esc(f1)}" data-formula-two="${esc(f2)}" aria-label="Open ${esc(name)} details"><span class="geometry-shape-index">${String(i+1).padStart(2,'0')}</span><span class="geometry-shape-art">${svg}</span><b>${esc(name)}</b><small>OPEN DETAILS ↗</small></button>`).join('')}</div></section>`;
+    return `<section class="geometry-shape-section geometry-category-widget geometry-category-${group.toLowerCase()}"><header class="geometry-shape-section-head"><div><span class="geometry-card-kicker">ASTRA GEOMETRY LIBRARY · ${group}</span><h2>${group==='2D'?'Plane geometry':'Solid geometry'}</h2><p>${subtitle}</p></div><b>${items.length} SHAPES</b></header><div class="geometry-shape-card-grid">${items.map(([name,f1,f2,svg],i)=>shapeCard(name,f1,f2,svg,i+1,group)).join('')}</div></section>`;
   }
 
   function renderShapeOptions(){return `<optgroup label="2D Shapes">${Object.entries(SHAPES).filter(([,s])=>s.group==='2D Shapes').map(([key,s])=>`<option value="${key}">${esc(s.name)}</option>`).join('')}</optgroup><optgroup label="3D Shapes">${Object.entries(SHAPES).filter(([,s])=>s.group==='3D Shapes').map(([key,s])=>`<option value="${key}">${esc(s.name)}</option>`).join('')}</optgroup>`;}
@@ -240,12 +278,13 @@
   document.addEventListener('click',e=>{
     const trigger=e.target.closest('[data-geometry-expand]');
     if(!trigger)return;
-    const card=trigger.closest('.geometry-shape-tile');if(!card)return;
+    const card=trigger.closest('.geometry-shape-card');if(!card)return;
     const title=card.dataset.geometryName||'Geometry diagram';
     const formulas=[card.dataset.formulaOne,card.dataset.formulaTwo].filter(Boolean);
     const svg=card.querySelector('.geometry-diagram-svg');if(!svg)return;
+    const description=card.querySelector('.geometry-shape-description')?.textContent||'Study the labelled diagram and connect each dimension to its formula.';
     document.querySelector('.geometry-model-backdrop')?.remove();
-    const backdrop=document.createElement('div');backdrop.className='geometry-model-backdrop';backdrop.innerHTML=`<section class="geometry-model-dialog" role="dialog" aria-modal="true" aria-label="${esc(title)} expanded diagram"><header><div><span>ASTRA NØVA · GEOMETRY REFERENCE</span><h2>${esc(title)}</h2></div><button type="button" class="geometry-model-return" data-geometry-close>RETURN ↙</button></header><div class="geometry-model-art">${svg.outerHTML}</div><div class="geometry-model-formulas">${formulas.map(x=>`<p>${esc(x)}</p>`).join('')}</div><section class="geometry-model-detail"><h3>Understanding ${esc(title)}</h3><p>Study the labelled diagram and connect each dimension to the formula. Use the Formula Calculator to substitute your own measurements and calculate the required quantity.</p><button type="button" class="geometry-model-calculator" data-page="formula-calculator" data-geometry-close>OPEN FORMULA CALCULATOR ↗</button></section><p class="geometry-model-hint">Press Escape or RETURN to minimise this diagram.</p></section>`;
+    const backdrop=document.createElement('div');backdrop.className='geometry-model-backdrop';backdrop.innerHTML=`<section class="geometry-model-dialog" role="dialog" aria-modal="true" aria-label="${esc(title)} expanded diagram"><header><div><span>ASTRA NØVA · GEOMETRY REFERENCE</span><h2>${esc(title)}</h2></div><button type="button" class="geometry-model-return" data-geometry-close>RETURN ↙</button></header><div class="geometry-model-art">${svg.outerHTML}</div><div class="geometry-model-formulas">${formulas.map(x=>`<p>${esc(x)}</p>`).join('')}</div><section class="geometry-model-detail"><h3>Understanding ${esc(title)}</h3><p>${esc(description)}</p><p>Use the Formula Calculator to substitute your own measurements and calculate the required quantity, with a step-by-step substitution.</p><button type="button" class="geometry-model-calculator" data-page="formula-calculator" data-geometry-close>OPEN FORMULA CALCULATOR ↗</button></section><p class="geometry-model-hint">Press Escape or RETURN to minimise this diagram.</p></section>`;
     (document.querySelector('#app-shell')||document.body).append(backdrop);backdrop.querySelector('[data-geometry-close]')?.focus();
     const close=()=>{backdrop.remove();document.removeEventListener('keydown',onKey);trigger.focus();};
     const onKey=ev=>{if(ev.key==='Escape'){ev.preventDefault();close();}};

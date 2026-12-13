@@ -17,7 +17,7 @@ ASTRA NØVA can hold student identity details, images, attendance, academic info
 - Students type their ASTRA username and their own Supabase Auth password. They do not type an email address.
 - The `username-login` Supabase Edge Function looks up the matching `profiles.id` and obtains that account's email privately on the server. It then asks Supabase Auth to verify the supplied password.
 - The function returns only the signed-in session tokens. It does not return the account email to the browser.
-- The function uses a Supabase secret/service-role key only inside the Edge Function runtime. Never paste that key into `js/config.js`, GitHub, or the browser.
+- The function uses a Supabase secret/service-role key only inside the Edge Function runtime. Never paste that key into the root-level `config.js`, GitHub, or the browser.
 - The function's gateway JWT check is disabled so an unsigned-in visitor can reach the login handler; the handler itself still requires a valid username/password and delegates password verification to Supabase Auth. Do not copy this setting to other functions.
 - Students should use individual passwords. A shared password across accounts makes it easier for one student to access another student's account. Forgotten-password resets should be handled by an authorised administrator.
 

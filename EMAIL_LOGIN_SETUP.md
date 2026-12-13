@@ -1,3 +1,5 @@
+> **Legacy V5 reference only.** The current ASTRA website uses V6 username login. Do not switch the app back to email login or follow these steps for the current Geometry/Biology/profile update.
+
 # ASTRA NØVA Email Login — V5
 
 ## Replace these four files in the repository root

@@ -2,9 +2,9 @@ ASTRA NØVA — Biology diagrams and Geometry / Formula Calculator refinement
 
 Deployment:
 1. Extract this archive.
-2. Upload the contents of the Astra--main folder to the root of the existing GitHub repository.
+2. Extract the ZIP first. Upload the extracted contents (not the ZIP file) to the root of the existing GitHub repository. In this root-ready package, `index.html` is at the top level.
 3. Preserve the root-level exact image assets, the assets/biology folder, and the GEOMETRY folder.
-4. Hard-refresh the deployed site (Ctrl+Shift+R).
+4. Commit the changes, then hard-refresh the deployed site (Ctrl+Shift+R).
 
 Included:
 - Four separate cycle images cropped losslessly from the user's exact uploaded biogeochemical-cycles poster. Each image has numbered clickable hotspots that reveal explanations only when selected.

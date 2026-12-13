@@ -1,32 +1,11 @@
-# Username sign-in setup (one-time)
+# Username login — existing Supabase deployment
 
-The website accepts a username, but Supabase Auth verifies the account's existing password. This is handled by the Edge Function included at:
+The current ASTRA website uses the already-deployed Supabase Edge Function named `username-login` for username/password sign-in. The GOD password manager and forced first-login password change also call privileged actions on that function.
 
-`supabase/functions/username-login/index.ts`
+**For the Geometry, Biology and profile-photo website update, do not redeploy or replace this function.** Uploading the static website does not modify the deployed Edge Function, its secrets, Supabase Auth users, database tables or RLS policies.
 
-## Deploy it in Supabase
+The Edge Function source is maintained in the existing Supabase project. This static-site package does not contain a replacement for it. In particular, do not deploy a login-only sample in place of the active function; doing so could remove the administrative password actions.
 
-1. Open the **same Supabase project** that contains the 16 `profiles` rows.
-2. Open **Edge Functions** in the left menu.
-3. Choose **Deploy a new function** → **Via Editor**.
-4. Name the function exactly: `username-login`.
-5. Replace the starter code with the complete contents of `supabase/functions/username-login/index.ts` from this package.
-6. Deploy the function.
-7. Open the deployed function's details and switch **Verify JWT** OFF for this function only. This is needed because the login handler authenticates the submitted username/password itself. Do not turn this off for other functions.
+The browser's Supabase project URL and publishable key are configured in the root-level `config.js`. Keep the existing values. Never put a service-role key or secret key in `config.js` or GitHub.
 
-The function reads the standard Supabase project environment variables at runtime. Its secret/service-role key stays inside Supabase and is not part of this website package.
-
-## Connect the website
-
-Open `js/config.js` and fill in:
-
-- `SUPABASE_URL`: your Supabase Project URL.
-- `SUPABASE_PUBLISHABLE_KEY`: the project's publishable key (or legacy anon key if that is what the project provides).
-
-Do **not** put a secret/service-role key in this file.
-
-## Login behavior
-
-A student enters the username exactly as it appears in `profiles.username` and the password set for that student's Supabase Auth account. The function finds the account by its profile UUID, retrieves the email only on the server, then checks the password with Supabase Auth. It never sends the email back to the browser.
-
-The placeholder examples shown on the login form (`Username_12A` and `Student_123`) are examples only. They are not real accounts or actual passwords.
+If username login is already working, leave the Supabase function and its Verify JWT setting unchanged.

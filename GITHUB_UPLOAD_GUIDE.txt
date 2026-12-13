@@ -1,0 +1,14 @@
+ASTRA NØVA — GITHUB UPLOAD GUIDE
+
+IMPORTANT: Extract this ZIP first. Do NOT upload the ZIP file itself to GitHub.
+
+1. Right-click the ZIP on Windows and choose Extract All.
+2. Open the extracted folder. You should see index.html immediately, not inside another Astra--main folder.
+3. Open the existing GalaxyL283/Astra- repository on GitHub.
+4. Choose Add file > Upload files.
+5. Upload the extracted project contents. Keep assets/ and GEOMETRY/ folders intact.
+6. Commit the changes to the branch configured for GitHub Pages.
+7. Once the Pages deployment finishes, open https://galaxyl283.github.io/Astra-/ and press Ctrl + Shift + R.
+
+Do not upload a ZIP archive as the website source. GitHub Pages will not unpack it.
+Do not delete or recreate the Supabase project. The website upload does not change database rows or the already-deployed username-login Edge Function.
