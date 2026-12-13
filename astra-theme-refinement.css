@@ -1,0 +1,143 @@
+/* ASTRA NØVA — theme, dashboard and navigation refinement
+   Theme preference is stored in astra_preferences and applied to #app-shell[data-theme].
+   Light: navy canvas + beige widgets. Dark: navy canvas + navy widgets.
+*/
+#app-shell{
+  --ui-bg:#081827;
+  --ui-panel:#F1E8D6;
+  --ui-panel-alt:#F8F4EB;
+  --ui-ink:#172A3F;
+  --ui-muted:#667384;
+  --ui-line:rgba(23,42,63,.13);
+  --ui-control:#FBF8F1;
+  --ui-accent:#C9879C;
+  background:var(--ui-bg)!important;
+  color:var(--ui-panel)!important;
+}
+#app-shell[data-theme="light"]{
+  --ui-bg:#081827;
+  --ui-panel:#F1E8D6;
+  --ui-panel-alt:#F8F4EB;
+  --ui-ink:#172A3F;
+  --ui-muted:#667384;
+  --ui-line:rgba(23,42,63,.13);
+  --ui-control:#FBF8F1;
+}
+#app-shell[data-theme="dark"]{
+  --ui-bg:#081827;
+  --ui-panel:#102338;
+  --ui-panel-alt:#142B41;
+  --ui-ink:#F1E8D6;
+  --ui-muted:#C5BCA9;
+  --ui-line:rgba(241,232,214,.18);
+  --ui-control:#142B41;
+}
+#app-shell .main-area,#app-shell .page-content{background:var(--ui-bg)!important;color:var(--ui-panel)!important}
+#app-shell .card,
+#app-shell .card.dark,
+#app-shell .card.transparent,
+#app-shell .dashboard-stats>.card,
+#app-shell .settings-layout>.card,
+#app-shell .page-content .card{
+  background:var(--ui-panel)!important;color:var(--ui-ink)!important;
+  border:0!important;box-shadow:0 8px 24px rgba(0,0,0,.12)!important;
+}
+#app-shell .card :is(h1,h2,h3,h4,h5,b,strong,label,small,span,p,li,td,th),
+#app-shell .card.dark :is(h1,h2,h3,h4,h5,b,strong,label,small,span,p,li,td,th),
+#app-shell .page-content .card :is(h1,h2,h3,h4,h5,b,strong,label,small,span,p,li,td,th){color:var(--ui-ink)}
+#app-shell .card .muted,#app-shell .card .muted-text,#app-shell .card p.muted,
+#app-shell .card small.muted-text{color:var(--ui-muted)!important}
+#app-shell :is(.card input:not([type=checkbox]):not([type=radio]):not([type=range]),.card select,.card textarea,.control,.search-input){
+  background:var(--ui-control)!important;color:var(--ui-ink)!important;border:1px solid var(--ui-line)!important;
+}
+#app-shell .btn-primary{background:#17314A!important;color:#F1E8D6!important;border-color:#17314A!important}
+#app-shell .btn-secondary{background:#E4D8C3!important;color:#172A3F!important}
+#app-shell .btn-quiet{color:var(--ui-ink)!important;border-color:var(--ui-line)!important}
+#app-shell .divider,#app-shell .card .divider{background:var(--ui-line)!important}
+#app-shell .kv,#app-shell .stat-icon,#app-shell .world-city-select,
+#app-shell .calendar-agenda-day,#app-shell .simple-machine-readout>*,
+#app-shell .geometry-overview-card,#app-shell .geometry-shape-tile,
+#app-shell .geometry-shape-card,#app-shell .geometry-open-calculator,
+#app-shell .geometry-calculator-intro,#app-shell .geometry-calculator-panel,
+#app-shell .geometry-input-panel,#app-shell .geometry-model-panel{
+  background:var(--ui-panel-alt)!important;color:var(--ui-ink)!important;
+}
+#app-shell[data-theme="dark"] .card,
+#app-shell[data-theme="dark"] .card.dark,
+#app-shell[data-theme="dark"] .card.transparent,
+#app-shell[data-theme="dark"] .page-content .card,
+#app-shell[data-theme="dark"] .dashboard-stats>.card,
+#app-shell[data-theme="dark"] .settings-layout>.card{
+  background:var(--ui-panel)!important;color:var(--ui-ink)!important;border:1px solid rgba(241,232,214,.13)!important;box-shadow:0 10px 28px rgba(0,0,0,.2)!important;
+}
+#app-shell[data-theme="dark"] .card :is(h1,h2,h3,h4,h5,b,strong,label,small,span,p,li,td,th),
+#app-shell[data-theme="dark"] .page-content .card :is(h1,h2,h3,h4,h5,b,strong,label,small,span,p,li,td,th){color:var(--ui-ink)!important}
+#app-shell[data-theme="dark"] .card .muted,#app-shell[data-theme="dark"] .card .muted-text,
+#app-shell[data-theme="dark"] .card p.muted,#app-shell[data-theme="dark"] .card small.muted-text{color:var(--ui-muted)!important}
+#app-shell[data-theme="dark"] :is(.card input:not([type=checkbox]):not([type=radio]):not([type=range]),.card select,.card textarea,.control,.search-input){
+  background:#0B1D2E!important;color:#F1E8D6!important;border:1px solid rgba(241,232,214,.22)!important;
+}
+#app-shell[data-theme="dark"] .kv,#app-shell[data-theme="dark"] .stat-icon,
+#app-shell[data-theme="dark"] .world-city-select,#app-shell[data-theme="dark"] .calendar-agenda-day,
+#app-shell[data-theme="dark"] .simple-machine-readout>*,
+#app-shell[data-theme="dark"] .geometry-overview-card,#app-shell[data-theme="dark"] .geometry-shape-tile,
+#app-shell[data-theme="dark"] .geometry-shape-card,#app-shell[data-theme="dark"] .geometry-open-calculator,
+#app-shell[data-theme="dark"] .geometry-calculator-intro,#app-shell[data-theme="dark"] .geometry-calculator-panel,
+#app-shell[data-theme="dark"] .geometry-input-panel,#app-shell[data-theme="dark"] .geometry-model-panel{
+  background:#142B41!important;color:#F1E8D6!important;border-color:rgba(241,232,214,.14)!important;
+}
+#app-shell[data-theme="dark"] .card .btn-secondary{background:#E4D8C3!important;color:#172A3F!important}
+#app-shell[data-theme="dark"] .card .btn-primary{background:#E4D8C3!important;color:#172A3F!important;border-color:#E4D8C3!important}
+#app-shell[data-theme="dark"] .card .btn-quiet{color:#F1E8D6!important;border-color:rgba(241,232,214,.3)!important}
+#app-shell[data-theme="dark"] .card .eyebrow,#app-shell[data-theme="dark"] .card .tag,
+#app-shell[data-theme="dark"] .card .stat-label{color:#D2BD91!important}
+#app-shell .global-quick-launch{
+  gap:8px!important;padding:8px clamp(16px,2.5vw,34px)!important;
+  background:#0B1A29!important;border-bottom:1px solid rgba(210,189,145,.12)!important;
+}
+#app-shell .global-quick-label{font-size:9px!important;letter-spacing:.15em!important;opacity:.8}
+#app-shell .global-quick-launch button{
+  min-height:40px!important;padding:7px 11px!important;border-radius:7px!important;
+  background:#142B41!important;border:1px solid rgba(210,189,145,.12)!important;
+  color:#F1E8D6!important;font-size:12px!important;gap:7px!important;
+}
+#app-shell .global-quick-launch button>b{font-size:12px!important;font-weight:700}
+#app-shell .global-quick-launch button>span{font-size:16px!important}
+#app-shell .global-quick-launch button:hover{background:#F1E8D6!important;color:#172A3F!important;transform:translateY(-1px)}
+/* Compact the horizontal workspace navigation shown in the desktop header. */
+#app-shell .sidebar{gap:0!important}
+#app-shell .main-nav{gap:5px!important}
+#app-shell .nav-group{border-radius:8px!important}
+#app-shell .nav-group>summary{font-size:11px!important;padding:9px 10px!important;gap:8px!important;letter-spacing:.08em!important;min-height:42px!important}
+#app-shell .nav-link{font-size:12px!important;min-height:34px!important;padding:7px 9px!important}
+#app-shell .mini-status{font-size:8px!important;letter-spacing:.09em!important;white-space:nowrap!important;opacity:.78}
+#app-shell .mini-status .status-led{width:6px!important;height:6px!important}
+/* Restore a substantial, balanced dashboard clock. */
+#app-shell #dashboard-watch.watch-card{min-height:360px!important;padding:22px!important}
+#app-shell #dashboard-watch .watch-face{width:clamp(260px,23vw,320px)!important;height:clamp(260px,23vw,320px)!important;transform:none!important}
+#app-shell #dashboard-watch .watch-face .hand.hour{height:66px!important}
+#app-shell #dashboard-watch .watch-face .hand.minute{height:88px!important}
+#app-shell #dashboard-watch .watch-face .hand.second{height:102px!important}
+#app-shell #dashboard-watch .watch-digital{font-size:14px!important}
+#app-shell .dashboard-hero-clock{min-width:0;display:grid;place-items:center}
+#app-shell .student-id-card{min-width:0}
+#app-shell .student-id-main{display:grid!important;grid-template-columns:minmax(190px,230px) minmax(0,1fr)!important;align-items:center!important;gap:22px!important}
+#app-shell .student-id-photo{width:100%!important;max-width:230px!important;height:220px!important;min-height:200px!important;border-radius:9px!important}
+#app-shell .student-id-info{min-width:0}
+#app-shell .student-id-info h2{font-size:clamp(24px,2vw,32px)!important}
+#app-shell .student-id-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(max-width:900px){
+ #app-shell .student-id-main{grid-template-columns:minmax(145px,185px) minmax(0,1fr)!important;gap:16px!important}
+ #app-shell .student-id-photo{height:190px!important}
+}
+@media(max-width:620px){
+ #app-shell .student-id-main{grid-template-columns:1fr!important}
+ #app-shell .student-id-photo{width:min(100%,230px)!important;height:230px!important;margin-inline:auto!important}
+ #app-shell #dashboard-watch .watch-face{width:min(78vw,290px)!important;height:min(78vw,290px)!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ #app-shell .global-quick-launch button,#app-shell .nav-group>summary,#app-shell .card{transition:background .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease}
+}
+@media(prefers-reduced-motion:reduce){
+ #app-shell *,#app-shell *::before,#app-shell *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
