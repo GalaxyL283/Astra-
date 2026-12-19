@@ -50,19 +50,77 @@ function scene(g,s,st,mode,k){
  const a=st.length?st:[{label:'Observe'},{label:'Understand'},{label:'Connect'},{label:'Remember'}],w=132,gap=(700-w*a.length)/Math.max(1,a.length-1);let x=60;a.slice(0,5).forEach((v,i)=>{o+=box(x,132,w,82,v.label,i,[P.c,P.b2,P.s2,P.r2][i%4],mode);if(i<a.length-1)o+='<path class="astra-scene-link" data-step="'+i+'" d="M'+(x+w+2)+' 174h'+(gap-4)+'" stroke="'+P.g+'" stroke-width="3" marker-end="url(#av-arr)"/>';x+=w+gap;});return o+text(410,282,'One clear idea at a time.',15,650)+endSvg;
 }
 function written(s){let h='';if(s.body)h+='<p class="astra-visual-summary">'+esc(s.body)+'</p>';if(s.equation)h+='<div class="astra-visual-equation">'+esc(s.equation)+'</div>';if(s.example)h+='<div class="astra-visual-example"><b>Worked example</b><p>'+esc(s.example)+'</p></div>';if(s.points?.length)h+='<div class="astra-visual-takeaways"><h4>Key points</h4><ul>'+s.points.slice(0,4).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';if(s.steps?.length>4||s.points?.length>4)h+='<details class="astra-visual-more"><summary>Read the complete explanation</summary>'+(s.steps?.length?'<ol>'+s.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>':'')+(s.points?.length?'<ul>'+s.points.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</details>';return h;}
-function lesson(g,s,i){const k=kind(g,s),st=stages(g,s),data=esc(JSON.stringify({steps:st}));return '<section class="astra-visual-lesson" data-astra-title="'+esc(g.title)+'" data-astra-kind="'+k+'" data-astra-steps="'+data+'"><article class="astra-visual-card"><header class="astra-visual-head"><div><span class="astra-visual-kicker">'+esc(g.subject.toUpperCase())+' · VISUAL EXPLANATION</span><h3>'+esc(s.heading)+'</h3><p>'+esc((s.body||s.points?.[0]||g.subtitle||g.title).slice(0,200))+'</p></div><span class="astra-visual-index">'+String(i+1).padStart(2,'0')+'</span></header><div class="astra-visual-canvas" data-canvas>'+scene(g,s,st,'2d',k)+'<div class="astra-visual-caption" data-caption>Press Play to follow the explanation, stage by stage.</div><div class="astra-visual-progress"><span data-progress></span></div></div><div class="astra-visual-copy">'+written(s)+'</div></article><aside class="astra-visual-controls" aria-label="Animation controls"><button class="astra-play" data-a="play">▶ <b>Play explanation</b></button><button data-a="replay">↻ <b>Replay</b></button><button data-a="voice" aria-pressed="true">◖)) <b>Voice on</b></button><button data-a="view" data-view="2d" aria-pressed="true">▱ <b>2D diagram</b></button><button data-a="view" data-view="3d" aria-pressed="false">◇ <b>3D model</b></button><button data-a="speed"><b>Speed 1×</b></button><span class="astra-visual-status" data-status>Ready to explore</span></aside></section>';}
+function lesson(g,s,i){
+ const k=kind(g,s),st=stages(g,s),data=esc(JSON.stringify({steps:st})),intro=(s.body||s.points?.[0]||s.example||g.subtitle||g.title).slice(0,190);
+ return '<section class="astra-visual-lesson" data-astra-title="'+esc(g.title)+'" data-astra-heading="'+esc(s.heading)+'" data-astra-kind="'+k+'" data-astra-steps="'+data+'">'+
+ '<details class="astra-lesson-card" '+(i===0?'open':'')+'>'+
+ '<summary class="astra-lesson-summary"><span class="astra-lesson-title"><b>'+esc(s.heading)+'</b><small>'+esc(intro)+'</small></span><span class="astra-lesson-chevron" aria-hidden="true">+</span></summary>'+
+ '<article class="astra-visual-card"><div class="astra-visual-canvas" data-canvas>'+scene(g,s,st,'2d',k)+'<div class="astra-visual-caption" data-caption>Press Play to follow the explanation, stage by stage.</div></div><div class="astra-visual-copy">'+written(s)+'</div></article>'+
+ '</details><aside class="astra-visual-controls" aria-label="Diagram controls"><button class="astra-play" data-a="play">▶ <b>Play explanation</b></button><div class="astra-view-switch" role="group" aria-label="Diagram view"><button class="selected" data-a="view" data-view="2d" aria-pressed="true">2D</button><button data-a="view" data-view="3d" aria-pressed="false">3D view</button></div></aside></section>';
+}
 function comparison(c){if(!c?.headers?.length)return '';return '<section class="astra-visual-compare"><h3>Compare the ideas</h3><div class="astra-visual-table"><table><thead><tr>'+c.headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+c.rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></section>';}
 function enhance(d){if(d.dataset.visualStudio==='1')return;const g=getGuide(d),host=d.querySelector('.vault-guide-content');if(!g||!host)return;host.innerHTML='<div class="astra-visual-lessons">'+(g.sections||[]).map((s,i)=>lesson(g,s,i)).join('')+'</div>'+comparison(g.compare)+(g.note?'<p class="astra-visual-note">'+esc(g.note)+'</p>':'');d.dataset.visualStudio='1';}
 function machineFallback(){return{subject:'Physics',title:'Simple machines',subtitle:'How machines change force and distance',sections:[{heading:'Lever, pulley and inclined plane',body:'Simple machines make tasks easier by changing the size or direction of a force. Their geometry determines ideal mechanical advantage.',points:['A lever rotates around a fulcrum.','A pulley can change the direction of an applied force.','An inclined plane spreads work over a longer distance.','The wheel and axle, wedge and screw are other simple machines.']}]};}
 function enhanceMachine(n){if(n.dataset.visualStudio==='1')return;const g=guides().find(x=>x.diagram==='simple-machines')||machineFallback(),s=g.sections?.[0]||machineFallback().sections[0];n.innerHTML='<div class="astra-machine-title"><span class="astra-visual-kicker">PHYSICS · VISUAL EXPLANATION</span><h3>Simple machines</h3><p>See how familiar machines change the way a force is applied.</p></div>'+lesson(g,s,0);n.dataset.visualStudio='1';n.classList.add('astra-machine-visual');}
 const running=new WeakMap();
 function read(el){try{return JSON.parse(el.dataset.astraSteps||'{}').steps||[]}catch{return [];}}
-function highlight(el,i,st){el.querySelectorAll('.astra-scene-node[data-step],.astra-scene-link[data-step]').forEach(n=>{const j=Number(n.dataset.step);n.classList.toggle('is-current',j===i);n.classList.toggle('is-done',j<i);});const p=el.querySelector('[data-progress]');if(p)p.style.width=Math.max(0,Math.min(100,(i+1)/Math.max(1,st.length)*100))+'%';const c=el.querySelector('[data-caption]');if(c)c.textContent=st[i]?.say||st[i]?.label||'';}
-function stop(el){const a=running.get(el);if(a?.timer)clearTimeout(a.timer);if(window.speechSynthesis)window.speechSynthesis.cancel();running.delete(el);}
-function play(el){stop(el);const st=read(el);if(!st.length)return;const voice=el.querySelector('[data-a="voice"]')?.getAttribute('aria-pressed')!=='false',rate=Number(el.dataset.rate||1),state={i:0};running.set(el,state);const next=()=>{if(running.get(el)!==state)return;if(state.i>=st.length){el.querySelector('[data-status]').textContent='Explanation complete';running.delete(el);return;}highlight(el,state.i,st);el.querySelector('[data-status]').textContent='Explaining '+(state.i+1)+' of '+st.length;const done=()=>{if(running.get(el)!==state)return;state.i++;next();},say=st[state.i].say||st[state.i].label;if(voice&&'speechSynthesis'in window&&typeof SpeechSynthesisUtterance!=='undefined'){const u=new SpeechSynthesisUtterance(say);u.rate=rate;u.pitch=1;u.onend=done;u.onerror=done;window.speechSynthesis.speak(u);}else state.timer=setTimeout(done,Math.max(2200,Math.min(5500,say.length*48/rate)));};next();}
-function setView(el,v){stop(el);const g=guides().find(x=>x.title===el.dataset.astraTitle)||{title:el.dataset.astraTitle,subject:'Learning'},h=el.querySelector('.astra-visual-head h3')?.textContent||'',s=g.sections?.find(x=>x.heading===h)||{heading:h},st=read(el),svg=scene(g,s,st,v,el.dataset.astraKind||'process'),c=el.querySelector('[data-canvas]');if(c){c.querySelector('.astra-scene-svg')?.remove();c.insertAdjacentHTML('afterbegin',svg);c.querySelector('[data-caption]').textContent='Press Play to follow the explanation, stage by stage.';c.querySelector('[data-progress]').style.width='0';}el.querySelectorAll('[data-view]').forEach(b=>{const on=b.dataset.view===v;b.setAttribute('aria-pressed',String(on));b.classList.toggle('selected',on);});}
-function geometryControls(m){if(m.dataset.visualStudio==='1')return;const art=m.querySelector('.geometry-model-art');if(!art)return;const title=m.querySelector('header h2')?.textContent||'Geometry model',desc=m.querySelector('.geometry-model-detail p')?.textContent||'Connect the labelled dimensions to the formula.';const bar=document.createElement('div');bar.className='astra-geometry-controls';bar.innerHTML='<button data-g="play">▶ Play explanation</button><button data-g="voice" aria-pressed="true">Voice on</button><button data-g="view" data-view="2d" aria-pressed="true">2D diagram</button><button data-g="view" data-view="3d" aria-pressed="false">3D model</button><span data-g-status>Ready to explore</span>';art.insertAdjacentElement('afterend',bar);m.dataset.visualStudio='1';let voice=true,timer=null,index=0;const nodes=[...art.querySelectorAll('.geo-part,.geometry-diagram-svg > g')],say=['First, identify the '+title+'. '+desc,'Next, locate the dimensions and labelled parts in the diagram.','Finally, connect the measurements to the displayed formula.'];const cancel=()=>{if(timer)clearTimeout(timer);if(window.speechSynthesis)window.speechSynthesis.cancel();};const run=()=>{cancel();index=0;const tick=()=>{if(index>=say.length){bar.querySelector('[data-g-status]').textContent='Explanation complete';return;}nodes.forEach((n,j)=>n.classList.toggle('astra-geo-current',j===index));bar.querySelector('[data-g-status]').textContent='Stage '+(index+1)+' of '+say.length;const done=()=>{index++;tick();};if(voice&&'speechSynthesis'in window&&typeof SpeechSynthesisUtterance!=='undefined'){const u=new SpeechSynthesisUtterance(say[index]);u.onend=done;u.onerror=done;window.speechSynthesis.speak(u);}else timer=setTimeout(done,3000);};tick();};bar.addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;if(b.dataset.g==='play')run();if(b.dataset.g==='voice'){voice=!voice;b.textContent=voice?'Voice on':'Voice off';b.setAttribute('aria-pressed',String(voice));cancel();}if(b.dataset.g==='view'){art.classList.toggle('astra-model-3d',b.dataset.view==='3d');bar.querySelectorAll('[data-view]').forEach(x=>{x.setAttribute('aria-pressed',String(x===b));x.classList.toggle('selected',x===b);});}});}
+function highlight(el,i,st){
+ el.querySelectorAll('.astra-scene-node[data-step],.astra-scene-link[data-step]').forEach(n=>{const j=Number(n.dataset.step);n.classList.toggle('is-current',j===i);n.classList.toggle('is-done',j<i);});
+ const c=el.querySelector('[data-caption]');if(c)c.textContent=st[i]?.say||st[i]?.label||'';
+}
+function stop(el){
+ const a=running.get(el);if(a?.timer)clearTimeout(a.timer);if(window.speechSynthesis)window.speechSynthesis.cancel();running.delete(el);
+ const b=el?.querySelector('[data-a="play"]');if(b)b.innerHTML='▶ <b>Play explanation</b>';
+}
+function play(el){
+ stop(el);const st=read(el);if(!st.length)return;
+ const button=el.querySelector('[data-a="play"]'),state={i:0};running.set(el,state);if(button)button.innerHTML='◌ <b>Playing explanation…</b>';
+ const next=()=>{
+  if(running.get(el)!==state)return;
+  if(state.i>=st.length){if(button)button.innerHTML='↻ <b>Play again</b>';running.delete(el);return;}
+  highlight(el,state.i,st);
+  const done=()=>{if(running.get(el)!==state)return;state.i++;next();},say=st[state.i].say||st[state.i].label;
+  if('speechSynthesis'in window&&typeof SpeechSynthesisUtterance!=='undefined'){const u=new SpeechSynthesisUtterance(say);u.rate=1;u.pitch=1;u.onend=done;u.onerror=done;window.speechSynthesis.speak(u);}
+  else state.timer=setTimeout(done,Math.max(2200,Math.min(5500,say.length*48)));
+ };
+ next();
+}
+function setView(el,v){
+ stop(el);
+ const g=guides().find(x=>x.title===el.dataset.astraTitle)||{title:el.dataset.astraTitle,subject:'Learning'};
+ const h=el.dataset.astraHeading||'',s=g.sections?.find(x=>x.heading===h)||{heading:h},st=read(el),svg=scene(g,s,st,v,el.dataset.astraKind||'process'),c=el.querySelector('[data-canvas]');
+ if(c){c.querySelector('.astra-scene-svg')?.remove();c.insertAdjacentHTML('afterbegin',svg);const caption=c.querySelector('[data-caption]');if(caption)caption.textContent='Press Play to follow the explanation, stage by stage.';}
+ el.querySelectorAll('[data-view]').forEach(b=>{const on=b.dataset.view===v;b.setAttribute('aria-pressed',String(on));b.classList.toggle('selected',on);});
+}
+function geometryControls(m){
+ if(m.dataset.visualStudio==='1')return;
+ const art=m.querySelector('.geometry-model-art');if(!art)return;
+ const title=m.querySelector('header h2')?.textContent||'Geometry model',desc=m.querySelector('.geometry-model-detail p')?.textContent||'Connect the labelled dimensions to the formula.';
+ const bar=document.createElement('div');bar.className='astra-geometry-controls';
+ bar.innerHTML='<button data-g="play">▶ Play explanation</button><div class="astra-view-switch" role="group" aria-label="Diagram view"><button class="selected" data-g="view" data-view="2d" aria-pressed="true">2D</button><button data-g="view" data-view="3d" aria-pressed="false">3D view</button></div>';
+ art.insertAdjacentElement('afterend',bar);m.dataset.visualStudio='1';
+ let timer=null,index=0;const nodes=[...art.querySelectorAll('.geo-part,.geometry-diagram-svg > g')],say=['First, identify the '+title+'. '+desc,'Next, locate the dimensions and labelled parts in the diagram.','Finally, connect the measurements to the displayed formula.'];
+ const cancel=()=>{if(timer)clearTimeout(timer);if(window.speechSynthesis)window.speechSynthesis.cancel();};
+ const run=()=>{cancel();index=0;const playButton=bar.querySelector('[data-g="play"]');playButton.textContent='Playing explanation…';
+  const tick=()=>{if(index>=say.length){playButton.textContent='Play again';return;}
+   nodes.forEach((n,j)=>n.classList.toggle('astra-geo-current',j===index));
+   const done=()=>{index++;tick();};
+   if('speechSynthesis'in window&&typeof SpeechSynthesisUtterance!=='undefined'){const u=new SpeechSynthesisUtterance(say[index]);u.onend=done;u.onerror=done;window.speechSynthesis.speak(u);}else timer=setTimeout(done,3000);
+  };tick();
+ };
+ bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.g==='play')run();if(b.dataset.g==='view'){art.classList.toggle('astra-model-3d',b.dataset.view==='3d');bar.querySelectorAll('[data-view]').forEach(x=>{x.setAttribute('aria-pressed',String(x===b));x.classList.toggle('selected',x===b);});}});
+}
 function scan(){root.querySelectorAll('.vault-guide-card').forEach(enhance);root.querySelectorAll('.vault-featured-machine').forEach(enhanceMachine);document.querySelectorAll('#modal-root .geometry-model-dialog').forEach(geometryControls);}
-root.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const el=b.closest('.astra-visual-lesson');if(!el)return;const a=b.dataset.a;if(a==='play'||a==='replay'){play(el);return;}if(a==='voice'){const on=b.getAttribute('aria-pressed')!=='false';b.setAttribute('aria-pressed',String(!on));b.innerHTML=on?'◖)) <b>Voice off</b>':'◖)) <b>Voice on</b>';if(on&&window.speechSynthesis)window.speechSynthesis.cancel();if(!on&&running.has(el))play(el);return;}if(a==='speed'){const r=Number(el.dataset.rate||1),n=r===1?1.15:r===1.15?.85:1;el.dataset.rate=String(n);b.innerHTML='<b>Speed '+(n===1?'1':n.toFixed(2))+'×</b>';return;}if(a==='view')setView(el,b.dataset.view);});
+root.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');
+ if(b){const el=b.closest('.astra-visual-lesson');if(!el)return;if(b.dataset.a==='play'){play(el);return;}if(b.dataset.a==='view')setView(el,b.dataset.view);}
+});
+root.addEventListener('toggle',e=>{
+ const card=e.target.closest?.('.astra-lesson-card');
+ if(!card)return;
+ const lessons=card.closest('.astra-visual-lessons');
+ if(!card.open){stop(card.closest('.astra-visual-lesson'));return;}
+ lessons?.querySelectorAll('.astra-lesson-card[open]').forEach(other=>{if(other!==card)other.open=false;});
+},true);
 scan();new MutationObserver(scan).observe(root,{subtree:true,childList:true});const modal=document.getElementById('modal-root');if(modal)new MutationObserver(scan).observe(modal,{subtree:true,childList:true});
 })();
