@@ -81,3 +81,197 @@
 @media(max-width:980px){#app-shell .astra-visual-lesson{grid-template-columns:minmax(0,1fr) 132px!important;gap:13px!important}#app-shell .astra-visual-card{padding:20px!important}#app-shell .astra-visual-copy{grid-template-columns:1fr!important}}
 @media(max-width:700px){#app-shell .formula-subject-section .vault-subject-intro{grid-template-columns:1fr!important;padding:20px!important;margin:18px 0 26px!important}#app-shell .vault-subject-intro .vault-subject-count{justify-self:start!important}#app-shell .vault-guide-grid{grid-template-columns:1fr!important}#app-shell .astra-visual-lesson{grid-template-columns:1fr!important;gap:12px!important}#app-shell .astra-visual-card{padding:16px!important;border-radius:13px!important}#app-shell .astra-visual-head h3{font-size:22px!important}#app-shell .astra-visual-head p{font-size:15px!important}#app-shell .astra-visual-canvas{padding:5px!important}#app-shell .astra-scene-svg{max-height:none!important}#app-shell .astra-visual-controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:0 2px!important}#app-shell .astra-visual-controls button{min-height:42px!important;padding:8px!important;font-size:11px!important}#app-shell .astra-visual-status{grid-column:1/-1!important;text-align:left!important}#app-shell .astra-visual-copy{gap:13px!important}#app-shell .astra-visual-summary{font-size:15px!important}#app-shell .astra-visual-equation{font-size:15px!important}#app-shell .astra-visual-compare{padding:15px!important}#app-shell .astra-geometry-controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}#app-shell .astra-geometry-controls button{min-width:0!important;width:100%!important}}
 @media(prefers-reduced-motion:reduce){#app-shell .astra-scene-node,#app-shell .astra-scene-link,#app-shell .astra-visual-progress span,#app-shell .astra-visual-controls button{transition:none!important}}
+
+
+/* ASTRA NØVA · Quiet Study Screen refinement · 19 Dec 2026
+   Focuses the subject page on one topic and one explanation at a time. */
+#app-shell .formula-subject-section{width:100%!important;max-width:1240px!important;margin:0 auto!important}
+#app-shell .formula-subject-section .vault-subject-intro{
+  display:block!important;max-width:100%!important;margin:28px 0 38px!important;padding:30px 36px!important;
+  border:1px solid rgba(181,139,82,.24)!important;border-radius:16px!important;
+  background:#F2EBDD!important;color:#142B45!important;box-shadow:0 8px 22px rgba(4,18,32,.07)!important;
+}
+#app-shell .vault-subject-intro .vault-subject-symbol,
+#app-shell .vault-subject-intro .vault-subject-count,
+#app-shell .vault-subject-intro .vault-curriculum-note,
+#app-shell .vault-subject-intro .vault-subject-sources{display:none!important}
+#app-shell .vault-subject-intro .eyebrow{color:#526A80!important;font:700 11px "Space Grotesk",sans-serif!important;letter-spacing:.13em!important}
+#app-shell .vault-subject-intro h2{margin:8px 0 9px!important;color:#142B45!important;font:700 clamp(27px,2.8vw,36px)/1.16 "Space Grotesk",sans-serif!important;letter-spacing:-.035em!important}
+#app-shell .vault-subject-intro p{max-width:820px!important;margin:0!important;color:#29435D!important;font:500 17px/1.75 Manrope,sans-serif!important}
+#app-shell .vault-intro{display:none!important}
+
+/* Quiet section labels; no decorative counters or oversized banners. */
+#app-shell .vault-guides-heading{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;
+  margin:38px 0 18px!important;padding:0 0 11px!important;border:0!important;border-bottom:1px solid rgba(20,43,69,.17)!important;
+  border-radius:0!important;background:transparent!important;color:#142B45!important;
+  font:700 13px "Space Grotesk",sans-serif!important;letter-spacing:.09em!important;
+}
+#app-shell .vault-guides-heading span{display:none!important}
+
+/* One calm, full-width topic list instead of a dense two-column grid. */
+#app-shell .vault-guide-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important;align-items:start!important}
+#app-shell .vault-guide-card{
+  overflow:hidden!important;border:1px solid rgba(181,139,82,.22)!important;border-radius:13px!important;
+  background:#F2EBDD!important;color:#142B45!important;box-shadow:0 5px 16px rgba(4,18,32,.055)!important;
+}
+#app-shell .vault-guide-card>summary{
+  display:flex!important;align-items:center!important;gap:13px!important;min-height:74px!important;
+  padding:18px 23px!important;color:#142B45!important;list-style:none!important;cursor:pointer!important;
+}
+#app-shell .vault-guide-card>summary::-webkit-details-marker{display:none!important}
+#app-shell .vault-guide-card>summary .vault-guide-index,
+#app-shell .vault-guide-card>summary .vault-guide-meta{display:none!important}
+#app-shell .vault-guide-card>summary .vault-guide-title{min-width:0!important}
+#app-shell .vault-guide-card>summary .vault-guide-title b{display:block!important;color:#142B45!important;font:700 19px/1.35 "Space Grotesk",sans-serif!important}
+#app-shell .vault-guide-card>summary .vault-guide-title small{display:block!important;margin-top:4px!important;color:#405A72!important;font:500 13px/1.55 Manrope,sans-serif!important}
+#app-shell .vault-guide-card>summary .vault-guide-open{margin-left:auto!important;color:#405A72!important;font:600 11px "Space Grotesk",sans-serif!important;letter-spacing:.05em!important}
+#app-shell .vault-guide-card[open]>summary{border-bottom:1px solid rgba(20,43,69,.13)!important}
+#app-shell .vault-guide-content{padding:18px 23px 24px!important;background:transparent!important;color:#142B45!important}
+
+/* Progressive disclosure: one explanation open at a time inside a topic. */
+#app-shell .astra-visual-lessons{display:grid!important;gap:18px!important;margin:0!important}
+#app-shell .astra-visual-lesson{display:block!important;min-width:0!important;margin:0!important}
+#app-shell .astra-lesson-card{
+  overflow:hidden!important;border:1px solid rgba(181,139,82,.23)!important;border-radius:14px!important;
+  background:#F2EBDD!important;color:#142B45!important;box-shadow:0 5px 16px rgba(4,18,32,.055)!important;
+}
+#app-shell .astra-lesson-summary{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important;
+  min-height:70px!important;padding:17px 22px!important;list-style:none!important;cursor:pointer!important;color:#142B45!important;
+}
+#app-shell .astra-lesson-summary::-webkit-details-marker{display:none!important}
+#app-shell .astra-lesson-title{display:block!important;min-width:0!important}
+#app-shell .astra-lesson-title b{display:block!important;color:#142B45!important;font:700 19px/1.35 "Space Grotesk",sans-serif!important}
+#app-shell .astra-lesson-title small{display:block!important;margin-top:4px!important;max-width:900px!important;color:#405A72!important;font:500 14px/1.6 Manrope,sans-serif!important}
+#app-shell .astra-lesson-chevron{
+  display:grid!important;place-items:center!important;flex:0 0 27px!important;width:27px!important;height:27px!important;
+  border-radius:50%!important;background:#E6DCCB!important;color:#142B45!important;font:500 18px "Space Grotesk",sans-serif!important;
+}
+#app-shell .astra-lesson-card[open] .astra-lesson-chevron{transform:rotate(45deg)!important}
+#app-shell .astra-visual-card{
+  min-width:0!important;overflow:hidden!important;padding:0 24px 25px!important;border:0!important;border-radius:0!important;
+  background:#F2EBDD!important;color:#142B45!important;box-shadow:none!important;
+}
+#app-shell .astra-visual-canvas{
+  position:relative!important;min-width:0!important;padding:12px!important;border:1px solid #E7E0D4!important;
+  border-radius:12px!important;background:#FFFEFA!important;color:#142B45!important;overflow:hidden!important;
+}
+#app-shell .astra-scene-svg{display:block!important;width:100%!important;height:auto!important;max-height:470px!important;overflow:visible!important}
+#app-shell .astra-scene-svg text{fill:#142B45!important}
+#app-shell .astra-scene-node{transform-box:fill-box!important;transform-origin:center!important;transition:filter .28s ease,transform .28s ease,opacity .28s ease!important}
+#app-shell .astra-scene-node.is-current{filter:drop-shadow(0 0 8px rgba(199,127,145,.38))!important;transform:scale(1.025)!important}
+#app-shell .astra-scene-node.is-current rect,#app-shell .astra-scene-node.is-current ellipse,#app-shell .astra-scene-node.is-current circle,#app-shell .astra-scene-node.is-current polygon{stroke:#C78696!important;stroke-width:3.5!important}
+#app-shell .astra-scene-node.is-done{opacity:.82!important}
+#app-shell .astra-scene-link{transition:stroke .25s ease,stroke-width .25s ease!important;opacity:.84!important}
+#app-shell .astra-scene-link.is-current{stroke:#C78696!important;stroke-width:5!important;opacity:1!important}
+#app-shell .astra-scene-link.is-done{stroke:#B58B52!important;opacity:1!important}
+#app-shell .astra-scene-svg.astra-scene-3d .astra-scene-node{filter:drop-shadow(0 8px 6px rgba(20,43,69,.16))!important}
+#app-shell .astra-visual-caption{
+  min-height:0!important;margin:12px 7px 2px!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;color:#29435D!important;font:500 15px/1.7 Manrope,sans-serif!important;
+}
+#app-shell .astra-visual-copy{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:17px!important;
+  max-width:980px!important;margin:24px auto 0!important;align-items:start!important;
+}
+#app-shell .astra-visual-summary{grid-column:auto!important;margin:0!important;color:#142B45!important;font:500 17px/1.85 Manrope,sans-serif!important}
+#app-shell .astra-visual-equation{
+  grid-column:auto!important;padding:15px 18px!important;border-left:3px solid #B58B52!important;border-radius:0 9px 9px 0!important;
+  background:#EAE1D1!important;color:#142B45!important;font:700 18px/1.65 "Space Grotesk",sans-serif!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;
+}
+#app-shell .astra-visual-example{padding:16px 18px!important;border-radius:10px!important;background:#EAE1D1!important;color:#142B45!important}
+#app-shell .astra-visual-example b,#app-shell .astra-visual-takeaways h4{display:block!important;margin:0 0 8px!important;color:#142B45!important;font:700 15px "Space Grotesk",sans-serif!important}
+#app-shell .astra-visual-example p{margin:0!important;color:#29435D!important;font:500 16px/1.75 Manrope,sans-serif!important}
+#app-shell .astra-visual-takeaways{padding:0!important;color:#142B45!important}
+#app-shell .astra-visual-takeaways ul,#app-shell .astra-visual-more ul,#app-shell .astra-visual-more ol{margin:0!important;padding-left:22px!important;color:#29435D!important;font:500 16px/1.8 Manrope,sans-serif!important}
+#app-shell .astra-visual-takeaways li,#app-shell .astra-visual-more li{padding:3px 0!important;color:#29435D!important}
+#app-shell .astra-visual-more{grid-column:auto!important;border-top:1px solid rgba(20,43,69,.14)!important;padding-top:14px!important;color:#142B45!important}
+#app-shell .astra-visual-more summary{color:#142B45!important;font:700 15px "Space Grotesk",sans-serif!important;cursor:pointer!important}
+#app-shell .astra-visual-more ul,#app-shell .astra-visual-more ol{margin-top:12px!important}
+
+/* Only the essential controls remain. They sit below the card on the navy page. */
+#app-shell .astra-visual-controls{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;
+  min-width:0!important;margin:12px 2px 30px!important;padding:0!important;background:transparent!important;
+}
+#app-shell .astra-visual-controls button,#app-shell .astra-geometry-controls button{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  min-height:42px!important;padding:10px 17px!important;border:1px solid rgba(181,139,82,.34)!important;
+  border-radius:8px!important;background:#F2EBDD!important;color:#142B45!important;
+  font:650 13px/1.3 "Space Grotesk",sans-serif!important;cursor:pointer!important;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease!important;
+}
+#app-shell .astra-visual-controls button b{color:#142B45!important;font-weight:700!important}
+#app-shell .astra-visual-controls button:hover,#app-shell .astra-geometry-controls button:hover{
+  transform:translateY(-1px)!important;border-color:#C78696!important;background:#F5EEE4!important;
+}
+#app-shell .astra-visual-controls button.astra-play{min-width:176px!important;border-color:#B58B52!important}
+#app-shell .astra-view-switch{display:inline-flex!important;align-items:center!important;gap:4px!important;padding:3px!important;border:1px solid rgba(242,235,221,.24)!important;border-radius:9px!important;background:rgba(242,235,221,.07)!important}
+#app-shell .astra-view-switch button{
+  min-width:66px!important;min-height:34px!important;padding:7px 11px!important;border:1px solid transparent!important;
+  border-radius:6px!important;background:transparent!important;color:#E6DCCB!important;font:650 12px "Space Grotesk",sans-serif!important;
+}
+#app-shell .astra-view-switch button.selected,#app-shell .astra-view-switch button[aria-pressed="true"]{
+  background:#F2EBDD!important;border-color:#F2EBDD!important;color:#142B45!important;
+}
+#app-shell .astra-view-switch button:hover{transform:none!important;background:rgba(242,235,221,.15)!important}
+#app-shell .astra-visual-compare{margin:32px 0 14px!important;padding:24px!important;border:1px solid rgba(181,139,82,.2)!important;border-radius:13px!important;background:#F2EBDD!important;color:#142B45!important}
+#app-shell .astra-visual-compare h3{margin:0 0 15px!important;color:#142B45!important;font:700 22px "Space Grotesk",sans-serif!important}
+#app-shell .astra-visual-table{overflow:auto!important}
+#app-shell .astra-visual-table table{width:100%!important;border-collapse:collapse!important;color:#142B45!important;font:500 15px/1.7 Manrope,sans-serif!important}
+#app-shell .astra-visual-table th{background:#E7DDCC!important;color:#142B45!important;text-align:left!important;font-weight:750!important}
+#app-shell .astra-visual-table td,#app-shell .astra-visual-table th{padding:13px 15px!important;border-bottom:1px solid #D7CBB8!important;vertical-align:top!important}
+#app-shell .astra-visual-note{margin:18px 0!important;padding:15px 18px!important;border-radius:10px!important;background:#F2EBDD!important;color:#142B45!important;font:500 15px/1.75 Manrope,sans-serif!important}
+
+/* Keep the Formula Vault usable but remove the side-by-side authoring panel from study mode. */
+#app-shell .formula-vault-layout{display:block!important}
+#app-shell .formula-add-card{display:none!important}
+#app-shell .formula-library-card{width:100%!important;min-width:0!important}
+#app-shell .formula-library-card>.card-head .muted-text{display:none!important}
+#app-shell .formula-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+#app-shell .formula-card{min-height:150px!important;padding:18px!important;border-radius:12px 5px 12px 5px!important}
+#app-shell .formula-card-title-row>b{color:#142B45!important;font-size:16px!important;line-height:1.4!important}
+#app-shell .formula-card .formula-expression{color:#142B45!important;font-size:17px!important;line-height:1.65!important}
+#app-shell .formula-card small{color:#29435D!important;font-size:14px!important;line-height:1.65!important}
+
+/* Geometry's expanded diagram receives the same pared-back controls. */
+#app-shell .astra-geometry-controls{display:flex!important;align-items:center!important;gap:12px!important;margin:15px 0 22px!important;padding:0!important;background:transparent!important}
+#app-shell .astra-geometry-controls .astra-view-switch{margin:0!important}
+#app-shell .geometry-model-art.astra-model-3d svg,#app-shell .geo-panel.astra-model-3d svg{
+  filter:drop-shadow(0 10px 10px rgba(20,43,69,.14))!important;
+  transform:perspective(1100px) rotateX(6deg) rotateY(-4deg) scale(.98)!important;
+  transform-origin:center!important;transition:transform .3s ease,filter .3s ease!important;
+}
+#app-shell .geometry-model-art svg .astra-geo-current,#app-shell .geometry-model-art svg .astra-geo-current *{filter:drop-shadow(0 0 6px rgba(199,127,145,.45))!important;stroke:#C78696!important;stroke-width:3!important}
+
+@media(max-width:900px){
+  #app-shell .formula-subject-section .vault-subject-intro{padding:25px 27px!important}
+  #app-shell .astra-visual-card{padding:0 18px 22px!important}
+  #app-shell .astra-visual-copy{gap:15px!important;margin-top:19px!important}
+}
+@media(max-width:700px){
+  #app-shell .formula-subject-section .vault-subject-intro{padding:21px!important;margin:18px 0 25px!important}
+  #app-shell .vault-guide-card>summary{padding:16px 17px!important}
+  #app-shell .vault-guide-content{padding:13px 13px 18px!important}
+  #app-shell .astra-lesson-summary{min-height:64px!important;padding:14px 15px!important}
+  #app-shell .astra-lesson-title b{font-size:17px!important}
+  #app-shell .astra-lesson-title small{font-size:13px!important}
+  #app-shell .astra-visual-card{padding:0 12px 18px!important}
+  #app-shell .astra-visual-canvas{padding:5px!important}
+  #app-shell .astra-scene-svg{max-height:none!important}
+  #app-shell .astra-visual-caption{margin:9px 5px 0!important;font-size:14px!important}
+  #app-shell .astra-visual-copy{gap:13px!important;margin-top:17px!important}
+  #app-shell .astra-visual-summary{font-size:15px!important;line-height:1.8!important}
+  #app-shell .astra-visual-equation{font-size:16px!important}
+  #app-shell .astra-visual-example p,#app-shell .astra-visual-takeaways ul,#app-shell .astra-visual-more ul,#app-shell .astra-visual-more ol{font-size:14px!important}
+  #app-shell .astra-visual-controls{gap:9px!important;flex-wrap:wrap!important;margin:10px 1px 23px!important}
+  #app-shell .astra-visual-controls button.astra-play{min-width:0!important;flex:1 1 170px!important}
+  #app-shell .astra-view-switch{flex:0 0 auto!important}
+  #app-shell .astra-view-switch button{min-width:56px!important}
+  #app-shell .formula-card-grid{grid-template-columns:1fr!important}
+  #app-shell .astra-geometry-controls{flex-wrap:wrap!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #app-shell .astra-scene-node,#app-shell .astra-scene-link,#app-shell .astra-visual-controls button{transition:none!important}
+}
