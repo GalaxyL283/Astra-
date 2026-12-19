@@ -41,10 +41,12 @@ function wrapCycleLabel(value,max=20){
  if(line)lines.push(line);return lines.slice(0,2);
 }
 function cycleNode(x,y,stage,i,mode,fill){
- const lines=wrapCycleLabel(stage?.label||'Process',22),cy=y+39;
+ const lines=wrapCycleLabel(stage?.label||'Process',20),cy=y+37;
  const fillValue=mode==='3d'?'url(#av-'+['blue','sage','gold'][i%3]+')':fill;
- const title=lines.length===1?text(x+108,y+43,lines[0],15,700):text(x+108,y+32,lines[0],13,700)+text(x+108,y+49,lines[1],13,700);
- return '<g class="astra-scene-node astra-cycle-node" data-step="'+i+'"><rect x="'+x+'" y="'+y+'" width="190" height="78" rx="13" fill="'+fillValue+'" stroke="'+P.n+'" stroke-opacity=".36" stroke-width="1.5" filter="url(#av-shadow)"/><circle cx="'+(x+25)+'" cy="'+cy+'" r="13" fill="'+P.n+'"/><text x="'+(x+25)+'" y="'+(cy+4)+'" text-anchor="middle" fill="'+P.w+'" font-size="12" font-weight="700">'+(i+1)+'</text>'+title+'</g>';
+ const title=text(x+109,y+30,lines[0]||'Process',12.5,750)+(lines[1]?text(x+109,y+44,lines[1],12.5,750):'');
+ const detail=String(stage?.say||'').replace(/\s+/g,' ').trim();
+ const sub='<text x="'+(x+109)+'" y="'+(y+64)+'" text-anchor="middle" fill="#526A80" font-family="Manrope,sans-serif" font-size="9.5" font-weight="600">'+esc(cut(detail,24))+'</text>';
+ return '<g class="astra-scene-node astra-cycle-node" data-step="'+i+'"><rect x="'+x+'" y="'+y+'" width="190" height="78" rx="13" fill="'+fillValue+'" stroke="'+P.n+'" stroke-opacity=".36" stroke-width="1.5" filter="url(#av-shadow)"/><circle cx="'+(x+25)+'" cy="'+cy+'" r="13" fill="'+P.n+'"/><text x="'+(x+25)+'" y="'+(cy+4)+'" text-anchor="middle" fill="'+P.w+'" font-size="12" font-weight="700">'+(i+1)+'</text>'+title+sub+'</g>';
 }
 function cycleSvg(g,st,mode){
  const title=g.title.toLowerCase();
@@ -95,7 +97,31 @@ function scene(g,s,st,mode,k){
  if(k==='energy'){o+='<path d="M55 272Q185 272 260 112T470 112T690 270H765" fill="none" stroke="'+P.s+'" stroke-width="10" stroke-linecap="round"/>';[[260,108,P.g,"Potential energy"],[470,112,P.b,"Motion"],[690,265,P.r,"Kinetic energy"]].forEach((v,i)=>o+='<g class="astra-scene-node" data-step="'+i+'"><circle cx="'+v[0]+'" cy="'+v[1]+'" r="21" fill="'+v[2]+'" stroke="'+P.n+'" stroke-width="2.5"/>'+text(v[0],v[1]-32,v[3],14,700)+'</g>');return o+endSvg;}
  if(k==='machine'){o+='<path d="M105 282H715" stroke="#C9BDA9" stroke-width="5"/><path d="M220 276L410 85L600 276Z" fill="'+P.r2+'" stroke="'+P.n+'" stroke-width="3"/><rect x="290" y="132" width="112" height="62" rx="12" fill="'+(mode==='3d'?'url(#av-gold)':P.c)+'" stroke="'+P.n+'" stroke-width="2.5"/>'+text(346,169,'LOAD',15,750)+'<g class="astra-scene-node" data-step="1"><path d="M520 276V62m-14 16 14 -16 14 16" stroke="'+P.g+'" stroke-width="5" fill="none"/></g>';return o+text(410,336,'A machine changes the size or direction of an applied force.',14,650)+endSvg;}
  if(k==='math'||k==='geometry'){if(/cube|volume|solid/.test(s.heading.toLowerCase()))o+='<g class="astra-scene-node" data-step="0"><polygon points="250,118 410,55 570,118 410,182" fill="'+(mode==='3d'?'url(#av-blue)':P.b2)+'" stroke="'+P.n+'" stroke-width="3"/><polygon points="250,118 410,182 410,315 250,250" fill="'+(mode==='3d'?'url(#av-sage)':P.s2)+'" stroke="'+P.n+'" stroke-width="3"/><polygon points="410,182 570,118 570,250 410,315" fill="'+(mode==='3d'?'url(#av-gold)':P.c)+'" stroke="'+P.n+'" stroke-width="3"/></g>'+text(410,345,'Volume = length × breadth × height',15,700);else o+='<g class="astra-scene-node" data-step="0"><rect x="210" y="70" width="210" height="210" fill="'+P.c+'" stroke="'+P.n+'" stroke-width="3"/><rect x="420" y="70" width="105" height="210" fill="'+P.b2+'" stroke="'+P.n+'" stroke-width="3"/><rect x="210" y="175" width="210" height="105" fill="'+P.r2+'" stroke="'+P.n+'" stroke-width="3"/><rect x="420" y="175" width="105" height="105" fill="'+P.s2+'" stroke="'+P.n+'" stroke-width="3"/>'+text(315,177,'a²',24,750)+text(470,130,'ab',20,750)+text(315,240,'ab',20,750)+text(470,240,'b²',20,750)+'</g>'+text(410,335,'(a + b)² = a² + 2ab + b²',18,750);return o+endSvg;}
- if(k==='chem'){o+='<path d="M180 105V265H640V105" fill="'+P.b2+'" fill-opacity=".4" stroke="'+P.n+'" stroke-width="2"/><g class="astra-scene-node" data-step="0"><g fill="'+P.g+'" stroke="'+P.n+'">'+[0,1,2,3].map(i=>'<circle cx="'+(240+i*95)+'" cy="150" r="12"/>').join('')+'</g><g fill="'+P.r+'" stroke="'+P.n+'">'+[0,1,2,3].map(i=>'<circle cx="'+(240+i*95)+'" cy="212" r="12"/>').join('')+'</g></g>';return o+text(410,320,'Count each kind of atom before and after the reaction.',15,700)+endSvg;}
+ if(k==='chem'){
+  const h=s.heading.toLowerCase();
+  if(/mass/.test(h)){
+   o+='<rect x="48" y="76" width="300" height="208" rx="15" fill="'+P.b2+'" stroke="#CBD8DF"/><rect x="472" y="76" width="300" height="208" rx="15" fill="'+P.s2+'" stroke="#CBD8DF"/>'+text(198,105,'REACTANTS',15,750)+text(622,105,'PRODUCTS',15,750);
+   // 2H₂ + O₂ → 2H₂O; every atom is conserved.
+   const molecule=(cx,cy,type,index)=>{if(type==='H2')return '<g class="astra-scene-node" data-step="'+index+'"><path d="M'+(cx-16)+' '+cy+'H'+(cx+16)+'" stroke="'+P.n+'" stroke-width="4"/><circle cx="'+(cx-18)+'" cy="'+cy+'" r="11" fill="'+P.b+'" stroke="'+P.n+'" stroke-width="1.5"/><circle cx="'+(cx+18)+'" cy="'+cy+'" r="11" fill="'+P.b+'" stroke="'+P.n+'" stroke-width="1.5"/></g>';if(type==='O2')return '<g class="astra-scene-node" data-step="'+index+'"><path d="M'+(cx-18)+' '+cy+'H'+(cx+18)+'" stroke="'+P.n+'" stroke-width="5"/><circle cx="'+(cx-19)+'" cy="'+cy+'" r="14" fill="'+P.g+'" stroke="'+P.n+'" stroke-width="1.5"/><circle cx="'+(cx+19)+'" cy="'+cy+'" r="14" fill="'+P.g+'" stroke="'+P.n+'" stroke-width="1.5"/></g>';return '<g class="astra-scene-node" data-step="'+index+'"><path d="M'+cx+' '+cy+'L'+(cx-22)+' '+(cy-17)+'M'+cx+' '+cy+'L'+(cx+22)+' '+(cy-17)+'" stroke="'+P.n+'" stroke-width="4"/><circle cx="'+cx+'" cy="'+cy+'" r="15" fill="'+P.g+'" stroke="'+P.n+'" stroke-width="1.5"/><circle cx="'+(cx-22)+'" cy="'+(cy-17)+'" r="10" fill="'+P.b+'" stroke="'+P.n+'" stroke-width="1.5"/><circle cx="'+(cx+22)+'" cy="'+(cy-17)+'" r="10" fill="'+P.b+'" stroke="'+P.n+'" stroke-width="1.5"/></g>';};
+   o+=molecule(130,170,'H2',0)+molecule(250,170,'H2',0)+molecule(190,235,'O2',0);
+   o+='<path d="M365 178H445m-14 -11 14 11 -14 11" fill="none" stroke="'+P.g+'" stroke-width="5"/>';
+   o+=molecule(560,172,'H2O',1)+molecule(685,172,'H2O',1);
+   o+=text(198,263,'4 H atoms + 2 O atoms',12,650)+text(622,263,'4 H atoms + 2 O atoms',12,650);
+   o+=text(410,323,'2H₂ + O₂  →  2H₂O',19,750);
+  }else if(/proportion/.test(h)){
+   const water=(cx,cy,i)=>'<g class="astra-scene-node" data-step="'+i+'"><path d="M'+cx+' '+cy+'L'+(cx-24)+' '+(cy-21)+'M'+cx+' '+cy+'L'+(cx+24)+' '+(cy-21)+'" stroke="'+P.n+'" stroke-width="5" stroke-linecap="round"/><circle cx="'+cx+'" cy="'+cy+'" r="19" fill="'+P.g+'" stroke="'+P.n+'" stroke-width="1.5"/><circle cx="'+(cx-24)+'" cy="'+(cy-21)+'" r="12" fill="'+P.b+'" stroke="'+P.n+'" stroke-width="1.5"/><circle cx="'+(cx+24)+'" cy="'+(cy-21)+'" r="12" fill="'+P.b+'" stroke="'+P.n+'" stroke-width="1.5"/></g>';
+   o+=text(410,67,'Every pure water sample has the same composition',18,750);
+   [205,410,615].forEach((x,i)=>o+=water(x,160,i));
+   o+='<rect x="252" y="238" width="316" height="56" rx="12" fill="'+P.cream+'" stroke="#D8CCB8"/>'+text(410,260,'H : O = 1 : 8 by mass',17,750)+text(410,280,'Two hydrogen atoms for every one oxygen atom',11,600);
+  }else{
+   o+='<rect x="92" y="86" width="250" height="178" rx="15" fill="'+P.c+'" stroke="#D8CCB8" stroke-width="2"/><rect x="478" y="86" width="250" height="178" rx="15" fill="'+P.b2+'" stroke="#C7D7E0" stroke-width="2"/>'+text(217,119,'REACTING SYSTEM',15,750)+text(603,119,'SURROUNDINGS',15,750);
+   o+='<g class="astra-scene-node" data-step="0"><circle cx="217" cy="172" r="35" fill="'+P.g+'" fill-opacity=".78" stroke="'+P.n+'" stroke-width="2"/>'+text(217,178,'energy',13,750)+'</g>';
+   o+='<path d="M350 164H460m-14 -10 14 10 -14 10M460 194H350m14 -10 -14 10 14 10" fill="none" stroke="'+P.g+'" stroke-width="4"/>';
+   o+='<g class="astra-scene-node" data-step="1"><circle cx="603" cy="172" r="35" fill="'+P.b+'" stroke="'+P.n+'" stroke-width="2"/>'+text(603,178,'energy',13,750)+'</g>';
+   o+=text(410,304,'Energy is transferred or transformed — never created or destroyed.',13,650);
+  }
+  return o+endSvg;
+ }
  if(k==='molecule'){o+='<path d="M410 180L285 92M410 180L535 92" stroke="'+P.n+'" stroke-width="12" stroke-linecap="round"/><g class="astra-scene-node" data-step="0"><circle cx="410" cy="180" r="48" fill="'+(mode==='3d'?'url(#av-gold)':P.g)+'" stroke="'+P.n+'" stroke-width="3"/>'+text(410,188,'O',28,800)+'</g><g class="astra-scene-node" data-step="1"><circle cx="285" cy="92" r="34" fill="'+(mode==='3d'?'url(#av-blue)':P.b2)+'" stroke="'+P.n+'" stroke-width="3"/><circle cx="535" cy="92" r="34" fill="'+(mode==='3d'?'url(#av-blue)':P.b2)+'" stroke="'+P.n+'" stroke-width="3"/>'+text(285,100,'H',22,800)+text(535,100,'H',22,800)+'</g>';return o+text(410,300,'Atoms join through bonds to form molecules.',16,700)+text(410,328,'Schematic illustration · not drawn to scale',12,600)+endSvg;}
  const a=st.length?st:[{label:'Observe'},{label:'Understand'},{label:'Connect'},{label:'Remember'}],w=132,gap=(700-w*a.length)/Math.max(1,a.length-1);let x=60;a.slice(0,5).forEach((v,i)=>{o+=box(x,132,w,82,v.label,i,[P.c,P.b2,P.s2,P.r2][i%4],mode);if(i<a.length-1)o+='<path class="astra-scene-link" data-step="'+i+'" d="M'+(x+w+2)+' 174h'+(gap-4)+'" stroke="'+P.g+'" stroke-width="3" marker-end="url(#av-arr)"/>';x+=w+gap;});return o+text(410,282,'One clear idea at a time.',15,650)+endSvg;
 }
