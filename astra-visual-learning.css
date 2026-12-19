@@ -294,3 +294,119 @@
   background:#FFFEFA!important;border-color:#D7CBB8!important;color:#142B45!important;
 }
 #app-shell .astra-view-switch button:hover{background:#F5EEE4!important}
+
+
+/* ASTRA NØVA · Learning quality pass · cycle and mathematics clarity */
+#app-shell .astra-scene-svg .astra-cycle-node rect{
+  stroke:#B9C7CF!important;stroke-width:1.5!important;
+}
+#app-shell .astra-scene-svg .astra-cycle-node text{
+  fill:#142B45!important;
+}
+#app-shell .astra-scene-svg .astra-cycle-center rect{
+  fill:#F7F3EA!important;stroke:#D7CBB8!important;
+}
+#app-shell .astra-scene-svg .astra-cycle-center text{
+  fill:#142B45!important;
+}
+#app-shell .astra-scene-link{
+  stroke-linecap:round!important;opacity:.92!important;
+}
+#app-shell .astra-scene-link.is-current{
+  stroke:#C78696!important;stroke-width:5!important;
+}
+#app-shell .astra-scene-node.is-current.astra-cycle-node rect{
+  stroke:#C78696!important;stroke-width:3!important;
+}
+
+/* Formula expansion is a teaching view: reveal a linked geometric model automatically. */
+#modal-root .formula-expand-backdrop{
+  display:flex!important;align-items:flex-start!important;justify-content:center!important;
+  overflow-y:auto!important;padding:22px 14px!important;
+  background:rgba(8,25,43,.76)!important;
+}
+#modal-root .formula-expanded-dialog{
+  width:min(980px,calc(100vw - 28px))!important;max-width:980px!important;
+  max-height:calc(100vh - 44px)!important;overflow:auto!important;
+  padding:28px 32px 34px!important;border:1px solid rgba(181,139,82,.35)!important;
+  border-radius:16px!important;background:#F2EBDD!important;color:#142B45!important;
+  box-shadow:0 24px 70px rgba(5,18,31,.28)!important;
+}
+#modal-root .formula-expanded-head{
+  position:sticky!important;top:-28px!important;z-index:3!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;
+  margin:-28px -32px 24px!important;padding:17px 22px!important;
+  border-bottom:1px solid #DED3C1!important;background:#F2EBDD!important;
+}
+#modal-root .formula-expanded-head .eyebrow,
+#modal-root .formula-expanded-head button{color:#142B45!important}
+#modal-root .formula-expanded-dialog .formula-card-main{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important;
+  padding:0!important;background:transparent!important;
+}
+#modal-root .formula-expanded-dialog .formula-card-title-row>b{
+  color:#142B45!important;font:700 clamp(23px,2.2vw,30px)/1.25 "Space Grotesk",sans-serif!important;
+}
+#modal-root .formula-expanded-dialog .formula-expression{
+  color:#142B45!important;font:700 22px/1.65 "Space Grotesk",sans-serif!important;
+  overflow-wrap:anywhere!important;
+}
+#modal-root .formula-expanded-dialog .formula-card-main>small{
+  color:#29435D!important;font:500 16px/1.8 Manrope,sans-serif!important;
+}
+#modal-root .formula-expanded-dialog .geo-disclosure{
+  display:block!important;margin:8px 0 0!important;padding:0!important;border:1px solid #DAD0C0!important;
+  border-radius:12px!important;background:#FFFEFA!important;overflow:hidden!important;
+}
+#modal-root .formula-expanded-dialog .geo-disclosure>summary{
+  display:block!important;padding:13px 17px!important;background:#EAE1D1!important;
+  color:#142B45!important;font:700 12px "Space Grotesk",sans-serif!important;letter-spacing:.07em!important;
+}
+#modal-root .formula-expanded-dialog .geo-disclosure[open]>summary{border-bottom:1px solid #DED3C1!important}
+#modal-root .formula-expanded-dialog .geo-panel{
+  margin:0!important;padding:20px 22px 22px!important;background:#FFFEFA!important;color:#142B45!important;
+}
+#modal-root .formula-expanded-dialog .geo-panel h4{
+  margin:0 0 8px!important;color:#142B45!important;font:700 21px "Space Grotesk",sans-serif!important;
+}
+#modal-root .formula-expanded-dialog .geo-panel>p{
+  max-width:780px!important;margin:0 auto 17px!important;color:#29435D!important;
+  font:500 15px/1.75 Manrope,sans-serif!important;
+}
+#modal-root .formula-expanded-dialog .geo-svg{
+  display:block!important;width:min(100%,760px)!important;max-height:560px!important;height:auto!important;
+  margin:12px auto!important;background:#FFFEFA!important;overflow:visible!important;
+}
+#modal-root .formula-expanded-dialog .geo-svg text,
+#modal-root .formula-expanded-dialog .geo-svg .geo-caption,
+#modal-root .formula-expanded-dialog .geo-svg .geo-small{
+  fill:#142B45!important;color:#142B45!important;
+}
+#modal-root .formula-expanded-dialog .geo-part-notes{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;
+  margin:18px 0!important;
+}
+#modal-root .formula-expanded-dialog .geo-part-notes span{
+  padding:11px 13px!important;border-radius:8px!important;background:#F2EBDD!important;
+  color:#29435D!important;font:500 13px/1.6 Manrope,sans-serif!important;
+}
+#modal-root .formula-expanded-dialog .geo-part-notes b{color:#142B45!important}
+#modal-root .formula-expanded-dialog .geo-selected-explanation{
+  margin-top:17px!important;padding:14px 16px!important;border-left:3px solid #B58B52!important;
+  border-radius:0 8px 8px 0!important;background:#F2EBDD!important;color:#142B45!important;
+  font:500 14px/1.7 Manrope,sans-serif!important;
+}
+#modal-root .formula-expanded-dialog .geo-selected-explanation b{
+  display:block!important;margin-bottom:4px!important;color:#142B45!important;font-weight:750!important;
+}
+#modal-root .formula-expanded-dialog .geo-selected-explanation p{margin:0!important;color:#29435D!important}
+#modal-root .formula-expanded-dialog .geo-scale-note{
+  margin:14px 0!important;padding:12px 15px!important;border-radius:8px!important;
+  background:#F2EBDD!important;color:#29435D!important;font:500 13px/1.65 Manrope,sans-serif!important;
+}
+@media(max-width:700px){
+  #modal-root .formula-expanded-dialog{padding:19px 15px 23px!important;max-height:calc(100vh - 20px)!important}
+  #modal-root .formula-expanded-head{top:-19px!important;margin:-19px -15px 18px!important;padding:13px 15px!important}
+  #modal-root .formula-expanded-dialog .geo-panel{padding:14px 10px 16px!important}
+  #modal-root .formula-expanded-dialog .geo-part-notes{grid-template-columns:1fr!important}
+}
