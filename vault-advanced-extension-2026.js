@@ -212,6 +212,30 @@
       title:'Cyclic quadrilateral · four vertices on one circle',
       caption:'All four vertices lie on a common circle. The semi-perimeter s is used in Brahmagupta’s area formula.'
     };
+    vault.geometry['shape-circle'] = {
+      title:'Circle · radius, diameter and circumference',
+      caption:'Every point on the circle is a fixed distance r from centre O. The diameter passes through the centre and equals 2r; area is πr² and circumference is 2πr.'
+    };
+    vault.geometry['shape-sector'] = {
+      title:'Circle sector · fraction of a full turn',
+      caption:'A sector is bounded by two radii and the intercepted arc. For central angle θ in degrees, area = (θ/360°)πr² and arc length = (θ/360°)2πr.'
+    };
+    vault.geometry['shape-cube'] = {
+      title:'Cube · equal edges and three-dimensional diagonals',
+      caption:'All twelve edges have length a. A face diagonal is a√2; the space diagonal is a√3; volume is a³. The drawing distinguishes the face diagonal from the diagonal through the solid.'
+    };
+    vault.geometry['shape-cuboid'] = {
+      title:'Cuboid · length, breadth and height',
+      caption:'The three mutually perpendicular dimensions are l, b and h. Volume = lbh; the space diagonal = √(l² + b² + h²). Opposite faces are equal rectangles.'
+    };
+    vault.geometry['shape-cone'] = {
+      title:'Right circular cone · radius, height and slant height',
+      caption:'The perpendicular height h, base radius r and slant height l form a right triangle in an axial cross-section: l² = r² + h². Curved surface area = πrl and volume = ⅓πr²h.'
+    };
+    vault.geometry['shape-vector'] = {
+      title:'Vector · magnitude, components and direction',
+      caption:'A vector has both magnitude and direction. In a two-dimensional diagram, perpendicular components x and y form a right triangle, so |v| = √(x² + y²); the angle sets its direction.'
+    };
   }
   vault.subjectSourceLinks = {
     ...(vault.subjectSourceLinks||{}),
