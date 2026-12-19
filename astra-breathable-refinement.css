@@ -1,0 +1,84 @@
+/* ASTRA NØVA · Breathable visual system · 19 Dec 2026
+   A single calm typography and spacing layer. No authentication/data logic touched. */
+:root{--astra-ink:#142B45;--astra-paper:#F4EFE4;--astra-paper-2:#FFFEFA;--astra-line:#DCD2C2;--astra-muted:#405A73;--astra-accent:#C78696}
+#app-shell,#modal-root{color:var(--astra-ink)!important}
+#app-shell :where(p,span,b,strong,small,label,legend,h1,h2,h3,h4,h5,h6,li,td,th,a,summary,button,input,textarea,select,option,figcaption,blockquote){color:var(--astra-ink)!important}
+#app-shell svg text,#modal-root svg text{fill:var(--astra-ink)!important}
+#app-shell :where(input,textarea,select){background:var(--astra-paper-2)!important;border-color:var(--astra-line)!important;color:var(--astra-ink)!important}
+#app-shell :where(input,textarea)::placeholder{color:#60758A!important;opacity:1!important}
+#app-shell :where(button,.button,.btn,[role=button]){color:var(--astra-ink)!important}
+#app-shell :where(header,nav,aside,.sidebar,.topbar,.app-header,.dashboard-header,.page-header){color:var(--astra-ink)!important}
+#app-shell :where(header,nav,aside,.sidebar,.topbar,.app-header,.dashboard-header,.page-header) :where(a,span,b,strong,small,p,button){color:var(--astra-ink)!important}
+#app-shell .formula-subject-section{max-width:1180px!important;margin-inline:auto!important;padding-inline:clamp(14px,2.5vw,32px)!important}
+#app-shell .formula-subject-section .vault-subject-intro{margin:24px 0 42px!important;padding:34px clamp(22px,4vw,46px)!important;border:1px solid var(--astra-line)!important;border-radius:18px!important;background:var(--astra-paper)!important;box-shadow:0 8px 26px rgba(8,25,43,.055)!important}
+#app-shell .vault-subject-intro h2{color:var(--astra-ink)!important;line-height:1.16!important;letter-spacing:-.04em!important}
+#app-shell .vault-subject-intro p{max-width:760px!important;color:var(--astra-ink)!important;font-size:17px!important;line-height:1.8!important}
+#app-shell .vault-guides-heading{margin:44px 0 20px!important;padding:0 0 12px!important;border-bottom:1px solid var(--astra-line)!important;background:transparent!important;color:var(--astra-ink)!important}
+#app-shell .vault-guide-grid{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
+#app-shell .vault-guide-card{border:1px solid var(--astra-line)!important;border-radius:15px!important;background:var(--astra-paper)!important;box-shadow:0 5px 18px rgba(8,25,43,.045)!important}
+#app-shell .vault-guide-card>summary{min-height:76px!important;padding:21px 24px!important;color:var(--astra-ink)!important}
+#app-shell .vault-guide-card>summary .vault-guide-title b{font-size:19px!important;line-height:1.45!important}
+#app-shell .vault-guide-card>summary .vault-guide-title small{font-size:14px!important;line-height:1.6!important;color:var(--astra-muted)!important}
+#app-shell .vault-guide-content{padding:20px 24px 28px!important}
+#app-shell .astra-visual-lessons{display:grid!important;gap:38px!important;margin:8px 0 18px!important}
+#app-shell .astra-visual-lesson{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:15px!important;align-items:stretch!important}
+#app-shell .astra-visual-card{padding:clamp(18px,3vw,30px)!important;border:1px solid var(--astra-line)!important;border-radius:17px!important;background:var(--astra-paper)!important;box-shadow:0 7px 22px rgba(8,25,43,.05)!important}
+#app-shell .astra-visual-head{margin:0 0 22px!important;gap:14px!important}
+#app-shell .astra-visual-kicker{display:none!important}
+#app-shell .astra-visual-head h3{margin:0 0 9px!important;color:var(--astra-ink)!important;font-size:clamp(23px,2.3vw,30px)!important;line-height:1.25!important}
+#app-shell .astra-visual-head p{max-width:780px!important;color:var(--astra-ink)!important;font-size:16px!important;line-height:1.8!important}
+#app-shell .astra-visual-index{display:none!important}
+#app-shell .astra-visual-canvas{padding:clamp(8px,1.5vw,18px)!important;border:1px solid #E4DCCE!important;border-radius:15px!important;background:var(--astra-paper-2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)!important}
+#app-shell .astra-scene-svg{width:100%!important;max-height:none!important;min-height:0!important}
+#app-shell .astra-scene-svg>rect:first-of-type{fill:#FFFEFA!important;stroke:#E5DED2!important}
+#app-shell .astra-scene-svg text{fill:var(--astra-ink)!important;font-family:Manrope,"Space Grotesk",sans-serif!important}
+#app-shell .astra-scene-svg .astra-cycle-node rect{fill:#F3EEE4!important;stroke:#C9BEAD!important;stroke-width:1.3!important}
+#app-shell .astra-scene-svg .astra-cycle-node circle{fill:#E4D9C7!important;stroke:#C9BEAD!important}
+#app-shell .astra-scene-svg .astra-cycle-node circle+text{fill:var(--astra-ink)!important}
+#app-shell .astra-scene-svg .astra-cycle-center rect{fill:#EAE1D2!important;stroke:#D3C6B3!important}
+#app-shell .astra-scene-svg .astra-scene-link{stroke:#71879A!important;stroke-width:3!important;opacity:.9!important}
+#app-shell .astra-scene-svg .astra-scene-link.is-current{stroke:var(--astra-accent)!important;stroke-width:4!important}
+#app-shell .astra-scene-svg .astra-scene-node.is-current rect{stroke:var(--astra-accent)!important;stroke-width:2.5!important}
+#app-shell .astra-visual-caption{margin:14px 2px 0!important;padding:12px 15px!important;border-radius:9px!important;background:#ECE5D9!important;color:var(--astra-ink)!important;font-size:14px!important;line-height:1.7!important}
+#app-shell .astra-visual-copy{grid-template-columns:minmax(0,1fr) minmax(220px,.65fr)!important;gap:20px 26px!important;margin:24px 2px 0!important}
+#app-shell .astra-visual-summary{color:var(--astra-ink)!important;font-size:16px!important;line-height:1.85!important}
+#app-shell .astra-visual-equation{border-left:3px solid #B58B52!important;background:#EAE1D2!important;color:var(--astra-ink)!important;padding:15px 18px!important;font-size:18px!important;line-height:1.7!important}
+#app-shell .astra-visual-example,#app-shell .astra-visual-takeaways{background:#ECE5D9!important;border-radius:11px!important;padding:16px 18px!important;color:var(--astra-ink)!important}
+#app-shell .astra-visual-example p,#app-shell .astra-visual-takeaways li,#app-shell .astra-visual-more li{color:var(--astra-ink)!important;font-size:15px!important;line-height:1.8!important}
+#app-shell .astra-visual-more{border-top:1px solid var(--astra-line)!important;padding-top:16px!important}
+#app-shell .astra-visual-more summary{color:var(--astra-ink)!important;font-size:15px!important}
+#app-shell .astra-visual-controls{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:10px!important;padding:0 2px!important}
+#app-shell .astra-visual-controls button,#app-shell .astra-geometry-controls button{width:auto!important;min-width:120px!important;min-height:43px!important;padding:10px 16px!important;border:1px solid var(--astra-line)!important;border-radius:9px!important;background:var(--astra-paper)!important;color:var(--astra-ink)!important;font-size:13px!important}
+#app-shell .astra-visual-controls button.astra-play{border-color:#B58B52!important;background:#EAE1D2!important}
+#app-shell .astra-visual-status{display:none!important}
+#app-shell .astra-visual-progress{height:3px!important;margin:13px 2px 2px!important;background:#E5DED2!important}
+#app-shell .astra-visual-progress span{background:#B58B52!important}
+#app-shell .astra-visual-compare{margin:30px 0 18px!important;padding:24px!important;border:1px solid var(--astra-line)!important;border-radius:15px!important;background:var(--astra-paper)!important}
+#app-shell .astra-visual-compare h3{color:var(--astra-ink)!important}
+#app-shell .astra-visual-table th{background:#EAE1D2!important;color:var(--astra-ink)!important}
+#app-shell .astra-visual-table td,#app-shell .astra-visual-table th{border-color:var(--astra-line)!important;color:var(--astra-ink)!important;padding:13px 15px!important}
+#app-shell .astra-visual-note{padding:16px 19px!important;border:1px solid var(--astra-line)!important;border-radius:11px!important;background:var(--astra-paper)!important;color:var(--astra-ink)!important;line-height:1.8!important}
+#app-shell .astra-geometry-controls{display:flex!important;flex-wrap:wrap!important;gap:10px!important;margin:20px 0!important}
+#app-shell .astra-view-switch{background:#EAE1D2!important;border-color:var(--astra-line)!important}
+#app-shell .astra-view-switch button{color:var(--astra-ink)!important}
+#app-shell .astra-view-switch button.selected,#app-shell .astra-view-switch button[aria-pressed=true]{background:#FFFEFA!important;color:var(--astra-ink)!important}
+#app-shell .formula-card-grid{gap:20px!important}
+#app-shell .formula-card{min-height:0!important;padding:23px!important;border:1px solid var(--astra-line)!important;border-radius:14px!important;background:var(--astra-paper)!important;box-shadow:0 5px 18px rgba(8,25,43,.04)!important}
+#app-shell .formula-card :where(*,::before,::after){color:var(--astra-ink)!important}
+#app-shell .formula-card-title-row>b{font-size:18px!important;line-height:1.5!important}
+#app-shell .formula-card .formula-expression{font-size:19px!important;line-height:1.7!important}
+#app-shell .formula-card small{font-size:14px!important;line-height:1.75!important}
+#modal-root .formula-expanded-dialog :where(*,::before,::after){color:var(--astra-ink)!important}
+#modal-root .formula-expanded-dialog{background:var(--astra-paper)!important;border-color:var(--astra-line)!important}
+#modal-root .formula-expanded-dialog .geo-panel,#modal-root .formula-expanded-dialog .geo-svg{background:var(--astra-paper-2)!important}
+#modal-root .formula-expanded-dialog .geo-svg text{fill:var(--astra-ink)!important}
+@media(max-width:760px){
+ #app-shell .vault-guide-card>summary{padding:17px!important}
+ #app-shell .vault-guide-content{padding:14px 12px 20px!important}
+ #app-shell .astra-visual-card{padding:16px!important}
+ #app-shell .astra-visual-copy{grid-template-columns:1fr!important;gap:15px!important}
+ #app-shell .astra-visual-controls button{flex:1 1 130px!important}
+ #app-shell .astra-visual-compare{padding:16px!important}
+ #app-shell .formula-card-grid{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){#app-shell .astra-visual-controls button,#app-shell .astra-scene-node,#app-shell .astra-scene-link{transition:none!important}}
