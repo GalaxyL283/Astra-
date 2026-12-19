@@ -236,6 +236,66 @@
       title:'Vector · magnitude, components and direction',
       caption:'A vector has both magnitude and direction. In a two-dimensional diagram, perpendicular components x and y form a right triangle, so |v| = √(x² + y²); the angle sets its direction.'
     };
+    vault.geometry['shape-rectangle'] = {
+      title:'Rectangle · length, breadth and right angles',
+      caption:'Opposite sides are equal and all four interior angles are right angles. The area is length × breadth; the diagonal follows from the Pythagorean theorem.'
+    };
+    vault.geometry['shape-square'] = {
+      title:'Square · four equal sides and four right angles',
+      caption:'Every side has length a. Area = a², perimeter = 4a and diagonal = a√2. The two diagonals are equal, perpendicular and bisect each other.'
+    };
+    vault.geometry['shape-triangle'] = {
+      title:'Triangle · base and perpendicular height',
+      caption:'The altitude is measured perpendicular to the chosen base, not along a sloping side. Area = ½ × base × perpendicular height.'
+    };
+    vault.geometry['shape-parallelogram'] = {
+      title:'Parallelogram · base and perpendicular height',
+      caption:'Opposite sides are parallel and equal. The area is base × perpendicular height; the sloping side is not the height unless it is perpendicular to the base.'
+    };
+    vault.geometry['shape-trapezium'] = {
+      title:'Trapezium · one pair of parallel sides',
+      caption:'The parallel sides have lengths a and b, and h is their perpendicular separation. Area = ½(a + b)h.'
+    };
+    vault.geometry['shape-rhombus'] = {
+      title:'Rhombus · equal sides and perpendicular diagonals',
+      caption:'All four sides are equal. The diagonals bisect each other at right angles; area = ½d₁d₂.'
+    };
+    vault.geometry['shape-kite'] = {
+      title:'Kite · two pairs of adjacent equal sides',
+      caption:'The diagonals meet at right angles. One diagonal bisects the other; area = ½ × d₁ × d₂.'
+    };
+    vault.geometry['shape-semicircle'] = {
+      title:'Semicircle · half a circle',
+      caption:'A diameter divides a circle into two equal semicircles. Area = ½πr²; perimeter includes the curved half-circumference plus the diameter.'
+    };
+    vault.geometry['shape-annulus'] = {
+      title:'Annulus · area between two concentric circles',
+      caption:'The outer radius is R and the inner radius is r. Subtract the inner circle from the outer circle: area = π(R² − r²).'
+    };
+    vault.geometry['shape-cylinder'] = {
+      title:'Cylinder · two equal circular bases',
+      caption:'The perpendicular distance between the parallel circular bases is height h. Volume = πr²h; curved surface area = 2πrh.'
+    };
+    vault.geometry['shape-sphere'] = {
+      title:'Sphere · one radius in every direction',
+      caption:'Every point on the surface is distance r from the centre. Surface area = 4πr²; volume = 4πr³/3.'
+    };
+    vault.geometry['shape-hemisphere'] = {
+      title:'Hemisphere · half of a sphere',
+      caption:'A plane through the centre divides a sphere into two equal hemispheres. Volume = 2πr³/3; curved surface area = 2πr².'
+    };
+    vault.geometry['shape-regular-polygon'] = {
+      title:'Regular polygon · equal sides and equal angles',
+      caption:'The centre joins to each vertex with equal radii. The apothem is perpendicular to a side; area = ½ × perimeter × apothem.'
+    };
+    vault.geometry['shape-triangular-prism'] = {
+      title:'Triangular prism · matching triangular ends',
+      caption:'The two triangular bases are congruent and parallel. Volume = area of triangular base × prism length.'
+    };
+    vault.geometry['shape-square-pyramid'] = {
+      title:'Square pyramid · square base and triangular faces',
+      caption:'Four triangular faces meet at one apex above a square base. Volume = ⅓ × base area × perpendicular height.'
+    };
   }
   vault.subjectSourceLinks = {
     ...(vault.subjectSourceLinks||{}),
