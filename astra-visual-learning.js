@@ -109,14 +109,14 @@ function scene(g,s,st,mode,k){
    o+=text(198,263,'4 H atoms + 2 O atoms',12,650)+text(622,263,'4 H atoms + 2 O atoms',12,650);
    o+=text(410,323,'2H₂ + O₂  →  2H₂O',19,750);
   }else if(/proportion/.test(h)){
-   const water=(cx,cy,i)=>'<g class="astra-scene-node" data-step="'+i+'"><path d="M'+cx+' '+cy+'L'+(cx-24)+' '+(cy-21)+'M'+cx+' '+cy+'L'+(cx+24)+' '+(cy-21)+'" stroke="'+P.n+'" stroke-width="5" stroke-linecap="round"/><circle cx="'+cx+'" cy="'+cy+'" r="19" fill="'+P.g+'" stroke="'+P.n+'" stroke-width="1.5"/><circle cx="'+(cx-24)+'" cy="'+(cy-21)+'" r="12" fill="'+P.b+'" stroke="'+P.n+'" stroke-width="1.5"/><circle cx="'+(cx+24)+'" cy="'+(cy-21)+'" r="12" fill="'+P.b+'" stroke="'+P.n+'" stroke-width="1.5"/></g>';
+   const water=(cx,cy,i)=>'<g class="astra-scene-node" data-step="0"><path d="M'+cx+' '+cy+'L'+(cx-24)+' '+(cy-21)+'M'+cx+' '+cy+'L'+(cx+24)+' '+(cy-21)+'" stroke="'+P.n+'" stroke-width="5" stroke-linecap="round"/><circle cx="'+cx+'" cy="'+cy+'" r="19" fill="'+P.g+'" stroke="'+P.n+'" stroke-width="1.5"/><circle cx="'+(cx-24)+'" cy="'+(cy-21)+'" r="12" fill="'+P.b+'" stroke="'+P.n+'" stroke-width="1.5"/><circle cx="'+(cx+24)+'" cy="'+(cy-21)+'" r="12" fill="'+P.b+'" stroke="'+P.n+'" stroke-width="1.5"/></g>';
    o+=text(410,67,'Every pure water sample has the same composition',18,750);
    [205,410,615].forEach((x,i)=>o+=water(x,160,i));
    o+='<rect x="252" y="238" width="316" height="56" rx="12" fill="'+P.cream+'" stroke="#D8CCB8"/>'+text(410,260,'H : O = 1 : 8 by mass',17,750)+text(410,280,'Two hydrogen atoms for every one oxygen atom',11,600);
   }else{
    o+='<rect x="92" y="86" width="250" height="178" rx="15" fill="'+P.c+'" stroke="#D8CCB8" stroke-width="2"/><rect x="478" y="86" width="250" height="178" rx="15" fill="'+P.b2+'" stroke="#C7D7E0" stroke-width="2"/>'+text(217,119,'REACTING SYSTEM',15,750)+text(603,119,'SURROUNDINGS',15,750);
    o+='<g class="astra-scene-node" data-step="0"><circle cx="217" cy="172" r="35" fill="'+P.g+'" fill-opacity=".78" stroke="'+P.n+'" stroke-width="2"/>'+text(217,178,'energy',13,750)+'</g>';
-   o+='<path d="M350 164H460m-14 -10 14 10 -14 10M460 194H350m14 -10 -14 10 14 10" fill="none" stroke="'+P.g+'" stroke-width="4"/>';
+   o+='<g class="astra-scene-node" data-step="2"><path d="M350 164H460m-14 -10 14 10 -14 10M460 194H350m14 -10 -14 10 14 10" fill="none" stroke="'+P.g+'" stroke-width="4"/></g>';
    o+='<g class="astra-scene-node" data-step="1"><circle cx="603" cy="172" r="35" fill="'+P.b+'" stroke="'+P.n+'" stroke-width="2"/>'+text(603,178,'energy',13,750)+'</g>';
    o+=text(410,304,'Energy is transferred or transformed — never created or destroyed.',13,650);
   }
