@@ -12,18 +12,68 @@ const text=(x,y,t,size=16,weight=650,anchor='middle')=>'<text x="'+x+'" y="'+y+'
 const cut=(v,n=27)=>{v=String(v||'').replace(/\s+/g,' ').trim();return v.length>n?v.slice(0,n-1)+'…':v;};
 function getGuide(d){const t=d.querySelector('.vault-guide-title b')?.textContent?.trim(),s=d.closest('[data-formula-section]')?.dataset.formulaSection;return guides().find(g=>g.title===t&&(!s||g.subject===s))||guides().find(g=>g.title===t);}
 function stages(g,s){let a=g.flow?.length?g.flow:(s.steps?.length?s.steps:(s.points?.length?s.points:[]));if(!a.length)a=[s.body||s.example||s.heading];return a.slice(0,6).map((v,i)=>({label:String(v).replace(/\s+/g,' ').trim(),say:String(g.flow?.length?(s.points?.[i]||v):v).replace(/\s+/g,' ').trim()}));}
-function kind(g,s){const t=(g.subject+' '+g.title+' '+s.heading+' '+(g.diagram||'')).toLowerCase();if(g.flow?.length||/water cycle|carbon cycle|nitrogen cycle|oxygen cycle/.test(t))return'cycle';if(/plant cell vs animal|plant.*animal cell/.test(t))return'compare';if(/cell organelle|cell atlas|cell structure/.test(t))return'cell';if(/classification|taxonomy|kingdom|phylum/.test(t))return'tree';if(/levels of biological organisation|cell.*tissue|organ system/.test(t))return'levels';if(/thomson|rutherford|bohr|atomic model/.test(t))return'atommodels';if(/atomic mass|atomic number|isotope|dalton|atom/.test(t))return'atom';if(/newton|first law|second law|third law/.test(t))return'force';if(/equation of motion|velocity|acceleration|projectile/.test(t))return'motion';if(/work, energy|kinetic|potential energy|power/.test(t))return'energy';if(/simple machine|lever|pulley|inclined plane|wheel and axle|wedge|screw/.test(t))return'machine';if(/chemical law|conservation of mass|constant proportion|conservation of energy/.test(t))return'chem';if(/molecule|bond|mole|reaction/.test(t))return'molecule';if(/geometry|circle|triangle|quadrilateral|area|volume|solid/.test(t))return'geometry';if(/square|cube|algebra|identity|root|equation|factor|mathematics/.test(t))return'math';return'process';}
+function kind(g,s){
+ const t=(g.subject+' '+g.title+' '+s.heading+' '+(g.diagram||'')).toLowerCase();
+ if(/levels of biological organisation/.test(t))return'levels';
+ if(/water cycle|carbon cycle|nitrogen cycle|oxygen cycle/.test(t))return'cycle';
+ if(g.flow?.length)return'process';
+ if(/plant cell vs animal|plant.*animal cell/.test(t))return'compare';
+ if(/cell organelle|cell atlas|cell structure/.test(t))return'cell';
+ if(/classification|taxonomy|kingdom|phylum/.test(t))return'tree';
+ if(/thomson|rutherford|bohr|atomic model/.test(t))return'atommodels';
+ if(/atomic mass|atomic number|isotope|dalton|atom/.test(t))return'atom';
+ if(/newton|first law|second law|third law/.test(t))return'force';
+ if(/equation of motion|velocity|acceleration|projectile/.test(t))return'motion';
+ if(/work, energy|kinetic|potential energy|power/.test(t))return'energy';
+ if(/simple machine|lever|pulley|inclined plane|wheel and axle|wedge|screw/.test(t))return'machine';
+ if(/chemical law|conservation of mass|constant proportion|conservation of energy/.test(t))return'chem';
+ if(/molecule|bond|mole|reaction/.test(t))return'molecule';
+ if(/geometry|circle|triangle|quadrilateral|area|volume|solid/.test(t))return'geometry';
+ if(/square|cube|algebra|identity|root|equation|factor|mathematics/.test(t))return'math';
+ return'process';
+}
 function head(title,mode){return '<svg class="astra-scene-svg '+(mode==='3d'?'astra-scene-3d':'')+'" viewBox="0 0 820 360" role="img" aria-label="'+esc(title)+'"><defs><marker id="av-arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="'+P.n+'"/></marker><linearGradient id="av-gold" x2="1" y2="1"><stop stop-color="#F7E9CB"/><stop offset=".6" stop-color="#D4B47C"/><stop offset="1" stop-color="#B58B52"/></linearGradient><linearGradient id="av-blue" x2="1" y2="1"><stop stop-color="#E5F0F4"/><stop offset=".6" stop-color="#B9CEDB"/><stop offset="1" stop-color="#829FB1"/></linearGradient><linearGradient id="av-sage" x2="1" y2="1"><stop stop-color="#E7EFE3"/><stop offset=".6" stop-color="#B8C9B4"/><stop offset="1" stop-color="#829A7B"/></linearGradient><filter id="av-shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#142B45" flood-opacity=".13"/></filter></defs><rect x="1" y="1" width="818" height="358" rx="18" fill="'+P.w+'" stroke="#E8E1D6"/>';}
 const endSvg='</svg>';
 function box(x,y,w,h,v,i,fill,mode){const f=mode==='3d'?'url(#av-'+['gold','blue','sage'][i%3]+')':fill;return '<g class="astra-scene-node" data-step="'+i+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="15" fill="'+f+'" stroke="'+P.n+'" stroke-opacity=".48" stroke-width="1.7" filter="url(#av-shadow)"/><circle cx="'+(x+23)+'" cy="'+(y+22)+'" r="11" fill="'+P.n+'"/><text x="'+(x+23)+'" y="'+(y+26)+'" text-anchor="middle" fill="'+P.w+'" font-size="12" font-weight="700">'+(i+1)+'</text>'+text(x+w/2+7,y+h/2+6,cut(v,23),15,700)+'</g>';}
+function wrapCycleLabel(value,max=20){
+ const words=String(value||'').split(/\s+/),lines=[];let line='';
+ words.forEach(word=>{const next=line?line+' '+word:word;if(next.length>max&&line){lines.push(line);line=word;}else line=next;});
+ if(line)lines.push(line);return lines.slice(0,2);
+}
+function cycleNode(x,y,stage,i,mode,fill){
+ const lines=wrapCycleLabel(stage?.label||'Process',22),cy=y+39;
+ const fillValue=mode==='3d'?'url(#av-'+['blue','sage','gold'][i%3]+')':fill;
+ const title=lines.length===1?text(x+108,y+43,lines[0],15,700):text(x+108,y+32,lines[0],13,700)+text(x+108,y+49,lines[1],13,700);
+ return '<g class="astra-scene-node astra-cycle-node" data-step="'+i+'"><rect x="'+x+'" y="'+y+'" width="190" height="78" rx="13" fill="'+fillValue+'" stroke="'+P.n+'" stroke-opacity=".36" stroke-width="1.5" filter="url(#av-shadow)"/><circle cx="'+(x+25)+'" cy="'+cy+'" r="13" fill="'+P.n+'"/><text x="'+(x+25)+'" y="'+(cy+4)+'" text-anchor="middle" fill="'+P.w+'" font-size="12" font-weight="700">'+(i+1)+'</text>'+title+'</g>';
+}
+function cycleSvg(g,st,mode){
+ const title=g.title.toLowerCase();
+ const isWater=/water/.test(title),isCarbon=/carbon/.test(title),isNitrogen=/nitrogen/.test(title);
+ const center=isWater?'H₂O':isCarbon?'CO₂':isNitrogen?'N₂':'O₂';
+ const label=isWater?'WATER':isCarbon?'CARBON':isNitrogen?'NITROGEN':'OXYGEN';
+ const note=isWater?'moves through land, air and water':isCarbon?'moves through living and non-living stores':isNitrogen?'is converted between usable forms':'moves between living systems, air and water';
+ const n=Math.min(6,st.length),top=[32,315,598],bottom=n===6?[598,315,32]:[598,32];
+ const coords=[];
+ for(let i=0;i<n;i++)coords.push({x:i<3?top[i]:bottom[i-3],y:i<3?62:220});
+ let o=head(g.title,mode);
+ // A simple serpentine path makes the order unambiguous without crossing arrows.
+ const paths=[];
+ if(n>1)paths.push('M222 101 H315','M505 101 H598');
+ if(n>=4)paths.push('M693 140 C748 163 748 197 693 220');
+ if(n===5)paths.push('M598 259 H222');
+ if(n===6)paths.push('M598 259 H505','M315 259 H222');
+ if(n>=5)paths.push('M127 220 C72 197 72 163 127 140');
+ paths.forEach((d,i)=>o+='<path class="astra-scene-link" data-step="'+i+'" d="'+d+'" fill="none" stroke="'+P.g+'" stroke-width="3.3" stroke-linecap="round" marker-end="url(#av-arr)"/>');
+ const fills=[P.b2,P.s2,P.c,P.r2,P.b2,P.s2];
+ coords.forEach((p,i)=>o+=cycleNode(p.x,p.y,st[i],i,mode,fills[i%fills.length]));
+ o+='<g class="astra-cycle-center"><rect x="306" y="164" width="208" height="51" rx="25" fill="#F8F5EF" stroke="#D8CCB8" stroke-width="1.3"/>'+text(410,185,label+' · '+center,15,750)+text(410,202,note,10,600)+'</g>';
+ o+=text(410,338,'Follow the numbered pathway; each arrow leads to the next process.',12,600);
+ return o+endSvg;
+}
+
 function scene(g,s,st,mode,k){
  let o=head(g.title,mode);
- if(k==='cycle'){
-  const a=(g.flow||st.map(x=>x.label)).slice(0,6),p=a.length===4?[[410,65],[630,175],[410,280],[190,175]]:a.length===5?[[410,55],[650,140],[560,275],[260,275],[170,140]]:[[410,45],[640,120],[640,245],[410,300],[180,245],[180,120]];
-  p.forEach((q,i)=>{const z=p[(i+1)%p.length];o+='<path class="astra-scene-link" data-step="'+i+'" d="M'+q[0]+' '+q[1]+' Q'+((q[0]+z[0])/2)+' '+((q[1]+z[1])/2-17)+' '+z[0]+' '+z[1]+'" fill="none" stroke="'+P.g+'" stroke-width="4" marker-end="url(#av-arr)"/>';});
-  p.forEach((q,i)=>o+=box(q[0]-90,q[1]-27,180,58,a[i],i,[P.c,P.b2,P.s2,P.r2][i%4],mode));
-  return o+text(410,340,'Follow each stage around the cycle.',13,600)+endSvg;
- }
+ if(k==='cycle')return cycleSvg(g,st,mode);
  if(k==='cell'||k==='compare'){
   const draw=(cx,plant,off)=>{o+=plant?'<rect x="'+(cx-130)+'" y="91" width="260" height="170" rx="27" fill="'+(mode==='3d'?'url(#av-sage)':P.s2)+'" stroke="'+P.n+'" stroke-width="4"/>':'<ellipse cx="'+cx+'" cy="176" rx="130" ry="85" fill="'+(mode==='3d'?'url(#av-blue)':P.b2)+'" stroke="'+P.n+'" stroke-width="4"/>';
    o+='<ellipse class="astra-scene-node" data-step="'+off+'" cx="'+(cx-10)+'" cy="176" rx="40" ry="33" fill="'+(mode==='3d'?'url(#av-gold)':P.r2)+'" stroke="'+P.n+'" stroke-width="2.5"/><circle cx="'+(cx-10)+'" cy="176" r="11" fill="'+P.g+'"/>';
@@ -68,6 +118,36 @@ function highlight(el,i,st){
  el.querySelectorAll('.astra-scene-node[data-step],.astra-scene-link[data-step]').forEach(n=>{const j=Number(n.dataset.step);n.classList.toggle('is-current',j===i);n.classList.toggle('is-done',j<i);});
  const c=el.querySelector('[data-caption]');if(c)c.textContent=st[i]?.say||st[i]?.label||'';
 }
+function preferredNarrationVoice(){
+ if(!('speechSynthesis'in window))return null;
+ const voices=window.speechSynthesis.getVoices()||[];
+ const english=voices.filter(v=>/^en([_-]|$)/i.test(v.lang||''));
+ const pool=english.length?english:voices;
+ if(!pool.length)return null;
+ const feminine=/(female|woman|heera|zira|aria|jenny|samantha|ava|hazel|sonia|neerja|priya|serena|karen|tessa|susan|emma|olivia|natasha|monica|raveena|veena)/i;
+ const indianEnglish=/^en[-_]in$/i;
+ const score=v=>{
+  let n=0;
+  if(feminine.test(v.name||''))n+=100;
+  if(indianEnglish.test(v.lang||''))n+=18;
+  else if(/^en[-_]gb$/i.test(v.lang||''))n+=11;
+  else if(/^en[-_]us$/i.test(v.lang||''))n+=8;
+  if(/male|david|mark|daniel|james/i.test(v.name||''))n-=45;
+  if(v.default)n+=2;
+  return n;
+ };
+ return [...pool].sort((a,b)=>score(b)-score(a))[0]||null;
+}
+function makeNarration(text){
+ const u=new SpeechSynthesisUtterance(text);
+ const voice=preferredNarrationVoice();
+ if(voice)u.voice=voice;
+ u.lang=voice?.lang||'en-IN';
+ u.rate=.94;
+ u.pitch=1.1;
+ u.volume=1;
+ return u;
+}
 function stop(el){
  const a=running.get(el);if(a?.timer)clearTimeout(a.timer);if(window.speechSynthesis)window.speechSynthesis.cancel();running.delete(el);
  const b=el?.querySelector('[data-a="play"]');if(b)b.innerHTML='▶ <b>Play explanation</b>';
@@ -80,8 +160,9 @@ function play(el){
   if(state.i>=st.length){if(button)button.innerHTML='↻ <b>Play again</b>';running.delete(el);return;}
   highlight(el,state.i,st);
   const done=()=>{if(running.get(el)!==state)return;state.i++;next();},say=st[state.i].say||st[state.i].label;
-  if('speechSynthesis'in window&&typeof SpeechSynthesisUtterance!=='undefined'){const u=new SpeechSynthesisUtterance(say);u.rate=1;u.pitch=1;u.onend=done;u.onerror=done;window.speechSynthesis.speak(u);}
-  else state.timer=setTimeout(done,Math.max(2200,Math.min(5500,say.length*48)));
+  if('speechSynthesis'in window&&typeof SpeechSynthesisUtterance!=='undefined'){
+   const u=makeNarration(say);u.onend=done;u.onerror=done;window.speechSynthesis.speak(u);
+  } else state.timer=setTimeout(done,Math.max(2200,Math.min(5500,say.length*48)));
  };
  next();
 }
