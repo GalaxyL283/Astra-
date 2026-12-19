@@ -278,3 +278,19 @@
 
 /* Keep controls hidden until their own lesson card is opened. */
 #app-shell .astra-visual-lesson:not(:has(.astra-lesson-card[open])) .astra-visual-controls{display:none!important}
+
+/* In an expanded topic, let the lesson card stand alone; controls sit on the navy page below it. */
+#app-shell .vault-guide-card[open]{overflow:visible!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#app-shell .vault-guide-card[open]>summary{
+  margin:0 0 16px!important;border:1px solid rgba(181,139,82,.22)!important;border-radius:13px!important;
+  border-bottom:1px solid rgba(181,139,82,.22)!important;background:#F2EBDD!important;
+}
+#app-shell .vault-guide-card[open]>.vault-guide-content{padding:0 10px 12px!important;background:transparent!important}
+#app-shell .astra-view-switch{
+  border:1px solid rgba(20,43,69,.14)!important;border-radius:9px!important;background:#E7DDCC!important;
+}
+#app-shell .astra-view-switch button{color:#142B45!important}
+#app-shell .astra-view-switch button.selected,#app-shell .astra-view-switch button[aria-pressed="true"]{
+  background:#FFFEFA!important;border-color:#D7CBB8!important;color:#142B45!important;
+}
+#app-shell .astra-view-switch button:hover{background:#F5EEE4!important}
