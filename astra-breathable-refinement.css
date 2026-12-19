@@ -82,3 +82,9 @@
  #app-shell .formula-card-grid{grid-template-columns:1fr!important}
 }
 @media(prefers-reduced-motion:reduce){#app-shell .astra-visual-controls button,#app-shell .astra-scene-node,#app-shell .astra-scene-link{transition:none!important}}
+
+/* Final typography contract: no white/black text overrides inside the app shell. */
+#app-shell *{color:var(--astra-ink)!important}
+#app-shell svg text,#modal-root svg text{fill:var(--astra-ink)!important}
+#app-shell :where(header,nav,aside,.sidebar,.topbar,.app-header,.dashboard-header,.page-header,.nav-panel,.menu-panel,.dropdown-menu){background:var(--astra-paper)!important}
+#app-shell :where(header,nav,aside,.sidebar,.topbar,.app-header,.dashboard-header,.page-header,.nav-panel,.menu-panel,.dropdown-menu) *{color:var(--astra-ink)!important}
