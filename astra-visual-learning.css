@@ -275,3 +275,6 @@
 @media(prefers-reduced-motion:reduce){
   #app-shell .astra-scene-node,#app-shell .astra-scene-link,#app-shell .astra-visual-controls button{transition:none!important}
 }
+
+/* Keep controls hidden until their own lesson card is opened. */
+#app-shell .astra-visual-lesson:not(:has(.astra-lesson-card[open])) .astra-visual-controls{display:none!important}
