@@ -410,3 +410,6 @@
   #modal-root .formula-expanded-dialog .geo-panel{padding:14px 10px 16px!important}
   #modal-root .formula-expanded-dialog .geo-part-notes{grid-template-columns:1fr!important}
 }
+
+/* Preserve the pale number glyphs inside navy diagram markers. */
+#app-shell .astra-scene-svg g.astra-scene-node>circle+text{fill:#FFFEFA!important}
