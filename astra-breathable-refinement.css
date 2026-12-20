@@ -88,3 +88,121 @@
 #app-shell svg text,#modal-root svg text{fill:var(--astra-ink)!important}
 #app-shell :where(header,nav,aside,.sidebar,.topbar,.app-header,.dashboard-header,.page-header,.nav-panel,.menu-panel,.dropdown-menu){background:var(--astra-paper)!important}
 #app-shell :where(header,nav,aside,.sidebar,.topbar,.app-header,.dashboard-header,.page-header,.nav-panel,.menu-panel,.dropdown-menu) *{color:var(--astra-ink)!important}
+
+/* ASTRA NØVA · Deep navy learning environment (supersedes earlier light-shell draft) */
+:root{
+ --astra-deep:#0B1B2E;--astra-deep-2:#10243A;--astra-deep-3:#17314D;
+ --astra-beige:#F1E8D8;--astra-beige-2:#E8DDCA;--astra-gold:#D2B16F;
+ --astra-pink:#D99AAE;--astra-ink:#10243A;--astra-muted-beige:#C9C1B4;
+}
+html,body{min-height:100%;background:var(--astra-deep)!important;color:var(--astra-beige)!important}
+body{background:var(--astra-deep)!important}
+#boot-screen,#auth-screen,#app-shell,#app-shell .main-area,#app-shell .content-area,
+#app-shell .page-content,#app-shell .page-container,#app-shell .main-content{
+ background:var(--astra-deep)!important;color:var(--astra-beige)!important
+}
+#app-shell{min-height:100vh;background:var(--astra-deep)!important;color:var(--astra-beige)!important}
+#app-shell :where(*,::before,::after){color:var(--astra-beige)!important}
+#app-shell :where(svg text){fill:var(--astra-beige)!important}
+#app-shell :where(.sidebar,.side-nav,.topbar,.app-header,.main-header,.page-header,.nav-panel,.menu-panel,.dropdown-menu,.modal-card,.modal-content,.card,.widget,.panel,.tile,.stat-card,.dashboard-widget,.dashboard-hero,.dashboard-identity-hero,.student-id-card,.time-section,.calculator-main-card){
+ background-color:var(--astra-deep-2)!important;border-color:rgba(241,232,216,.13)!important;color:var(--astra-beige)!important
+}
+#app-shell :where(.sidebar,.side-nav,.topbar,.app-header,.main-header,.page-header,.nav-panel,.menu-panel,.dropdown-menu){background-color:var(--astra-deep)!important}
+#app-shell :where(.muted,.muted-text,.tiny,.eyebrow,.subtle,.secondary-text){color:var(--astra-muted-beige)!important}
+#app-shell :where(input,textarea,select,option){background:var(--astra-deep-3)!important;border:1px solid rgba(241,232,216,.22)!important;color:var(--astra-beige)!important}
+#app-shell :where(input,textarea,select)::placeholder{color:#C9C1B4!important}
+#app-shell :where(button,.btn,[role=button]){color:var(--astra-beige)!important}
+#app-shell :where(button:hover,.btn:hover,[role=button]:hover){border-color:var(--astra-pink)!important;box-shadow:0 0 0 1px rgba(217,154,174,.16),0 0 18px rgba(217,154,174,.12)!important}
+#app-shell :where(a){color:var(--astra-beige)!important;text-decoration-color:rgba(210,177,111,.55)}
+#app-shell :where(a:hover){color:var(--astra-gold)!important}
+#app-shell :where(.active,.selected,[aria-current=page],[aria-pressed=true]){border-color:var(--astra-gold)!important}
+#app-shell :where(.active,.selected,[aria-current=page])::after{border-color:var(--astra-gold)!important}
+
+/* Restrained motion: pink/gold are accents, never body copy. */
+@keyframes astra-gold-breathe{0%,100%{box-shadow:0 0 0 rgba(210,177,111,0)}50%{box-shadow:0 0 18px rgba(210,177,111,.18)}}
+@keyframes astra-pink-glint{0%,100%{border-color:rgba(217,154,174,.18)}50%{border-color:rgba(217,154,174,.72)}}
+#app-shell :where(.active,.selected,[aria-current=page]){animation:astra-gold-breathe 3.8s ease-in-out infinite}
+#app-shell :where(.btn-primary,.primary-button,.quick-launch-item:hover){border-color:var(--astra-gold)!important}
+#app-shell :where(.btn-primary:hover,.primary-button:hover){animation:astra-pink-glint 2.4s ease-in-out infinite}
+#app-shell :where(.boot-pulse,.loading-bar){background:linear-gradient(90deg,transparent,var(--astra-gold),var(--astra-pink),transparent)!important}
+
+/* Reference Library is the one intentional beige-card zone. */
+#app-shell:has(.reference-library-tabs) .main-area{background:var(--astra-deep)!important}
+#app-shell:has(.reference-library-tabs) .reference-library-tabs,
+#app-shell:has(.reference-library-tabs) .reference-library-tabs *{color:var(--astra-beige)!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section .vault-subject-intro,
+#app-shell:has(.reference-library-tabs) .formula-subject-section .vault-guide-card,
+#app-shell:has(.reference-library-tabs) .formula-subject-section .formula-card,
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-card,
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-compare,
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-note,
+#app-shell:has(.reference-library-tabs) .formula-subject-section .vault-featured-machine,
+#app-shell:has(.reference-library-tabs) .formula-subject-section .vault-content-block>.card,
+#app-shell:has(.reference-library-tabs) .geometry-vault-search,
+#app-shell:has(.reference-library-tabs) .geometry-loading-card,
+#app-shell:has(.reference-library-tabs) .geometry-load-error,
+#app-shell:has(.reference-library-tabs) .formula-expanded-dialog,
+#app-shell:has(.reference-library-tabs) .geo-panel,
+#app-shell:has(.reference-library-tabs) .geometry-shape-card,
+#app-shell:has(.reference-library-tabs) .geometry-card{
+ background:var(--astra-beige)!important;color:var(--astra-ink)!important;border:1px solid rgba(16,36,58,.15)!important;box-shadow:0 8px 24px rgba(0,0,0,.12)!important
+}
+#app-shell:has(.reference-library-tabs) .formula-subject-section :where(.vault-subject-intro,.vault-guide-card,.formula-card,.astra-visual-card,.astra-visual-compare,.astra-visual-note,.vault-featured-machine,.geometry-vault-search,.geometry-loading-card,.geometry-load-error,.geometry-shape-card,.geometry-card) :where(*,::before,::after){color:var(--astra-ink)!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section :where(.vault-subject-intro,.vault-guide-card,.formula-card,.astra-visual-card,.astra-visual-compare,.astra-visual-note,.vault-featured-machine,.geometry-vault-search,.geometry-loading-card,.geometry-load-error,.geometry-shape-card,.geometry-card) svg text{fill:var(--astra-ink)!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-canvas,
+#app-shell:has(.reference-library-tabs) .formula-subject-section .geo-svg,
+#app-shell:has(.reference-library-tabs) .formula-subject-section .geo-panel{background:#FFFCF5!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-canvas :where(*,::before,::after),
+#app-shell:has(.reference-library-tabs) .formula-subject-section .geo-svg :where(*,::before,::after){color:var(--astra-ink)!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-canvas svg text,
+#app-shell:has(.reference-library-tabs) .formula-subject-section .geo-svg text{fill:var(--astra-ink)!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-caption,
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-equation,
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-example,
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-takeaways{background:var(--astra-beige-2)!important;color:var(--astra-ink)!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-caption :where(*),
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-example :where(*),
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-takeaways :where(*){color:var(--astra-ink)!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section .vault-guides-heading,
+#app-shell:has(.reference-library-tabs) .formula-subject-section .vault-subgroup-title{color:var(--astra-beige)!important;border-color:rgba(241,232,216,.18)!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section .vault-guides-heading span,
+#app-shell:has(.reference-library-tabs) .formula-subject-section .vault-subgroup-title span{color:var(--astra-muted-beige)!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section .vault-guide-card>summary,
+#app-shell:has(.reference-library-tabs) .formula-subject-section .formula-card :where(button,.btn),
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-controls button,
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-geometry-controls button{color:var(--astra-ink)!important;background:var(--astra-beige-2)!important;border-color:rgba(16,36,58,.2)!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section .vault-guide-card>summary:hover,
+#app-shell:has(.reference-library-tabs) .formula-subject-section .formula-card :where(button,.btn):hover,
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-controls button:hover{border-color:var(--astra-pink)!important;box-shadow:0 0 16px rgba(217,154,174,.2)!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section :where(input,textarea,select){background:#FFFCF5!important;color:var(--astra-ink)!important;border-color:rgba(16,36,58,.2)!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section :where(input,textarea,select)::placeholder{color:#53677A!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section table :where(th,td){color:var(--astra-ink)!important;border-color:rgba(16,36,58,.16)!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section table th{background:var(--astra-beige-2)!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-scene-svg>rect:first-of-type{fill:#FFFCF5!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-scene-svg .astra-cycle-node rect{fill:#F1E8D8!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-scene-svg .astra-cycle-node circle{fill:#E4D8C5!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-scene-svg .astra-cycle-node circle+text{fill:var(--astra-ink)!important}
+
+/* Comfortable pacing and reduced clutter, without removing learning content. */
+#app-shell:has(.reference-library-tabs) .formula-subject-section{max-width:1120px!important;margin-inline:auto!important;padding:28px clamp(14px,3vw,34px)!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section .vault-subject-intro{padding:clamp(24px,3.5vw,40px)!important;margin:10px 0 38px!important;border-radius:18px!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section .vault-guide-grid{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section .vault-guide-card>summary{padding:22px 25px!important;min-height:78px!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section .vault-guide-content{padding:22px 25px 28px!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-lessons{gap:36px!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-card{padding:clamp(20px,3vw,32px)!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-copy{gap:22px!important;margin-top:24px!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-head h3{font-size:clamp(22px,2.2vw,29px)!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-head p,
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-summary{font-size:16px!important;line-height:1.85!important}
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-index,
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-kicker,
+#app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-status{display:none!important}
+@media(max-width:760px){
+ #app-shell:has(.reference-library-tabs) .formula-subject-section{padding:18px 12px!important}
+ #app-shell:has(.reference-library-tabs) .formula-subject-section .vault-guide-content{padding:15px 12px 20px!important}
+ #app-shell:has(.reference-library-tabs) .formula-subject-section .astra-visual-copy{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #app-shell :where(*,::before,::after){animation:none!important;scroll-behavior:auto!important}
+}
