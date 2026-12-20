@@ -206,3 +206,15 @@ body{background:var(--astra-deep)!important}
 @media(prefers-reduced-motion:reduce){
  #app-shell :where(*,::before,::after){animation:none!important;scroll-behavior:auto!important}
 }
+
+/* Resolve all legacy colour declarations above this layer. */
+#app-shell *{color:var(--astra-beige)!important}
+#auth-screen,#auth-screen :where(.auth-art,.auth-panel,.auth-copy,.auth-form){background-color:var(--astra-deep)!important;color:var(--astra-beige)!important}
+#auth-screen *{color:var(--astra-beige)!important}
+#modal-root{background:var(--astra-deep)!important;color:var(--astra-beige)!important}
+#modal-root :where(.modal-card,.modal-content,.dialog,.modal){background:var(--astra-deep-2)!important;color:var(--astra-beige)!important}
+#modal-root .formula-expanded-dialog,
+#modal-root .formula-expanded-dialog :where(.geo-panel,.geo-svg){background:var(--astra-beige)!important;color:var(--astra-ink)!important}
+#modal-root .formula-expanded-dialog :where(*,::before,::after){color:var(--astra-ink)!important}
+#modal-root .formula-expanded-dialog svg text{fill:var(--astra-ink)!important}
+#modal-root .formula-expanded-dialog :where(input,textarea,select){background:#FFFCF5!important;color:var(--astra-ink)!important}
