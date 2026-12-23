@@ -769,3 +769,98 @@ body {
 #app-shell[data-theme] .page-content:has(.reference-library-tabs) .cell-explorer-workspace :is(h1,h2,h3,h4,h5,h6,b,strong,label,small,span,p,li,td,th,a,summary,button) {
   color: var(--astra-ink) !important;
 }
+
+/* Compatibility tokens for retained feature components. */
+:root {
+  --astra-line: var(--astra-card-line);
+  --astra-border: var(--astra-card-line);
+  --astra-border-dark: var(--astra-shell-line);
+  --astra-subject-canvas: var(--astra-bg);
+  --astra-subject-paper: var(--astra-beige);
+
+  --mk4-navy: var(--astra-bg);
+  --mk4-navy-soft: var(--astra-surface);
+  --mk4-beige: var(--astra-beige);
+  --mk4-paper: var(--astra-beige-secondary);
+  --mk4-pink: var(--astra-pink);
+  --mk4-gold: var(--astra-gold);
+  --mk4-ink: var(--astra-beige);
+  --mk4-muted: var(--astra-beige-muted);
+  --mk4-line: var(--astra-shell-line);
+}
+
+/* MK–IV dashboard tasks are workspace widgets, not Reference Library cards. */
+#app-shell .mk4-task-card,
+#app-shell .mk4-plan-card {
+  background: var(--astra-surface) !important;
+  border: 1px solid var(--astra-shell-line) !important;
+  color: var(--astra-beige) !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,.12) !important;
+}
+
+#app-shell .mk4-task-card :is(h3,b,strong,small,span,p,label),
+#app-shell .mk4-plan-card :is(h3,b,strong,small,span,p,label) {
+  color: var(--astra-beige) !important;
+}
+
+#app-shell .mk4-task-form input,
+#app-shell .mk4-task-form select {
+  background: var(--astra-surface-raised) !important;
+  color: var(--astra-beige) !important;
+  border-color: var(--astra-shell-line) !important;
+}
+
+#app-shell .mk4-task-progress {
+  background: var(--astra-surface-raised) !important;
+}
+
+#app-shell .mk4-task-row {
+  background: var(--astra-surface-raised) !important;
+  border-color: var(--astra-shell-line) !important;
+}
+
+#app-shell .mk4-task-title,
+#app-shell .mk4-task-meta,
+#app-shell .mk4-empty,
+#app-shell .mk4-plan-stat,
+#app-shell .mk4-plan-stat strong {
+  color: var(--astra-beige) !important;
+}
+
+#app-shell .mk4-task-priority,
+#app-shell .mk4-task-priority[data-priority="high"],
+#app-shell .mk4-task-priority[data-priority="low"] {
+  background: var(--astra-surface) !important;
+  color: var(--astra-beige-muted) !important;
+  border: 1px solid var(--astra-shell-line) !important;
+}
+
+#app-shell .mk4-plan-stat {
+  border-color: var(--astra-shell-line) !important;
+}
+
+#app-shell .mk4-plan-note {
+  background: var(--astra-surface-raised) !important;
+  color: var(--astra-beige-muted) !important;
+}
+
+/* Remaining theme-specific utility surfaces follow the midnight workspace. */
+#app-shell :is(.kv, .stat-icon, .world-city-select, .calendar-agenda-day) {
+  background: var(--astra-surface) !important;
+  border-color: var(--astra-shell-line) !important;
+  color: var(--astra-beige) !important;
+}
+
+#app-shell[data-theme="light"]:not(:has(.reference-library-tabs)) :is(
+  .control, .search-input, input.control, select.control, textarea.control
+) {
+  background: var(--astra-surface-raised) !important;
+  border-color: var(--astra-shell-line) !important;
+  color: var(--astra-beige) !important;
+}
+
+#app-shell[data-theme="light"]:not(:has(.reference-library-tabs)) :is(
+  .control, .search-input, input.control, textarea.control
+)::placeholder {
+  color: var(--astra-beige-muted) !important;
+}
