@@ -15,3 +15,6 @@ admin-tools/accounts.csv
 admin-tools/node_modules/
 private-output/
 admin-tools/ROSTER_REVIEW.md
+
+# Secrets for the Supabase Edge Functions must remain local only.
+supabase/functions/.env
