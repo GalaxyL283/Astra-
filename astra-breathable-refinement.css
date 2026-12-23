@@ -1339,3 +1339,30 @@ body {
 #app-shell .mk4-task-error :is(b,span,small) {
   color: var(--astra-beige) !important;
 }
+
+/* The Formula Collection wrapper is intentionally navy; its individual cards remain beige. */
+#app-shell:not(#astra-contrast-a):not(#astra-contrast-b):has(.reference-library-tabs) .page-content .formula-vault-layout .formula-library-card {
+  background: var(--astra-surface) !important;
+  border-color: var(--astra-shell-line) !important;
+  color: var(--astra-beige) !important;
+}
+
+#app-shell:not(#astra-contrast-a):not(#astra-contrast-b):has(.reference-library-tabs) .page-content .formula-vault-layout .formula-library-card > :not(#formula-list) {
+  color: var(--astra-beige) !important;
+}
+
+#app-shell:not(#astra-contrast-a):not(#astra-contrast-b):has(.reference-library-tabs) .page-content .formula-vault-layout .formula-library-card > :is(input,textarea,select) {
+  background: var(--astra-surface-raised) !important;
+  border-color: var(--astra-shell-line) !important;
+  color: var(--astra-beige) !important;
+}
+
+#app-shell:not(#astra-contrast-a):not(#astra-contrast-b):has(.reference-library-tabs) .page-content .geometry-reference-note {
+  background: var(--astra-beige) !important;
+  border-color: var(--astra-card-line) !important;
+  color: var(--astra-ink) !important;
+}
+
+#app-shell:not(#astra-contrast-a):not(#astra-contrast-b):has(.reference-library-tabs) .page-content .geometry-reference-note * {
+  color: var(--astra-ink) !important;
+}
