@@ -319,7 +319,110 @@
   function isStaff(){return profile && ['teacher','admin'].includes(profile.role);}
   function isAdmin(){return !!profile && profile.role==='admin';}
   function isGodAccount(){return !!profile && String(profile.username||'').trim().toUpperCase()==='GOD_3713';}
+  
   function currentId(){const id=isDemo?'demo-student':(session?.user?.id||session?.id);if(!id)throw new Error('Your signed-in account ID is unavailable. Please sign out and sign in again.');return id;}
+  // Narrow data bridge for the MK–IV task widget. It exposes task operations only,
+  // never the Supabase client, session tokens, profile data or authentication methods.
+  window.ASTRA_MK4_TASKS = Object.freeze({
+    async list(){
+      if(isDemo)return tableLocal('astra_daily_tasks').slice(0,100).map(row=>({
+        id:row.id,title:row.title,due:row.due_date||'',priority:row.priority||'normal',
+        done:!!row.completed,createdAt:row.created_at,completedAt:row.completed_at||null
+      }));
+      if(!sb)throw new Error('The cloud database is not connected.');
+      const {data,error}=await sb.from('astra_daily_tasks')
+        .select('id,title,due_date,priority,completed,completed_at,created_at')
+        .eq('user_id',currentId()).order('created_at',{ascending:true}).limit(100);
+      if(error)throw error;
+      return (data||[]).map(row=>({
+        id:row.id,title:row.title,due:row.due_date||'',priority:row.priority||'normal',
+        done:!!row.completed,createdAt:row.created_at,completedAt:row.completed_at||null
+      }));
+    },
+    async add(task){
+      const title=String(task?.title||'').trim();
+      if(!title||title.length>180)throw new Error('Task names must contain 1–180 characters.');
+      const payload={
+        user_id:isDemo?'demo-student':currentId(),title,
+        due_date:task?.due||null,
+        priority:['high','normal','low'].includes(task?.priority)?task.priority:'normal',
+        completed:false,completed_at:null
+      };
+      if(isDemo){
+        const row={id:uid(),...payload,created_at:new Date().toISOString(),updated_at:new Date().toISOString()};
+        tableLocal('astra_daily_tasks').push(row);persistDemo();return row;
+      }
+      if(!sb)throw new Error('The cloud database is not connected.');
+      const {data,error}=await sb.from('astra_daily_tasks').insert(payload).select('id,title,due_date,priority,completed,completed_at,created_at').single();
+      if(error)throw error;
+      return {id:data.id,title:data.title,due:data.due_date||'',priority:data.priority,done:data.completed,createdAt:data.created_at,completedAt:data.completed_at};
+    },
+    async toggle(id,completed){
+      if(isDemo){
+        const rows=tableLocal('astra_daily_tasks'),row=rows.find(item=>item.id===id);
+        if(!row)throw new Error('Task not found.');
+        row.completed=!!completed;row.completed_at=completed?new Date().toISOString():null;
+        persistDemo();return;
+      }
+      if(!sb)throw new Error('The cloud database is not connected.');
+      const values={completed:!!completed,completed_at:completed?new Date().toISOString():null};
+      const {data,error}=await sb.from('astra_daily_tasks').update(values).eq('id',id).eq('user_id',currentId()).select('id').maybeSingle();
+      if(error)throw error;
+      if(!data)throw new Error('Task was not found or you do not have permission to update it.');
+    },
+    async remove(id){
+      if(isDemo){
+        const rows=tableLocal('astra_daily_tasks'),next=rows.filter(item=>item.id!==id);
+        if(next.length===rows.length)throw new Error('Task not found.');
+        demoData.astra_daily_tasks=next;persistDemo();return;
+      }
+      if(!sb)throw new Error('The cloud database is not connected.');
+      const {data,error}=await sb.from('astra_daily_tasks').delete().eq('id',id).eq('user_id',currentId()).select('id').maybeSingle();
+      if(error)throw error;
+      if(!data)throw new Error('Task was not found or you do not have permission to delete it.');
+    },
+    async importLegacy(rows){
+      const clean=(Array.isArray(rows)?rows:[]).slice(0,100).filter(row=>String(row?.title||'').trim()).map(row=>({
+        user_id:isDemo?'demo-student':currentId(),title:String(row.title).trim().slice(0,180),
+        due_date:/^\d{4}-\d{2}-\d{2}$/.test(row.due||'')?row.due:null,
+        priority:['high','normal','low'].includes(row.priority)?row.priority:'normal',
+        completed:!!row.done,completed_at:row.done?(row.completedAt||new Date().toISOString()):null
+      }));
+      if(!clean.length)return 0;
+      if(isDemo){
+        const now=new Date().toISOString();
+        tableLocal('astra_daily_tasks').push(...clean.map(row=>({id:uid(),...row,created_at:now,updated_at:now})));
+        persistDemo();return clean.length;
+      }
+      if(!sb)throw new Error('The cloud database is not connected.');
+      const {error}=await sb.from('astra_daily_tasks').insert(clean);
+      if(error)throw error;
+      return clean.length;
+    }
+  });
+  // Authenticated, narrowly scoped gateway to the ASTRA narrative Edge Function.
+  // Provider credentials and service-role access never enter the browser.
+  window.ASTRA_LEARNING_AI = Object.freeze({
+    async generate({topicId, sectionId, difficulty = 'standard', grade} = {}) {
+      if(!sb || !session?.user)throw new Error('Sign in to ASTRA before generating a lesson supplement.');
+      const {data,error}=await sb.functions.invoke('astra-narrative',{
+        body:{topicId,sectionId,difficulty,grade}
+      });
+      if(error){
+        let message=error.message||'The ASTRA AI learning service is unavailable.';
+        try{
+          const context=error.context;
+          if(context && typeof context.clone==='function'){
+            const payload=await context.clone().json();
+            if(payload?.error)message=payload.error;
+          }
+        }catch{}
+        throw new Error(message);
+      }
+      if(!data?.narrative || !data?.metadata)throw new Error(data?.error||'The AI service returned an incomplete lesson.');
+      return data;
+    }
+  });
   function roomKey(){return isStaff()?(selectedGroupRoom||profile?.class_name||'general'):(profile?.class_name||'general');}
   function canDirectMessage(person){if(!person||person.id===currentId())return false;if(isStaff())return true;return person.role==='teacher'||person.role==='admin'||(person.role==='student'&&String(person.class_name||'').toLowerCase()===String(profile?.class_name||'').toLowerCase());}
   function roomMembers(people,room){return room==='staff'?people.filter(p=>['teacher','admin'].includes(p.role)):people.filter(p=>p.class_name===room||['teacher','admin'].includes(p.role));}

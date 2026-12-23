@@ -1,0 +1,9 @@
+project_id = "axtvhrhwhfkgiisgwhpb"
+
+# Preserve the existing username-login function's explicit gateway behaviour.
+[functions.username-login]
+verify_jwt = false
+
+# The learning function is user-facing and must receive a valid signed-in JWT.
+[functions.astra-narrative]
+verify_jwt = true

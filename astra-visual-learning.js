@@ -8,10 +8,17 @@ const P={n:'#142B45',g:'#B58B52',b:'#B9CEDB',b2:'#E2ECF1',s:'#B8C9B4',s2:'#E5ECE
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const guides=()=>window.ASTRA_VAULT_STUDY_CONTENT?.guides||[];
+const narrativeFor=(g,s)=>window.ASTRA_LESSON_NARRATIVES?.[g?.title]?.sections?.[s?.heading]||null;
+const narrativeSectionIds={
+ "First law — law of inertia":"first-law",
+ "Second law — force and acceleration":"second-law",
+ "Third law — action and reaction":"third-law"
+};
+const narrativeTopicId=g=>g?.title==="Newton’s three laws of motion"?"newtons-laws":null;
 const text=(x,y,t,size=16,weight=650,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+P.n+'" font-family="Space Grotesk,Manrope,sans-serif" font-size="'+size+'" font-weight="'+weight+'">'+esc(t)+'</text>';
 const cut=(v,n=27)=>{v=String(v||'').replace(/\s+/g,' ').trim();return v.length>n?v.slice(0,n-1)+'…':v;};
 function getGuide(d){const t=d.querySelector('.vault-guide-title b')?.textContent?.trim(),s=d.closest('[data-formula-section]')?.dataset.formulaSection;return guides().find(g=>g.title===t&&(!s||g.subject===s))||guides().find(g=>g.title===t);}
-function stages(g,s){let a=g.flow?.length?g.flow:(s.steps?.length?s.steps:(s.points?.length?s.points:[]));if(!a.length)a=[s.body||s.example||s.heading];return a.slice(0,6).map((v,i)=>({label:String(v).replace(/\s+/g,' ').trim(),say:String(g.flow?.length?(s.points?.[i]||v):v).replace(/\s+/g,' ').trim()}));}
+function stages(g,s){const n=narrativeFor(g,s);if(n?.stages?.length)return n.stages.slice(0,8).map(x=>({label:String(x.label||'Step').trim(),say:String(x.say||x.label||'').trim()}));let a=g.flow?.length?g.flow:(s.steps?.length?s.steps:(s.points?.length?s.points:[]));if(!a.length)a=[s.body||s.example||s.heading];return a.slice(0,6).map((v,i)=>({label:String(v).replace(/\s+/g,' ').trim(),say:String(g.flow?.length?(s.points?.[i]||v):v).replace(/\s+/g,' ').trim()}));}
 function kind(g,s){
  const t=(g.subject+' '+g.title+' '+s.heading+' '+(g.diagram||'')).toLowerCase();
  if(/levels of biological organisation/.test(t))return'levels';
@@ -125,14 +132,18 @@ function scene(g,s,st,mode,k){
  if(k==='molecule'){o+='<path d="M410 180L285 92M410 180L535 92" stroke="'+P.n+'" stroke-width="12" stroke-linecap="round"/><g class="astra-scene-node" data-step="0"><circle cx="410" cy="180" r="48" fill="'+(mode==='3d'?'url(#'+scenePrefix+'-gold)':P.g)+'" stroke="'+P.n+'" stroke-width="3"/>'+text(410,188,'O',28,800)+'</g><g class="astra-scene-node" data-step="1"><circle cx="285" cy="92" r="34" fill="'+(mode==='3d'?'url(#'+scenePrefix+'-blue)':P.b2)+'" stroke="'+P.n+'" stroke-width="3"/><circle cx="535" cy="92" r="34" fill="'+(mode==='3d'?'url(#'+scenePrefix+'-blue)':P.b2)+'" stroke="'+P.n+'" stroke-width="3"/>'+text(285,100,'H',22,800)+text(535,100,'H',22,800)+'</g>';return o+text(410,300,'Atoms join through bonds to form molecules.',16,700)+text(410,328,'Schematic illustration · not drawn to scale',12,600)+endSvg;}
  const a=st.length?st:[{label:'Observe'},{label:'Understand'},{label:'Connect'},{label:'Remember'}],w=132,gap=(700-w*a.length)/Math.max(1,a.length-1);let x=60;a.slice(0,5).forEach((v,i)=>{o+=box(x,132,w,82,v.label,i,[P.c,P.b2,P.s2,P.r2][i%4],mode);if(i<a.length-1)o+='<path class="astra-scene-link" data-step="'+i+'" d="M'+(x+w+2)+' 174h'+(gap-4)+'" stroke="'+P.g+'" stroke-width="3" marker-end="url(#'+scenePrefix+'-arr)"/>';x+=w+gap;});return o+text(410,282,'One clear idea at a time.',15,650)+endSvg;
 }
-function written(s){let h='';if(s.body)h+='<p class="astra-visual-summary">'+esc(s.body)+'</p>';if(s.equation)h+='<div class="astra-visual-equation">'+esc(s.equation)+'</div>';if(s.example)h+='<div class="astra-visual-example"><b>Worked example</b><p>'+esc(s.example)+'</p></div>';if(s.points?.length)h+='<div class="astra-visual-takeaways"><h4>Key points</h4><ul>'+s.points.slice(0,4).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';if(s.steps?.length>4||s.points?.length>4)h+='<details class="astra-visual-more"><summary>Read the complete explanation</summary>'+(s.steps?.length?'<ol>'+s.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>':'')+(s.points?.length?'<ul>'+s.points.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</details>';return h;}
+function written(s,g){let h='';const n=narrativeFor(g,s);if(n){h+='<section class="astra-narrative-intro"><span class="astra-narrative-kicker">CURATED TEACHING SCRIPT · '+esc(g.subject||'LEARNING').toUpperCase()+'</span><p>'+esc(n.opening||'')+'</p><p>'+esc(n.foundation||'')+'</p></section>';if(s.equation)h+='<div class="astra-visual-equation">'+esc(s.equation)+'</div>';if(n.example)h+='<section class="astra-narrative-example"><h4>'+esc(n.example.title||'Worked example')+'</h4><p>'+esc(n.example.body||'')+'</p></section>';if(n.misconception)h+='<section class="astra-narrative-misconception"><h4>Common misconception</h4><p class="astra-narrative-wrong">'+esc(n.misconception.incorrect||'')+'</p><p>'+esc(n.misconception.correction||'')+'</p></section>';if(n.takeaways?.length)h+='<section class="astra-visual-takeaways"><h4>Key ideas to remember</h4><ul>'+n.takeaways.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>';if(n.practice?.length)h+='<section class="astra-narrative-practice"><h4>Check your understanding</h4><ol>'+n.practice.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></section>';h+='<details class="astra-narrative-transcript"><summary>Read the complete narration transcript</summary><ol class="astra-narrative-stage-list">'+(n.stages||[]).map((x,i)=>'<li class="astra-narrative-stage" data-step="'+i+'"><b>'+esc(x.label||'')+'</b><p>'+esc(x.say||'')+'</p></li>').join('')+'</ol></details>';return h;}if(s.body)h+='<p class="astra-visual-summary">'+esc(s.body)+'</p>';if(s.equation)h+='<div class="astra-visual-equation">'+esc(s.equation)+'</div>';if(s.example)h+='<div class="astra-visual-example"><b>Worked example</b><p>'+esc(s.example)+'</p></div>';if(s.points?.length)h+='<div class="astra-visual-takeaways"><h4>Key points</h4><ul>'+s.points.slice(0,4).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';if(s.steps?.length>4||s.points?.length>4)h+='<details class="astra-visual-more"><summary>Read the complete explanation</summary>'+(s.steps?.length?'<ol>'+s.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>':'')+(s.points?.length?'<ul>'+s.points.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</details>';return h;}
 function lesson(g,s,i){
- const k=kind(g,s),st=stages(g,s),data=esc(JSON.stringify({steps:st})),intro=(s.body||s.points?.[0]||s.example||g.subtitle||g.title).slice(0,190);
- return '<section class="astra-visual-lesson" data-astra-title="'+esc(g.title)+'" data-astra-heading="'+esc(s.heading)+'" data-astra-kind="'+k+'" data-astra-steps="'+data+'">'+
+ const k=kind(g,s),st=stages(g,s),n=narrativeFor(g,s),data=esc(JSON.stringify({steps:st})),intro=(n?.opening||s.body||s.points?.[0]||s.example||g.subtitle||g.title).slice(0,190);
+ const aiTopic=narrativeTopicId(g),aiSection=narrativeSectionIds[s.heading];
+ const aiControls=aiTopic&&aiSection
+  ?'<div class="astra-ai-actions"><label>AI depth <select data-ai-difficulty aria-label="AI explanation depth"><option value="foundation">Foundation</option><option value="standard" selected>Standard</option><option value="advanced">Advanced</option></select></label><button type="button" data-a="ai-generate">Generate AI supplement</button><span data-ai-status role="status" aria-live="polite">Optional · unreviewed supplement</span></div>'
+  :'';
+ return '<section class="astra-visual-lesson" data-astra-title="'+esc(g.title)+'" data-astra-heading="'+esc(s.heading)+'" data-astra-kind="'+k+'" data-astra-steps="'+data+'" data-ai-topic="'+esc(aiTopic||'')+'" data-ai-section="'+esc(aiSection||'')+'">'+
  '<details class="astra-lesson-card" '+(i===0?'open':'')+'>'+
  '<summary class="astra-lesson-summary"><span class="astra-lesson-title"><b>'+esc(s.heading)+'</b><small>'+esc(intro)+'</small></span><span class="astra-lesson-chevron" aria-hidden="true">+</span></summary>'+
- '<article class="astra-visual-card"><div class="astra-visual-canvas" data-canvas>'+scene(g,s,st,'2d',k)+'<div class="astra-visual-caption" data-caption>Press Play to follow the explanation, stage by stage.</div></div><div class="astra-visual-copy">'+written(s)+'</div></article>'+
- '</details><aside class="astra-visual-controls" aria-label="Diagram controls"><button class="astra-play" data-a="play">▶ <b>Play explanation</b></button><div class="astra-view-switch" role="group" aria-label="Diagram view"><button class="selected" data-a="view" data-view="2d" aria-pressed="true">2D</button><button data-a="view" data-view="3d" aria-pressed="false">3D view</button></div></aside></section>';
+ '<article class="astra-visual-card"><div class="astra-visual-canvas" data-canvas>'+scene(g,s,st,'2d',k)+'<div class="astra-visual-caption" data-caption>Press Play to follow the explanation, stage by stage.</div></div><div class="astra-visual-copy">'+written(s,g)+'</div><div class="astra-ai-output" data-ai-output hidden></div></article>'+
+ '</details><aside class="astra-visual-controls" aria-label="Narration and diagram controls"><div class="astra-narration-buttons"><button class="astra-play" data-a="play">▶ <b>Play narration</b></button><button data-a="pause" disabled>Pause</button><button data-a="resume" disabled>Resume</button><button data-a="replay">↻ Replay</button><label class="astra-narration-speed">Speed <select data-a="speed" aria-label="Narration speed"><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.1">1.1×</option><option value="1.2">1.2×</option><option value="1.35">1.35×</option></select></label><span class="astra-playback-status" data-playback-status role="status" aria-live="polite">On-device voice</span></div><div class="astra-view-switch" role="group" aria-label="Diagram view"><button class="selected" data-a="view" data-view="2d" aria-pressed="true">2D</button><button data-a="view" data-view="3d" aria-pressed="false">3D view</button></div>'+aiControls+'</aside></section>';
 }
 function comparison(c){if(!c?.headers?.length)return '';return '<section class="astra-visual-compare"><h3>Compare the ideas</h3><div class="astra-visual-table"><table><thead><tr>'+c.headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+c.rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></section>';}
 function enhance(d){if(d.dataset.visualStudio==='1')return;const g=getGuide(d),host=d.querySelector('.vault-guide-content');if(!g||!host)return;host.innerHTML='<div class="astra-visual-lessons">'+(g.sections||[]).map((s,i)=>lesson(g,s,i)).join('')+'</div>'+comparison(g.compare)+(g.note?'<p class="astra-visual-note">'+esc(g.note)+'</p>':'');d.dataset.visualStudio='1';}
@@ -142,6 +153,7 @@ const running=new WeakMap();
 function read(el){try{return JSON.parse(el.dataset.astraSteps||'{}').steps||[]}catch{return [];}}
 function highlight(el,i,st){
  el.querySelectorAll('.astra-scene-node[data-step],.astra-scene-link[data-step]').forEach(n=>{const j=Number(n.dataset.step);n.classList.toggle('is-current',j===i);n.classList.toggle('is-done',j<i);});
+ el.querySelectorAll('.astra-narrative-stage[data-step]').forEach(n=>{const j=Number(n.dataset.step);n.classList.toggle('is-current',j===i);n.classList.toggle('is-done',j<i);if(j===i)n.setAttribute('aria-current','step');else n.removeAttribute('aria-current');});
  const c=el.querySelector('[data-caption]');if(c)c.textContent=st[i]?.say||st[i]?.label||'';
 }
 function preferredNarrationVoice(){
@@ -179,34 +191,44 @@ function narrationText(value){
   .replace(/\s*→\s*/g,' leads to ')
   .replace(/\s+/g,' ').trim();
 }
-function makeNarration(text){
+function makeNarration(text,rate=1){
  const u=new SpeechSynthesisUtterance(narrationText(text));
  const voice=preferredNarrationVoice();
  if(voice)u.voice=voice;
  u.lang=voice?.lang||'en-IN';
- u.rate=.94;
- u.pitch=1.1;
+ u.rate=Math.max(.75,Math.min(1.5,Number(rate)||1));
+ u.pitch=1.05;
  u.volume=1;
  return u;
 }
-function stop(el){
- const a=running.get(el);if(a?.timer)clearTimeout(a.timer);if(window.speechSynthesis)window.speechSynthesis.cancel();running.delete(el);
- const b=el?.querySelector('[data-a="play"]');if(b)b.innerHTML='▶ <b>Play explanation</b>';
+function updatePlaybackUi(el,status='ready'){
+ const playButton=el?.querySelector('[data-a="play"]'),pauseButton=el?.querySelector('[data-a="pause"]'),resumeButton=el?.querySelector('[data-a="resume"]'),statusNode=el?.querySelector('[data-playback-status]');
+ if(playButton)playButton.innerHTML=status==='playing'?'◌ <b>Playing narration…</b>':status==='complete'?'↻ <b>Play again</b>':'▶ <b>Play narration</b>';
+ if(pauseButton)pauseButton.disabled=status!=='playing';
+ if(resumeButton)resumeButton.disabled=status!=='paused';
+ if(statusNode)statusNode.textContent=({ready:'On-device voice',playing:'Narration playing · device voice',paused:'Narration paused',complete:'Narration complete · device voice',unavailable:'Voice playback unavailable · transcript available'})[status]||'On-device voice';
 }
-function play(el){
+function stop(el){
+ const a=running.get(el);if(a?.timer)clearTimeout(a.timer);if(window.speechSynthesis)window.speechSynthesis.cancel();running.delete(el);updatePlaybackUi(el,'ready');
+}
+function play(el,startAt=0){
  stop(el);const st=read(el);if(!st.length)return;
- const button=el.querySelector('[data-a="play"]'),state={i:0};running.set(el,state);if(button)button.innerHTML='◌ <b>Playing explanation…</b>';
+ if(!('speechSynthesis'in window)||typeof SpeechSynthesisUtterance==='undefined'){
+  updatePlaybackUi(el,'unavailable');const c=el.querySelector('[data-caption]');if(c)c.textContent='Voice playback is not available in this browser. The full written transcript is available below.';return;
+ }
+ const rate=Number(el.querySelector('[data-a="speed"]')?.value||1),state={i:Math.max(0,Math.min(startAt,st.length-1)),rate,status:'playing'};running.set(el,state);updatePlaybackUi(el,'playing');
  const next=()=>{
   if(running.get(el)!==state)return;
-  if(state.i>=st.length){if(button)button.innerHTML='↻ <b>Play again</b>';running.delete(el);return;}
+  if(state.i>=st.length){state.status='complete';running.delete(el);updatePlaybackUi(el,'complete');return;}
   highlight(el,state.i,st);
   const done=()=>{if(running.get(el)!==state)return;state.i++;next();},say=st[state.i].say||st[state.i].label;
-  if('speechSynthesis'in window&&typeof SpeechSynthesisUtterance!=='undefined'){
-   const u=makeNarration(say);u.onend=done;u.onerror=done;window.speechSynthesis.speak(u);
-  } else state.timer=setTimeout(done,Math.max(2200,Math.min(5500,say.length*48)));
+  const utterance=makeNarration(say,state.rate);state.utterance=utterance;utterance.onend=done;utterance.onerror=()=>{if(running.get(el)===state){running.delete(el);updatePlaybackUi(el,'unavailable');const c=el.querySelector('[data-caption]');if(c)c.textContent='The device voice stopped unexpectedly. Continue with the written transcript below.';}};window.speechSynthesis.speak(utterance);
  };
  next();
 }
+function pause(el){const state=running.get(el);if(!state||state.status!=='playing'||!('speechSynthesis'in window))return;window.speechSynthesis.pause();state.status='paused';updatePlaybackUi(el,'paused');}
+function resume(el){const state=running.get(el);if(!state||state.status!=='paused'||!('speechSynthesis'in window))return;window.speechSynthesis.resume();state.status='playing';updatePlaybackUi(el,'playing');}
+function changeSpeed(el){const state=running.get(el);if(!state)return;const index=state.i,wasPaused=state.status==='paused';play(el,index);if(wasPaused)pause(el);}
 function setView(el,v){
  stop(el);
  const g=guides().find(x=>x.title===el.dataset.astraTitle)||{title:el.dataset.astraTitle,subject:'Learning'};
@@ -233,10 +255,43 @@ function geometryControls(m){
  bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.g==='play')run();if(b.dataset.g==='view'){art.classList.toggle('astra-model-3d',b.dataset.view==='3d');bar.querySelectorAll('[data-view]').forEach(x=>{x.setAttribute('aria-pressed',String(x===b));x.classList.toggle('selected',x===b);});}});
 }
 function scan(){root.querySelectorAll('.vault-guide-card').forEach(enhance);root.querySelectorAll('.vault-featured-machine').forEach(enhanceMachine);document.querySelectorAll('#modal-root .geometry-model-dialog').forEach(geometryControls);}
+function renderAiSupplement(el,result){
+ const target=el.querySelector('[data-ai-output]'),n=result?.narrative||{},m=result?.metadata||{};
+ if(!target)return;
+ const stages=Array.isArray(n.stages)?n.stages:[];
+ const working=Array.isArray(n.workedExample?.working)?n.workedExample.working:[];
+ const ideas=Array.isArray(n.keyIdeas)?n.keyIdeas:[];
+ const questions=Array.isArray(n.practiceQuestions)?n.practiceQuestions:[];
+ target.innerHTML='<section class="astra-ai-supplement"><div class="astra-ai-status">AI-GENERATED SUPPLEMENT · NOT TEACHER REVIEWED</div><h3>'+esc(n.title||'Adapted explanation')+'</h3><p class="astra-ai-opening">'+esc(n.opening||'')+'</p><h4>Concept explanation</h4><p>'+esc(n.explanation||'')+'</p><h4>Read the diagram</h4><p>'+esc(n.diagramConnection||'')+'</p><h4>Step-by-step teaching script</h4><ol>'+stages.map(step=>'<li><b>'+esc(step.label||'')+'</b><p>'+esc(step.narration||'')+'</p></li>').join('')+'</ol><section class="astra-ai-example"><h4>'+esc(n.workedExample?.title||'Worked example')+'</h4><p>'+esc(n.workedExample?.question||'')+'</p><ol>'+working.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol><p><b>Result:</b> '+esc(n.workedExample?.answer||'')+'</p></section><section class="astra-ai-misconception"><h4>Common misconception</h4><p>'+esc(n.misconception?.incorrectIdea||'')+'</p><p>'+esc(n.misconception?.correction||'')+'</p></section><h4>Key ideas</h4><ul>'+ideas.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul><h4>Check your understanding</h4><ol>'+questions.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ol><p class="astra-ai-provenance">Source: '+esc(m.sourceId||'approved ASTRA source')+' · Grade '+esc(m.grade||'')+' · '+esc(m.difficulty||'standard')+' · Generated '+esc(m.generatedAt||'')+'.</p></section>';
+ target.hidden=false;
+}
+async function generateAiSupplement(button,el){
+ const target=el.querySelector('[data-ai-output]'),status=el.querySelector('[data-ai-status]');
+ const topicId=el.dataset.aiTopic,sectionId=el.dataset.aiSection;
+ const difficulty=el.querySelector('[data-ai-difficulty]')?.value||'standard';
+ if(!target||!topicId||!sectionId)return;
+ button.disabled=true;button.textContent='Generating…';
+ if(status)status.textContent='Requesting an adapted explanation…';
+ target.hidden=false;target.innerHTML='<div class="astra-ai-loading" role="status">Preparing a source-grounded supplementary explanation…</div>';
+ try{
+  if(!window.ASTRA_LEARNING_AI?.generate)throw new Error('The secure ASTRA AI service is not available in this build.');
+  const result=await window.ASTRA_LEARNING_AI.generate({topicId,sectionId,difficulty});
+  renderAiSupplement(el,result);
+  if(status)status.textContent='Generated · not teacher reviewed';
+  button.textContent='Regenerate AI supplement';
+ }catch(error){
+  target.innerHTML='<div class="astra-ai-error" role="alert"><b>The AI supplement could not be generated.</b><p>'+esc(error?.message||'The service is unavailable. Your curated lesson remains available.')+'</p></div>';
+  if(status)status.textContent='AI service unavailable';
+  button.textContent='Try AI supplement again';
+ }finally{
+  button.disabled=false;
+ }
+}
 root.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');
- if(b){const el=b.closest('.astra-visual-lesson');if(!el)return;if(b.dataset.a==='play'){play(el);return;}if(b.dataset.a==='view')setView(el,b.dataset.view);}
+ if(b){const el=b.closest('.astra-visual-lesson');if(!el)return;if(b.dataset.a==='play'){play(el);return;}if(b.dataset.a==='pause'){pause(el);return;}if(b.dataset.a==='resume'){resume(el);return;}if(b.dataset.a==='replay'){play(el,0);return;}if(b.dataset.a==='ai-generate'){generateAiSupplement(b,el);return;}if(b.dataset.a==='view')setView(el,b.dataset.view);}
 });
+root.addEventListener('change',e=>{if(e.target.matches('[data-a="speed"]')){const el=e.target.closest('.astra-visual-lesson');if(el)changeSpeed(el);}});
 root.addEventListener('toggle',e=>{
  const card=e.target.closest?.('.astra-lesson-card');
  if(!card)return;
