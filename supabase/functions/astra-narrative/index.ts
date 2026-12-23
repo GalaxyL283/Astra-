@@ -217,6 +217,12 @@ Deno.serve(async (request: Request) => {
       return jsonResponse({ error: "This reviewed lesson is currently mapped to Grades 9 and 10." }, 400, cors.headers);
     }
 
+    const apiKey = Deno.env.get("OPENAI_API_KEY");
+    const model = Deno.env.get("OPENAI_MODEL") || "gpt-6.3-astra";
+    if (!apiKey) {
+      return jsonResponse({ error: "The AI provider key has not been configured on the secure server." }, 503, cors.headers);
+    }
+
     const adminClient = createClient(supabaseUrl, secretKey, {
       auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
     });
@@ -230,12 +236,6 @@ Deno.serve(async (request: Request) => {
     }
     if (quotaAllowed !== true) {
       return jsonResponse({ error: "You have reached the ASTRA learning-assistant limit. Please try again later." }, 429, cors.headers);
-    }
-
-    const apiKey = Deno.env.get("OPENAI_API_KEY");
-    const model = Deno.env.get("OPENAI_MODEL") || "gpt-6.3-astra";
-    if (!apiKey) {
-      return jsonResponse({ error: "The AI provider key has not been configured on the secure server." }, 503, cors.headers);
     }
 
     const systemPrompt = [
