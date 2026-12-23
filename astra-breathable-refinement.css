@@ -943,3 +943,161 @@ body {
     width: 100%;
   }
 }
+
+/* 08 · Controlled AI supplements inside the beige Reference Library hierarchy */
+#app-shell:has(.reference-library-tabs) .page-content .astra-ai-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--astra-shell-line);
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-ai-actions label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--astra-beige-muted) !important;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-ai-actions select {
+  min-height: 38px;
+  padding: 7px 26px 7px 10px;
+  border: 1px solid var(--astra-card-line);
+  border-radius: 8px;
+  background: var(--astra-beige) !important;
+  color: var(--astra-ink) !important;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-ai-actions button {
+  min-height: 39px;
+  padding: 9px 14px;
+  border: 1px solid var(--astra-gold);
+  border-radius: 8px;
+  background: var(--astra-gold) !important;
+  color: var(--astra-ink) !important;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-ai-actions button:hover {
+  border-color: var(--astra-pink) !important;
+  box-shadow: 0 0 14px rgba(217,154,174,.20);
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-ai-actions button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-ai-actions [data-ai-status] {
+  flex-basis: 100%;
+  color: var(--astra-beige-muted) !important;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-ai-output {
+  margin-top: 20px;
+  padding: clamp(16px, 2.5vw, 26px);
+  border: 1px solid var(--astra-card-line);
+  border-radius: 12px;
+  background: var(--astra-beige-secondary) !important;
+  color: var(--astra-ink) !important;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-ai-supplement {
+  color: var(--astra-ink) !important;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-ai-supplement :where(h3,h4,b,strong,li,p,small) {
+  color: var(--astra-ink) !important;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-ai-supplement h3 {
+  margin: 8px 0 16px;
+  font: 700 clamp(22px, 2.4vw, 30px) "Space Grotesk", Manrope, sans-serif;
+  line-height: 1.25;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-ai-supplement h4 {
+  margin: 20px 0 8px;
+  font-size: 17px;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-ai-supplement p,
+#app-shell:has(.reference-library-tabs) .page-content .astra-ai-supplement li {
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-ai-supplement ol,
+#app-shell:has(.reference-library-tabs) .page-content .astra-ai-supplement ul {
+  display: grid;
+  gap: 9px;
+  padding-left: 24px;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-ai-status {
+  display: inline-flex;
+  padding: 6px 9px;
+  border: 1px solid rgba(123,96,49,.28);
+  border-radius: 6px;
+  background: rgba(210,177,111,.16);
+  color: #71582E !important;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .09em;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-ai-example,
+#app-shell:has(.reference-library-tabs) .page-content .astra-ai-misconception {
+  margin-top: 16px;
+  padding: 15px 17px;
+  border: 1px solid var(--astra-card-line);
+  border-radius: 9px;
+  background: var(--astra-beige) !important;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-ai-provenance {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--astra-card-line);
+  color: #53677A !important;
+  font-size: 12px;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-ai-loading,
+#app-shell:has(.reference-library-tabs) .page-content .astra-ai-error {
+  padding: 15px;
+  border: 1px solid var(--astra-card-line);
+  border-radius: 9px;
+  background: var(--astra-beige) !important;
+  color: var(--astra-ink) !important;
+  line-height: 1.6;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-ai-error {
+  border-color: rgba(217,154,174,.65);
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-ai-error :where(b,p) {
+  color: var(--astra-ink) !important;
+}
+
+@media (max-width: 760px) {
+  #app-shell:has(.reference-library-tabs) .page-content .astra-ai-actions {
+    align-items: stretch;
+  }
+  #app-shell:has(.reference-library-tabs) .page-content .astra-ai-actions label,
+  #app-shell:has(.reference-library-tabs) .page-content .astra-ai-actions button {
+    flex: 1 1 100%;
+  }
+  #app-shell:has(.reference-library-tabs) .page-content .astra-ai-actions select {
+    flex: 1;
+  }
+}
