@@ -23,10 +23,17 @@
   const prettyDate = value => { if(!value)return 'No due date'; const d=new Date(value+'T12:00:00'); return d.toLocaleDateString(undefined,{day:'numeric',month:'short'}); };
   async function renderTasks(){
     const list=$('#mk4-task-list'); if(!list)return;
+    const sync=$('#mk4-task-sync');
+    if(sync){sync.textContent='CHECKING STORAGE…';sync.dataset.state='checking';}
     list.innerHTML='<div class="mk4-empty" role="status">Loading your private task list…</div>';
     try {
       if(!window.ASTRA_MK4_TASKS?.list)throw new Error('The ASTRA task service is not available. Refresh the page and try again.');
       const rows=await window.ASTRA_MK4_TASKS.list();
+      const mode=window.ASTRA_MK4_TASKS.mode?.()||'cloud';
+      if(sync){
+        sync.dataset.state=mode==='demo'?'demo':'synced';
+        sync.textContent=mode==='demo'?'DEMO DATA · NOT CLOUD SYNCED':'SUPABASE · ACCOUNT SYNCED';
+      }
       taskCache=(Array.isArray(rows)?rows:[]).slice(0,100)
         .sort((a,b)=>Number(a.done)-Number(b.done)||(a.due||'9999').localeCompare(b.due||'9999'));
       const done=taskCache.filter(x=>x.done).length;
@@ -44,12 +51,20 @@
       list.innerHTML=taskRows+importPanel;
     } catch(err) {
       taskCache=[];
+      const missingTable=/42P01|does not exist|schema cache|astra_daily_tasks.*not found/i.test(String(err?.message||''));
+      if(sync){
+        sync.dataset.state=missingTable?'migration':'error';
+        sync.textContent=missingTable?'DATABASE MIGRATION REQUIRED':'SUPABASE CONNECTION ERROR';
+      }
       const count=$('#mk4-task-count');if(count)count.textContent='CLOUD LIST UNAVAILABLE';
       const bar=$('#mk4-task-progress span');if(bar)bar.style.width='0%';
       const openCount=$('#mk4-open-count');if(openCount)openCount.textContent='—';
       const dueCount=$('#mk4-due-count');if(dueCount)dueCount.textContent='—';
       const overdueCount=$('#mk4-overdue-count');if(overdueCount)overdueCount.textContent='—';
-      list.innerHTML='<div class="mk4-task-error" role="alert"><b>Tasks could not be loaded.</b><span>'+esc(err?.message||'Check your connection and the MK–IV task-table setup.')+'</span><small>Cloud task storage is not active until the administrator applies MK_IV_DAILY_TASKS_MIGRATION.sql.</small><button type="button" data-mk4-retry>Retry</button></div>';
+      const note=missingTable
+        ?'The astra_daily_tasks table is missing. An authorised administrator must apply MK_IV_DAILY_TASKS_MIGRATION.sql to the correct Supabase project.'
+        :'The task request failed. Check the Supabase session, table permissions, RLS policies and network connection.';
+      list.innerHTML='<div class="mk4-task-error" role="alert"><b>Tasks could not be loaded.</b><span>'+esc(err?.message||'Unknown Supabase error.')+'</span><small>'+esc(note)+'</small><button type="button" data-mk4-retry>Retry</button></div>';
     }
   }
   function ensureDashboard(){
@@ -57,7 +72,7 @@
     const hero=root.querySelector('.dashboard-hero');
     const board=document.createElement('section');
     board.id='mk4-daily-board'; board.className='mk4-daily-board';
-    board.innerHTML='<section class="mk4-task-card"><div class="mk4-card-head"><div><div class="mk4-kicker">PLAN WITH INTENTION</div><h3>Daily task list</h3><div class="mk4-task-count" id="mk4-task-count">YOUR PERSONAL TASK LIST</div></div><span class="mk4-task-count">ASTRA / TODAY</span></div><form class="mk4-task-form" id="mk4-task-form"><input id="mk4-task-title" maxlength="100" required placeholder="Add a task…" aria-label="Task name"><input id="mk4-task-due" type="date" aria-label="Due date"><select id="mk4-task-priority" aria-label="Task priority"><option value="normal">Normal</option><option value="high">High priority</option><option value="low">Low priority</option></select><button class="mk4-task-add" type="submit">＋ Add</button></form><div class="mk4-task-progress"><span></span></div><div class="mk4-task-list" id="mk4-task-list"></div></section><aside class="mk4-plan-card"><div class="mk4-kicker">A CLEARER DAY</div><h3>Your daily pulse</h3><div class="mk4-plan-stat"><span>Open tasks</span><strong id="mk4-open-count">0</strong></div><div class="mk4-plan-stat"><span>Due today</span><strong id="mk4-due-count">0</strong></div><div class="mk4-plan-stat"><span>Overdue</span><strong id="mk4-overdue-count">0</strong></div><div class="mk4-plan-note">A gentle reminder: choose a few meaningful priorities, make steady progress and leave room to rest.</div></aside>';
+    board.innerHTML='<section class="mk4-task-card"><div class="mk4-card-head"><div><div class="mk4-kicker">PLAN WITH INTENTION</div><h3>Daily task list</h3><div class="mk4-task-count" id="mk4-task-count">YOUR PERSONAL TASK LIST</div><div class="mk4-sync-label" id="mk4-task-sync" data-state="checking">CHECKING STORAGE…</div></div><span class="mk4-task-count">ASTRA / TODAY</span></div><form class="mk4-task-form" id="mk4-task-form"><input id="mk4-task-title" maxlength="100" required placeholder="Add a task…" aria-label="Task name"><input id="mk4-task-due" type="date" aria-label="Due date"><select id="mk4-task-priority" aria-label="Task priority"><option value="normal">Normal</option><option value="high">High priority</option><option value="low">Low priority</option></select><button class="mk4-task-add" type="submit">＋ Add</button></form><div class="mk4-task-progress"><span></span></div><div class="mk4-task-list" id="mk4-task-list"></div></section><aside class="mk4-plan-card"><div class="mk4-kicker">A CLEARER DAY</div><h3>Your daily pulse</h3><div class="mk4-plan-stat"><span>Open tasks</span><strong id="mk4-open-count">0</strong></div><div class="mk4-plan-stat"><span>Due today</span><strong id="mk4-due-count">0</strong></div><div class="mk4-plan-stat"><span>Overdue</span><strong id="mk4-overdue-count">0</strong></div><div class="mk4-plan-note">A gentle reminder: choose a few meaningful priorities, make steady progress and leave room to rest.</div></aside>';
     hero.insertAdjacentElement('afterend',board); renderTasks();
   }
   function showToast(message){
