@@ -1101,3 +1101,206 @@ body {
     flex: 1;
   }
 }
+
+/* MK–IV contrast correction: every text surface inherits a deliberate contrast pair.
+   Workspace = beige text on navy. Reference Library cards = navy text on beige. */
+#app-shell:not(#astra-contrast-a):not(#astra-contrast-b) :is(
+  h1,h2,h3,h4,h5,h6,p,span,b,strong,small,label,legend,li,td,th,a,
+  summary,button,input,textarea,select,option,figcaption,blockquote,output
+) {
+  color: var(--astra-beige) !important;
+}
+
+#app-shell:not(#astra-contrast-a):not(#astra-contrast-b) :is(
+  .sidebar,.topbar,.global-quick-launch,.floating-quick-tools,.app-footer,
+  .nav-group,.nav-submenu,.top-actions,.breadcrumb,.workspace-label
+) :is(h1,h2,h3,h4,h5,h6,p,span,b,strong,small,label,a,button,summary) {
+  color: var(--astra-beige) !important;
+}
+
+/* Make every ordinary workspace surface navy in either saved theme mode. */
+#app-shell:not(#astra-contrast-a):not(#astra-contrast-b):not(:has(.reference-library-tabs)) :is(
+  .card,.card.dark,.card.transparent,.panel,.widget,.tile,.stat-card,
+  .dashboard-widget,.dashboard-hero,.dashboard-identity-hero,.student-id-card,
+  .time-section,.calculator-main-card,.mk4-task-card,.mk4-plan-card,
+  .settings-layout>.card,.dashboard-stats>.card
+) {
+  background: var(--astra-surface) !important;
+  border-color: var(--astra-shell-line) !important;
+  color: var(--astra-beige) !important;
+}
+
+#app-shell:not(#astra-contrast-a):not(#astra-contrast-b):not(:has(.reference-library-tabs)) :is(
+  .card,.card.dark,.card.transparent,.panel,.widget,.tile,.stat-card,
+  .dashboard-widget,.dashboard-hero,.dashboard-identity-hero,.student-id-card,
+  .time-section,.calculator-main-card,.mk4-task-card,.mk4-plan-card
+) * {
+  color: var(--astra-beige) !important;
+}
+
+/* Reference Library beige cards and their entire nested content tree. */
+#app-shell:not(#astra-contrast-a):not(#astra-contrast-b):has(.reference-library-tabs) .page-content :is(
+  .card,.formula-card,.vault-guide-card,.vault-guide-content,
+  .astra-visual-card,.astra-visual-compare,.astra-visual-note,
+  .astra-narrative-intro,.astra-narrative-example,.astra-narrative-misconception,
+  .astra-narrative-practice,.astra-narrative-transcript,
+  .geometry-hero,.geometry-overview-card,.geometry-poster-block,
+  .geometry-poster-card,.geometry-category-widget,.geometry-shape-tile,
+  .geometry-open-calculator,.geometry-calculator-intro,
+  .geometry-calculator-panel,.geometry-input-panel,.geometry-model-panel,
+  .geometry-results-panel,.geometry-result-card,.geometry-model-dialog,
+  .geometry-model-art,.geometry-model-formulas,.geometry-model-detail,
+  .cell-explorer-viewer-card,.cell-explorer-index-card,
+  .biology-exact-cycle-poster,.biology-cycle-card,.simple-machine-lab,
+  .simple-machine-feature-panel,.vault-featured-machine,
+  .quadratic-review-block,.quadratic-review-head
+) {
+  background: var(--astra-beige) !important;
+  border-color: var(--astra-card-line) !important;
+  color: var(--astra-ink) !important;
+}
+
+#app-shell:not(#astra-contrast-a):not(#astra-contrast-b):has(.reference-library-tabs) .page-content :is(
+  .card,.formula-card,.vault-guide-card,.vault-guide-content,
+  .astra-visual-card,.astra-visual-compare,.astra-visual-note,
+  .astra-narrative-intro,.astra-narrative-example,.astra-narrative-misconception,
+  .astra-narrative-practice,.astra-narrative-transcript,
+  .geometry-hero,.geometry-overview-card,.geometry-poster-block,
+  .geometry-poster-card,.geometry-category-widget,.geometry-shape-tile,
+  .geometry-open-calculator,.geometry-calculator-intro,
+  .geometry-calculator-panel,.geometry-input-panel,.geometry-model-panel,
+  .geometry-results-panel,.geometry-result-card,.geometry-model-dialog,
+  .geometry-model-art,.geometry-model-formulas,.geometry-model-detail,
+  .cell-explorer-viewer-card,.cell-explorer-index-card,
+  .biology-exact-cycle-poster,.biology-cycle-card,.simple-machine-lab,
+  .simple-machine-feature-panel,.vault-featured-machine,
+  .quadratic-review-block,.quadratic-review-head
+) * {
+  color: var(--astra-ink) !important;
+}
+
+/* The open Reference Library framing and the gaps between cards stay navy. */
+#app-shell:not(#astra-contrast-a):not(#astra-contrast-b):has(.reference-library-tabs) .page-content :is(
+  .formula-subject-section,.vault-content-block,.formula-geometry-host,
+  .formula-vault-layout,#formula-list,.vault-guides-heading,
+  .vault-subgroup-title,.vault-grade-filter
+) {
+  background: transparent !important;
+  color: var(--astra-beige) !important;
+}
+
+#app-shell:not(#astra-contrast-a):not(#astra-contrast-b):has(.reference-library-tabs) .page-content :is(
+  .formula-subject-section,.vault-content-block,.formula-geometry-host,
+  .formula-vault-layout,#formula-list,.vault-guides-heading,
+  .vault-subgroup-title,.vault-grade-filter
+) :is(h1,h2,h3,h4,h5,h6,p,span,b,strong,small,label,a,summary) {
+  color: var(--astra-beige) !important;
+}
+
+#app-shell:not(#astra-contrast-a):not(#astra-contrast-b):has(.reference-library-tabs) .page-content :is(
+  .formula-card,.vault-guide-card,.vault-subject-intro,.vault-intro,
+  .formula-add-card,.geometry-vault-search,.geometry-page,
+  .geometry-poster-block,.geometry-poster-card,.geometry-category-widget,
+  .geometry-shape-tile,.geometry-open-calculator,.geometry-calculator-panel,
+  .geometry-input-panel,.geometry-model-panel,.geometry-results-panel,
+  .biology-exact-cycle-poster,.biology-cycle-card
+) :is(input,textarea,select,option) {
+  background: #F8F2E7 !important;
+  border-color: var(--astra-card-line) !important;
+  color: var(--astra-ink) !important;
+}
+
+#app-shell:not(#astra-contrast-a):not(#astra-contrast-b):has(.reference-library-tabs) .page-content :is(
+  .formula-card,.vault-guide-card,.vault-subject-intro,.vault-intro,
+  .formula-add-card,.geometry-vault-search,.geometry-page,
+  .geometry-poster-block,.geometry-poster-card,.geometry-category-widget,
+  .geometry-shape-tile,.geometry-open-calculator,.geometry-calculator-panel,
+  .geometry-input-panel,.geometry-model-panel,.geometry-results-panel,
+  .biology-exact-cycle-poster,.biology-cycle-card
+) :is(input,textarea)::placeholder {
+  color: #53677A !important;
+}
+
+#app-shell:not(#astra-contrast-a):not(#astra-contrast-b):has(.reference-library-tabs) .page-content :is(
+  .formula-card,.vault-guide-card,.geometry-poster-card,
+  .geometry-category-widget,.geometry-shape-tile,.geometry-model-dialog
+) svg text {
+  fill: var(--astra-ink) !important;
+}
+
+/* Three-card desktop rhythm across all five Reference Library subjects.
+   Smaller screens step down deliberately to protect readability. */
+@media (min-width: 1000px) {
+  #app-shell:has(.reference-library-tabs) .page-content :is(
+    .formula-card-grid,.vault-guide-grid,.geometry-poster-grid,
+    .geometry-category-grid,.geometry-shape-grid,.biology-cycle-grid
+  ) {
+    display: grid !important;
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+    align-items: stretch !important;
+    gap: 16px !important;
+  }
+}
+
+@media (min-width: 620px) and (max-width: 999px) {
+  #app-shell:has(.reference-library-tabs) .page-content :is(
+    .formula-card-grid,.vault-guide-grid,.geometry-poster-grid,
+    .geometry-category-grid,.geometry-shape-grid,.biology-cycle-grid
+  ) {
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+  }
+}
+
+@media (max-width: 619px) {
+  #app-shell:has(.reference-library-tabs) .page-content :is(
+    .formula-card-grid,.vault-guide-grid,.geometry-poster-grid,
+    .geometry-category-grid,.geometry-shape-grid,.biology-cycle-grid
+  ) {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 12px !important;
+  }
+}
+
+/* Keep formula cards balanced when titles, equations or descriptions wrap. */
+#app-shell:has(.reference-library-tabs) .page-content .formula-card {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  gap: 14px !important;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .formula-card-main {
+  min-width: 0 !important;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .formula-card-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-top: auto !important;
+}
+
+/* Remove the now-unused narration player styling from this learning interface. */
+#app-shell:has(.reference-library-tabs) .page-content .astra-visual-controls {
+  display: flex !important;
+  align-items: flex-start !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-visual-controls .astra-view-switch {
+  display: inline-flex !important;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-narration-buttons,
+#app-shell:has(.reference-library-tabs) .page-content .astra-narration-speed,
+#app-shell:has(.reference-library-tabs) .page-content .astra-playback-status {
+  display: none !important;
+}
