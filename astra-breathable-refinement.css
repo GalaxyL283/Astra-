@@ -604,3 +604,149 @@ body {
   color: var(--astra-ink) !important;
   border-color: var(--astra-card-line) !important;
 }
+
+/* 06 · Structured narration / transcript presentation */
+#app-shell:has(.reference-library-tabs) .page-content .astra-narrative-intro,
+#app-shell:has(.reference-library-tabs) .page-content .astra-narrative-example,
+#app-shell:has(.reference-library-tabs) .page-content .astra-narrative-misconception,
+#app-shell:has(.reference-library-tabs) .page-content .astra-narrative-practice,
+#app-shell:has(.reference-library-tabs) .page-content .astra-narrative-transcript {
+  margin: 18px 0;
+  padding: 18px 20px;
+  border: 1px solid var(--astra-card-line);
+  border-radius: 12px;
+  background: var(--astra-beige-secondary) !important;
+  color: var(--astra-ink) !important;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-narrative-intro > p,
+#app-shell:has(.reference-library-tabs) .page-content .astra-narrative-example > p,
+#app-shell:has(.reference-library-tabs) .page-content .astra-narrative-misconception > p {
+  color: var(--astra-ink) !important;
+  font-size: 17px;
+  line-height: 1.8;
+  margin: 10px 0 0;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-narrative-kicker {
+  display: inline-block;
+  color: #7B6031 !important;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content :where(
+  .astra-narrative-example h4, .astra-narrative-misconception h4,
+  .astra-narrative-practice h4
+) {
+  margin: 0 0 8px;
+  color: var(--astra-ink) !important;
+  font-size: 18px;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-narrative-wrong {
+  border-left: 3px solid var(--astra-pink);
+  padding-left: 12px;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-narrative-practice ol,
+#app-shell:has(.reference-library-tabs) .page-content .astra-narrative-stage-list {
+  display: grid;
+  gap: 12px;
+  padding-left: 24px;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-narrative-transcript > summary {
+  cursor: pointer;
+  color: var(--astra-ink) !important;
+  font-weight: 750;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-narrative-stage {
+  padding: 12px 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: var(--astra-ink) !important;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-narrative-stage > b {
+  color: var(--astra-ink) !important;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-narrative-stage > p {
+  margin: 6px 0 0;
+  color: var(--astra-ink) !important;
+  line-height: 1.75;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-narrative-stage.is-current {
+  background: rgba(217, 154, 174, .20);
+  border-color: var(--astra-pink);
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-narrative-stage.is-done {
+  border-left: 3px solid var(--astra-gold);
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-narration-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-narration-buttons button {
+  min-height: 40px;
+  padding: 9px 13px;
+  border: 1px solid var(--astra-card-line);
+  border-radius: 9px;
+  background: var(--astra-beige-secondary) !important;
+  color: var(--astra-ink) !important;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-narration-buttons button:disabled {
+  cursor: not-allowed;
+  opacity: .48;
+  box-shadow: none !important;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-narration-speed {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--astra-beige) !important;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-narration-speed select {
+  min-height: 38px;
+  padding: 6px 28px 6px 10px;
+  border: 1px solid var(--astra-card-line);
+  border-radius: 8px;
+  background: var(--astra-beige) !important;
+  color: var(--astra-ink) !important;
+}
+
+#app-shell:has(.reference-library-tabs) .page-content .astra-playback-status {
+  color: var(--astra-beige-muted) !important;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  #app-shell:has(.reference-library-tabs) .page-content .astra-narrative-intro,
+  #app-shell:has(.reference-library-tabs) .page-content .astra-narrative-example,
+  #app-shell:has(.reference-library-tabs) .page-content .astra-narrative-misconception,
+  #app-shell:has(.reference-library-tabs) .page-content .astra-narrative-practice,
+  #app-shell:has(.reference-library-tabs) .page-content .astra-narrative-transcript {
+    padding: 14px;
+  }
+
+  #app-shell:has(.reference-library-tabs) .page-content .astra-playback-status {
+    flex-basis: 100%;
+  }
+}
