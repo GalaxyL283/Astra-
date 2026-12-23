@@ -750,3 +750,22 @@ body {
     flex-basis: 100%;
   }
 }
+
+/* Geometry atlas and cycle panels are learning cards, not page backgrounds. */
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .geometry-poster-block,
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .geometry-open-calculator,
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .geometry-shape-card,
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .biology-cycle-card,
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .cell-explorer-workspace {
+  background: var(--astra-beige) !important;
+  border-color: var(--astra-card-line) !important;
+  color: var(--astra-ink) !important;
+}
+
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .geometry-poster-block :is(h1,h2,h3,h4,h5,h6,b,strong,label,small,span,p,li,td,th,a,summary,button),
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .geometry-open-calculator :is(h1,h2,h3,h4,h5,h6,b,strong,label,small,span,p,li,td,th,a,summary,button),
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .geometry-shape-card :is(h1,h2,h3,h4,h5,h6,b,strong,label,small,span,p,li,td,th,a,summary,button),
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .biology-cycle-card :is(h1,h2,h3,h4,h5,h6,b,strong,label,small,span,p,li,td,th,a,summary,button),
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .cell-explorer-workspace :is(h1,h2,h3,h4,h5,h6,b,strong,label,small,span,p,li,td,th,a,summary,button) {
+  color: var(--astra-ink) !important;
+}
