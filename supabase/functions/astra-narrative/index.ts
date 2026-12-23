@@ -172,9 +172,14 @@ Deno.serve(async (request: Request) => {
       return jsonResponse({ error: "Your ASTRA session is invalid or has expired. Sign in again." }, 401, cors.headers);
     }
 
+    const rawBody = await request.text();
+    if (rawBody.length > 4096) {
+      return jsonResponse({ error: "The request is too large." }, 413, cors.headers);
+    }
+
     let body: any;
     try {
-      body = await request.json();
+      body = JSON.parse(rawBody);
     } catch {
       return jsonResponse({ error: "The request body must be valid JSON." }, 400, cors.headers);
     }
