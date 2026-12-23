@@ -494,3 +494,113 @@ body {
     transition-duration: .01ms !important;
   }
 }
+
+/* 05 · Explicitly supersede the legacy light/dark card palette.
+   The workspace identity is fixed: ordinary cards stay navy in either preference.
+   Reference Library cards are handled separately below. */
+#app-shell[data-theme="light"] .card,
+#app-shell[data-theme="light"] .card.dark,
+#app-shell[data-theme="light"] .card.transparent,
+#app-shell[data-theme="dark"] .card,
+#app-shell[data-theme="dark"] .card.dark,
+#app-shell[data-theme="dark"] .card.transparent,
+#app-shell[data-theme="light"] .page-content .card,
+#app-shell[data-theme="dark"] .page-content .card,
+#app-shell .card,
+#app-shell .card.dark,
+#app-shell .card.transparent {
+  background: var(--astra-surface) !important;
+  border: 1px solid var(--astra-shell-line) !important;
+  color: var(--astra-beige) !important;
+}
+
+#app-shell[data-theme="light"] .card :is(h1,h2,h3,h4,h5,h6,b,strong,label,small,span,p,li,td,th,a,summary,button),
+#app-shell[data-theme="light"] .page-content .card :is(h1,h2,h3,h4,h5,h6,b,strong,label,small,span,p,li,td,th,a,summary,button),
+#app-shell[data-theme="dark"] .card :is(h1,h2,h3,h4,h5,h6,b,strong,label,small,span,p,li,td,th,a,summary,button),
+#app-shell[data-theme="dark"] .page-content .card :is(h1,h2,h3,h4,h5,h6,b,strong,label,small,span,p,li,td,th,a,summary,button) {
+  color: var(--astra-beige) !important;
+}
+
+#app-shell[data-theme="light"] .card .muted,
+#app-shell[data-theme="light"] .card .muted-text,
+#app-shell[data-theme="light"] .card p.muted,
+#app-shell[data-theme="dark"] .card .muted,
+#app-shell[data-theme="dark"] .card .muted-text,
+#app-shell[data-theme="dark"] .card p.muted {
+  color: var(--astra-beige-muted) !important;
+}
+
+#app-shell[data-theme="light"] :is(.card input:not([type=checkbox]):not([type=radio]):not([type=range]),.card select,.card textarea,.control,.search-input),
+#app-shell[data-theme="dark"] :is(.card input:not([type=checkbox]):not([type=radio]):not([type=range]),.card select,.card textarea,.control,.search-input) {
+  background: var(--astra-surface-raised) !important;
+  color: var(--astra-beige) !important;
+  border: 1px solid rgba(241,232,216,.20) !important;
+}
+
+#app-shell[data-theme="light"] .btn-primary,
+#app-shell[data-theme="dark"] .btn-primary,
+#app-shell .btn-primary {
+  background: var(--astra-gold) !important;
+  color: var(--astra-ink) !important;
+  border-color: var(--astra-gold) !important;
+}
+
+#app-shell[data-theme="light"] .btn-secondary,
+#app-shell[data-theme="light"] .btn-quiet,
+#app-shell[data-theme="dark"] .btn-secondary,
+#app-shell[data-theme="dark"] .btn-quiet,
+#app-shell .btn-secondary,
+#app-shell .btn-quiet {
+  background: var(--astra-surface-raised) !important;
+  color: var(--astra-beige) !important;
+  border-color: var(--astra-shell-line) !important;
+}
+
+/* Reference cards win over both legacy theme selectors. */
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .card,
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .card.dark,
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .formula-card,
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .vault-guide-card,
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .astra-visual-card,
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .astra-visual-compare,
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .astra-visual-note,
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .geometry-hero,
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .geometry-overview-card,
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .geometry-poster-card,
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .geometry-category-widget,
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .geometry-shape-tile,
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .geometry-calculator-panel,
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .geometry-input-panel,
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .geometry-model-panel,
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .geometry-results-panel,
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .geometry-result-card,
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .cell-explorer-viewer-card,
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .cell-explorer-index-card,
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .biology-exact-cycle-poster {
+  background: var(--astra-beige) !important;
+  border-color: var(--astra-card-line) !important;
+  color: var(--astra-ink) !important;
+}
+
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .card :is(h1,h2,h3,h4,h5,h6,b,strong,label,small,span,p,li,td,th,a,summary,button),
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .formula-card :is(h1,h2,h3,h4,h5,h6,b,strong,label,small,span,p,li,td,th,a,summary,button),
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .vault-guide-card :is(h1,h2,h3,h4,h5,h6,b,strong,label,small,span,p,li,td,th,a,summary,button),
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .astra-visual-card :is(h1,h2,h3,h4,h5,h6,b,strong,label,small,span,p,li,td,th,a,summary,button),
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .geometry-poster-card :is(h1,h2,h3,h4,h5,h6,b,strong,label,small,span,p,li,td,th,a,summary,button),
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .geometry-category-widget :is(h1,h2,h3,h4,h5,h6,b,strong,label,small,span,p,li,td,th,a,summary,button),
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .geometry-calculator-panel :is(h1,h2,h3,h4,h5,h6,b,strong,label,small,span,p,li,td,th,a,summary,button),
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .geometry-input-panel :is(h1,h2,h3,h4,h5,h6,b,strong,label,small,span,p,li,td,th,a,summary,button),
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .geometry-model-panel :is(h1,h2,h3,h4,h5,h6,b,strong,label,small,span,p,li,td,th,a,summary,button),
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .geometry-results-panel :is(h1,h2,h3,h4,h5,h6,b,strong,label,small,span,p,li,td,th,a,summary,button),
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .cell-explorer-viewer-card :is(h1,h2,h3,h4,h5,h6,b,strong,label,small,span,p,li,td,th,a,summary,button),
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .cell-explorer-index-card :is(h1,h2,h3,h4,h5,h6,b,strong,label,small,span,p,li,td,th,a,summary,button) {
+  color: var(--astra-ink) !important;
+}
+
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .card :is(input,textarea,select,option),
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .formula-card :is(input,textarea,select,option),
+#app-shell[data-theme] .page-content:has(.reference-library-tabs) .vault-guide-card :is(input,textarea,select,option) {
+  background: #F8F2E7 !important;
+  color: var(--astra-ink) !important;
+  border-color: var(--astra-card-line) !important;
+}
