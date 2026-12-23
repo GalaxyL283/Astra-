@@ -1366,3 +1366,21 @@ body {
 #app-shell:not(#astra-contrast-a):not(#astra-contrast-b):has(.reference-library-tabs) .page-content .geometry-reference-note * {
   color: var(--astra-ink) !important;
 }
+
+/* Expanded topic sections are part of the same three-column learning rhythm. */
+@media (min-width: 1000px) {
+  #app-shell:has(.reference-library-tabs) .page-content .astra-visual-lessons {
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+    align-items: start !important;
+  }
+}
+@media (min-width: 620px) and (max-width: 999px) {
+  #app-shell:has(.reference-library-tabs) .page-content .astra-visual-lessons {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  }
+}
+@media (max-width: 619px) {
+  #app-shell:has(.reference-library-tabs) .page-content .astra-visual-lessons {
+    grid-template-columns: minmax(0,1fr) !important;
+  }
+}
