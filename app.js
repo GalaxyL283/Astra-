@@ -324,6 +324,7 @@
   // Narrow data bridge for the MK–IV task widget. It exposes task operations only,
   // never the Supabase client, session tokens, profile data or authentication methods.
   window.ASTRA_MK4_TASKS = Object.freeze({
+    mode(){return isDemo?'demo':(sb?'cloud':'offline');},
     async list(){
       if(isDemo)return tableLocal('astra_daily_tasks').slice(0,100).map(row=>({
         id:row.id,title:row.title,due:row.due_date||'',priority:row.priority||'normal',
