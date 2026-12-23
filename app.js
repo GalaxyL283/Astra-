@@ -400,6 +400,29 @@
       return clean.length;
     }
   });
+  // Authenticated, narrowly scoped gateway to the ASTRA narrative Edge Function.
+  // Provider credentials and service-role access never enter the browser.
+  window.ASTRA_LEARNING_AI = Object.freeze({
+    async generate({topicId, sectionId, difficulty = 'standard', grade} = {}) {
+      if(!sb || !session?.user)throw new Error('Sign in to ASTRA before generating a lesson supplement.');
+      const {data,error}=await sb.functions.invoke('astra-narrative',{
+        body:{topicId,sectionId,difficulty,grade}
+      });
+      if(error){
+        let message=error.message||'The ASTRA AI learning service is unavailable.';
+        try{
+          const context=error.context;
+          if(context && typeof context.clone==='function'){
+            const payload=await context.clone().json();
+            if(payload?.error)message=payload.error;
+          }
+        }catch{}
+        throw new Error(message);
+      }
+      if(!data?.narrative || !data?.metadata)throw new Error(data?.error||'The AI service returned an incomplete lesson.');
+      return data;
+    }
+  });
   function roomKey(){return isStaff()?(selectedGroupRoom||profile?.class_name||'general'):(profile?.class_name||'general');}
   function canDirectMessage(person){if(!person||person.id===currentId())return false;if(isStaff())return true;return person.role==='teacher'||person.role==='admin'||(person.role==='student'&&String(person.class_name||'').toLowerCase()===String(profile?.class_name||'').toLowerCase());}
   function roomMembers(people,room){return room==='staff'?people.filter(p=>['teacher','admin'].includes(p.role)):people.filter(p=>p.class_name===room||['teacher','admin'].includes(p.role));}
