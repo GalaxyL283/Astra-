@@ -137,122 +137,32 @@ function lesson(g,s,i){
  const k=kind(g,s),st=stages(g,s),n=narrativeFor(g,s),data=esc(JSON.stringify({steps:st})),intro=(n?.opening||s.body||s.points?.[0]||s.example||g.subtitle||g.title).slice(0,190);
  const aiTopic=narrativeTopicId(g),aiSection=narrativeSectionIds[s.heading];
  const aiControls=aiTopic&&aiSection
-  ?'<div class="astra-ai-actions"><label>AI depth <select data-ai-difficulty aria-label="AI explanation depth"><option value="foundation">Foundation</option><option value="standard" selected>Standard</option><option value="advanced">Advanced</option></select></label><button type="button" data-a="ai-generate">Generate AI supplement</button><span data-ai-status role="status" aria-live="polite">Optional · unreviewed supplement</span></div>'
+  ?'<div class="astra-ai-actions"><label>AI depth <select data-ai-difficulty aria-label="AI explanation depth"><option value="foundation">Foundation</option><option value="standard" selected>Standard</option><option value="advanced">Advanced</option></select></label><button type="button" data-a="ai-generate">Generate AI supplement</button><span data-ai-status role="status" aria-live="polite">Optional · written supplement</span></div>'
   :'';
  return '<section class="astra-visual-lesson" data-astra-title="'+esc(g.title)+'" data-astra-heading="'+esc(s.heading)+'" data-astra-kind="'+k+'" data-astra-steps="'+data+'" data-ai-topic="'+esc(aiTopic||'')+'" data-ai-section="'+esc(aiSection||'')+'">'+
  '<details class="astra-lesson-card" '+(i===0?'open':'')+'>'+
  '<summary class="astra-lesson-summary"><span class="astra-lesson-title"><b>'+esc(s.heading)+'</b><small>'+esc(intro)+'</small></span><span class="astra-lesson-chevron" aria-hidden="true">+</span></summary>'+
- '<article class="astra-visual-card"><div class="astra-visual-canvas" data-canvas>'+scene(g,s,st,'2d',k)+'<div class="astra-visual-caption" data-caption>Press Play to follow the explanation, stage by stage.</div></div><div class="astra-visual-copy">'+written(s,g)+'</div><div class="astra-ai-output" data-ai-output hidden></div></article>'+
- '</details><aside class="astra-visual-controls" aria-label="Narration and diagram controls"><div class="astra-narration-buttons"><button class="astra-play" data-a="play">▶ <b>Play narration</b></button><button data-a="pause" disabled>Pause</button><button data-a="resume" disabled>Resume</button><button data-a="replay">↻ Replay</button><label class="astra-narration-speed">Speed <select data-a="speed" aria-label="Narration speed"><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.1">1.1×</option><option value="1.2">1.2×</option><option value="1.35">1.35×</option></select></label><span class="astra-playback-status" data-playback-status role="status" aria-live="polite">On-device voice</span></div><div class="astra-view-switch" role="group" aria-label="Diagram view"><button class="selected" data-a="view" data-view="2d" aria-pressed="true">2D</button><button data-a="view" data-view="3d" aria-pressed="false">3D view</button></div>'+aiControls+'</aside></section>';
+ '<article class="astra-visual-card"><div class="astra-visual-canvas" data-canvas>'+scene(g,s,st,'2d',k)+'<div class="astra-visual-caption" data-caption>Explore the labelled diagram as you read the explanation.</div></div><div class="astra-visual-copy">'+written(s,g)+'</div><div class="astra-ai-output" data-ai-output hidden></div></article>'+
+ '</details><aside class="astra-visual-controls" aria-label="Diagram and written AI controls"><div class="astra-view-switch" role="group" aria-label="Diagram view"><button class="selected" data-a="view" data-view="2d" aria-pressed="true">2D</button><button data-a="view" data-view="3d" aria-pressed="false">3D view</button></div>'+aiControls+'</aside></section>';
 }
 function comparison(c){if(!c?.headers?.length)return '';return '<section class="astra-visual-compare"><h3>Compare the ideas</h3><div class="astra-visual-table"><table><thead><tr>'+c.headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+c.rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></section>';}
 function enhance(d){if(d.dataset.visualStudio==='1')return;const g=getGuide(d),host=d.querySelector('.vault-guide-content');if(!g||!host)return;host.innerHTML='<div class="astra-visual-lessons">'+(g.sections||[]).map((s,i)=>lesson(g,s,i)).join('')+'</div>'+comparison(g.compare)+(g.note?'<p class="astra-visual-note">'+esc(g.note)+'</p>':'');d.dataset.visualStudio='1';}
 function machineFallback(){return{subject:'Physics',title:'Simple machines',subtitle:'How machines change force and distance',sections:[{heading:'Lever, pulley and inclined plane',body:'Simple machines make tasks easier by changing the size or direction of a force. Their geometry determines ideal mechanical advantage.',points:['A lever rotates around a fulcrum.','A pulley can change the direction of an applied force.','An inclined plane spreads work over a longer distance.','The wheel and axle, wedge and screw are other simple machines.']}]};}
 function enhanceMachine(n){if(n.dataset.visualStudio==='1')return;const g=guides().find(x=>x.diagram==='simple-machines')||machineFallback(),s=g.sections?.[0]||machineFallback().sections[0];n.innerHTML=lesson(g,s,0);n.dataset.visualStudio='1';n.classList.add('astra-machine-visual');}
-const running=new WeakMap();
 function read(el){try{return JSON.parse(el.dataset.astraSteps||'{}').steps||[]}catch{return [];}}
-function highlight(el,i,st){
- el.querySelectorAll('.astra-scene-node[data-step],.astra-scene-link[data-step]').forEach(n=>{const j=Number(n.dataset.step);n.classList.toggle('is-current',j===i);n.classList.toggle('is-done',j<i);});
- el.querySelectorAll('.astra-narrative-stage[data-step]').forEach(n=>{const j=Number(n.dataset.step);n.classList.toggle('is-current',j===i);n.classList.toggle('is-done',j<i);if(j===i)n.setAttribute('aria-current','step');else n.removeAttribute('aria-current');});
- const c=el.querySelector('[data-caption]');if(c)c.textContent=st[i]?.say||st[i]?.label||'';
-}
-function preferredNarrationVoice(){
- if(!('speechSynthesis'in window))return null;
- const voices=window.speechSynthesis.getVoices()||[];
- const english=voices.filter(v=>/^en([_-]|$)/i.test(v.lang||''));
- const pool=english.length?english:voices;
- if(!pool.length)return null;
- const feminine=/(female|woman|heera|zira|aria|jenny|samantha|ava|hazel|sonia|neerja|priya|serena|karen|tessa|susan|emma|olivia|natasha|monica|raveena|veena)/i;
- const indianEnglish=/^en[-_]in$/i;
- const score=v=>{
-  let n=0;
-  if(feminine.test(v.name||''))n+=100;
-  if(indianEnglish.test(v.lang||''))n+=18;
-  else if(/^en[-_]gb$/i.test(v.lang||''))n+=11;
-  else if(/^en[-_]us$/i.test(v.lang||''))n+=8;
-  if(/male|david|mark|daniel|james/i.test(v.name||''))n-=45;
-  if(v.default)n+=2;
-  return n;
- };
- return [...pool].sort((a,b)=>score(b)-score(a))[0]||null;
-}
-function narrationText(value){
- return String(value??'')
-  .replace(/H₂O/g,'water')
-  .replace(/CO₂/g,'carbon dioxide')
-  .replace(/O₂/g,'oxygen')
-  .replace(/N₂/g,'nitrogen')
-  .replace(/H₂/g,'hydrogen')
-  .replace(/ATP/g,'A T P')
-  .replace(/DNA/g,'D N A')
-  .replace(/RNA/g,'R N A')
-  .replace(/\s*&\s*/g,' and ')
-  .replace(/\s+\/\s+/g,' or ')
-  .replace(/\s*→\s*/g,' leads to ')
-  .replace(/\s+/g,' ').trim();
-}
-function makeNarration(text,rate=1){
- const u=new SpeechSynthesisUtterance(narrationText(text));
- const voice=preferredNarrationVoice();
- if(voice)u.voice=voice;
- u.lang=voice?.lang||'en-IN';
- u.rate=Math.max(.75,Math.min(1.5,Number(rate)||1));
- u.pitch=1.05;
- u.volume=1;
- return u;
-}
-function updatePlaybackUi(el,status='ready'){
- const playButton=el?.querySelector('[data-a="play"]'),pauseButton=el?.querySelector('[data-a="pause"]'),resumeButton=el?.querySelector('[data-a="resume"]'),statusNode=el?.querySelector('[data-playback-status]');
- if(playButton)playButton.innerHTML=status==='playing'?'◌ <b>Playing narration…</b>':status==='complete'?'↻ <b>Play again</b>':'▶ <b>Play narration</b>';
- if(pauseButton)pauseButton.disabled=status!=='playing';
- if(resumeButton)resumeButton.disabled=status!=='paused';
- if(statusNode)statusNode.textContent=({ready:'On-device voice',playing:'Narration playing · device voice',paused:'Narration paused',complete:'Narration complete · device voice',unavailable:'Voice playback unavailable · transcript available'})[status]||'On-device voice';
-}
-function stop(el){
- const a=running.get(el);if(a?.timer)clearTimeout(a.timer);if(window.speechSynthesis)window.speechSynthesis.cancel();running.delete(el);updatePlaybackUi(el,'ready');
-}
-function play(el,startAt=0){
- stop(el);const st=read(el);if(!st.length)return;
- if(!('speechSynthesis'in window)||typeof SpeechSynthesisUtterance==='undefined'){
-  updatePlaybackUi(el,'unavailable');const c=el.querySelector('[data-caption]');if(c)c.textContent='Voice playback is not available in this browser. The full written transcript is available below.';return;
- }
- const rate=Number(el.querySelector('[data-a="speed"]')?.value||1),state={i:Math.max(0,Math.min(startAt,st.length-1)),rate,status:'playing'};running.set(el,state);updatePlaybackUi(el,'playing');
- const next=()=>{
-  if(running.get(el)!==state)return;
-  if(state.i>=st.length){state.status='complete';running.delete(el);updatePlaybackUi(el,'complete');return;}
-  highlight(el,state.i,st);
-  const done=()=>{if(running.get(el)!==state)return;state.i++;next();},say=st[state.i].say||st[state.i].label;
-  const utterance=makeNarration(say,state.rate);state.utterance=utterance;utterance.onend=done;utterance.onerror=()=>{if(running.get(el)===state){running.delete(el);updatePlaybackUi(el,'unavailable');const c=el.querySelector('[data-caption]');if(c)c.textContent='The device voice stopped unexpectedly. Continue with the written transcript below.';}};window.speechSynthesis.speak(utterance);
- };
- next();
-}
-function pause(el){const state=running.get(el);if(!state||state.status!=='playing'||!('speechSynthesis'in window))return;window.speechSynthesis.pause();state.status='paused';updatePlaybackUi(el,'paused');}
-function resume(el){const state=running.get(el);if(!state||state.status!=='paused'||!('speechSynthesis'in window))return;window.speechSynthesis.resume();state.status='playing';updatePlaybackUi(el,'playing');}
-function changeSpeed(el){const state=running.get(el);if(!state)return;const index=state.i,wasPaused=state.status==='paused';play(el,index);if(wasPaused)pause(el);}
 function setView(el,v){
- stop(el);
  const g=guides().find(x=>x.title===el.dataset.astraTitle)||{title:el.dataset.astraTitle,subject:'Learning'};
  const h=el.dataset.astraHeading||'',s=g.sections?.find(x=>x.heading===h)||{heading:h},st=read(el),svg=scene(g,s,st,v,el.dataset.astraKind||'process'),c=el.querySelector('[data-canvas]');
- if(c){c.querySelector('.astra-scene-svg')?.remove();c.insertAdjacentHTML('afterbegin',svg);const caption=c.querySelector('[data-caption]');if(caption)caption.textContent='Press Play to follow the explanation, stage by stage.';}
+ if(c){c.querySelector('.astra-scene-svg')?.remove();c.insertAdjacentHTML('afterbegin',svg);const caption=c.querySelector('[data-caption]');if(caption)caption.textContent='Explore the labelled diagram as you read the explanation.';}
  el.querySelectorAll('[data-view]').forEach(b=>{const on=b.dataset.view===v;b.setAttribute('aria-pressed',String(on));b.classList.toggle('selected',on);});
 }
 function geometryControls(m){
  if(m.dataset.visualStudio==='1')return;
  const art=m.querySelector('.geometry-model-art');if(!art)return;
- const title=m.querySelector('header h2')?.textContent||'Geometry model',desc=m.querySelector('.geometry-model-detail p')?.textContent||'Connect the labelled dimensions to the formula.';
  const bar=document.createElement('div');bar.className='astra-geometry-controls';
- bar.innerHTML='<button data-g="play">▶ Play explanation</button><div class="astra-view-switch" role="group" aria-label="Diagram view"><button class="selected" data-g="view" data-view="2d" aria-pressed="true">2D</button><button data-g="view" data-view="3d" aria-pressed="false">3D view</button></div>';
+ bar.innerHTML='<div class="astra-view-switch" role="group" aria-label="Diagram view"><button class="selected" data-g="view" data-view="2d" aria-pressed="true">2D</button><button data-g="view" data-view="3d" aria-pressed="false">3D view</button></div>';
  art.insertAdjacentElement('afterend',bar);m.dataset.visualStudio='1';
- let timer=null,index=0;const nodes=[...art.querySelectorAll('.geo-part,.geometry-diagram-svg > g')],say=['First, identify the '+title+'. '+desc,'Next, locate the dimensions and labelled parts in the diagram.','Finally, connect the measurements to the displayed formula.'];
- const cancel=()=>{if(timer)clearTimeout(timer);if(window.speechSynthesis)window.speechSynthesis.cancel();};
- const run=()=>{cancel();index=0;const playButton=bar.querySelector('[data-g="play"]');playButton.textContent='Playing explanation…';
-  const tick=()=>{if(index>=say.length){playButton.textContent='Play again';return;}
-   nodes.forEach((n,j)=>n.classList.toggle('astra-geo-current',j===index));
-   const done=()=>{index++;tick();};
-   if('speechSynthesis'in window&&typeof SpeechSynthesisUtterance!=='undefined'){const u=new SpeechSynthesisUtterance(say[index]);u.onend=done;u.onerror=done;window.speechSynthesis.speak(u);}else timer=setTimeout(done,3000);
-  };tick();
- };
- bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.g==='play')run();if(b.dataset.g==='view'){art.classList.toggle('astra-model-3d',b.dataset.view==='3d');bar.querySelectorAll('[data-view]').forEach(x=>{x.setAttribute('aria-pressed',String(x===b));x.classList.toggle('selected',x===b);});}});
+ bar.addEventListener('click',e=>{const b=e.target.closest('button[data-g="view"]');if(!b)return;art.classList.toggle('astra-model-3d',b.dataset.view==='3d');bar.querySelectorAll('[data-view]').forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',String(on));x.classList.toggle('selected',on);});});
 }
 function scan(){root.querySelectorAll('.vault-guide-card').forEach(enhance);root.querySelectorAll('.vault-featured-machine').forEach(enhanceMachine);document.querySelectorAll('#modal-root .geometry-model-dialog').forEach(geometryControls);}
 function renderAiSupplement(el,result){
@@ -289,14 +199,12 @@ async function generateAiSupplement(button,el){
 }
 root.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');
- if(b){const el=b.closest('.astra-visual-lesson');if(!el)return;if(b.dataset.a==='play'){play(el);return;}if(b.dataset.a==='pause'){pause(el);return;}if(b.dataset.a==='resume'){resume(el);return;}if(b.dataset.a==='replay'){play(el,0);return;}if(b.dataset.a==='ai-generate'){generateAiSupplement(b,el);return;}if(b.dataset.a==='view')setView(el,b.dataset.view);}
+ if(b){const el=b.closest('.astra-visual-lesson');if(!el)return;if(b.dataset.a==='ai-generate'){generateAiSupplement(b,el);return;}if(b.dataset.a==='view')setView(el,b.dataset.view);}
 });
-root.addEventListener('change',e=>{if(e.target.matches('[data-a="speed"]')){const el=e.target.closest('.astra-visual-lesson');if(el)changeSpeed(el);}});
 root.addEventListener('toggle',e=>{
  const card=e.target.closest?.('.astra-lesson-card');
- if(!card)return;
+ if(!card||!card.open)return;
  const lessons=card.closest('.astra-visual-lessons');
- if(!card.open){stop(card.closest('.astra-visual-lesson'));return;}
  lessons?.querySelectorAll('.astra-lesson-card[open]').forEach(other=>{if(other!==card)other.open=false;});
 },true);
 scan();new MutationObserver(scan).observe(root,{subtree:true,childList:true});const modal=document.getElementById('modal-root');if(modal)new MutationObserver(scan).observe(modal,{subtree:true,childList:true});
