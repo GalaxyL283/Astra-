@@ -1,113 +1,77 @@
 # ASTRA NØVA MK–IV — Implementation checkpoint
 
 **Checkpoint date:** 23 December 2026  
-**Branch:** `mk-iv/reconstruction`  
-**Production baseline:** `main` at `fd8f6108376cd81aa8b483039b8c630c8bb853fb`
+**Development branch:** `mk-iv/reconstruction`  
+**Current production head observed:** `248f92a28a8bc7db95dd6d70a1f16f7aa2adc447`
 
-This checkpoint records source changes on the isolated development branch. It is not a production release.
+The earlier MK–IV implementation checkpoint is now present in `main` through the repository's merge commit `248f92a`. The contrast, grid, read-out removal and task-sync diagnostic changes below are later development-branch changes only; they have not been merged to production.
 
-## Implemented on the development branch
+## Latest requested refinements implemented on the development branch
 
-### 1. Visual foundation
+### 1. Strict text contrast
 
-- Reworked the existing final refinement stylesheet rather than adding another stylesheet layer.
-- Centralised the exact requested navy, beige, pink and gold values and compatibility aliases for existing components.
-- Added precedence so saved light/dark theme preferences do not turn ordinary workspace cards beige.
-- Scoped beige surfaces to the Reference Library, including Formula Vault, Geometry, cycle, formula, interactive learning and expanded lesson surfaces.
-- Added focus states, restrained hover feedback, reduced-motion handling and responsive refinements.
-- Styled narration, AI supplement, cloud-task loading/error and legacy-import states.
+- Added high-specificity contrast rules so common text elements follow their parent surface.
+- Workspace and ordinary widgets use beige text on navy surfaces.
+- Beige Reference Library cards and their descendants use navy text.
+- The Formula Collection wrapper remains navy so it frames individual beige cards.
+- Form controls inside beige learning cards use light-beige input surfaces and navy text.
+- Geometry reference notes, model cards, formula cards, guide cards, visual learning panels and nested explanation panels receive the correct text/surface pairing.
 
-The source layer is implemented, but actual browser screenshots and visual approval are still outstanding.
+### 2. Three-column Reference Library layout
 
-### 2. Curated Physics lesson vertical slice
+At desktop widths of 1000 px and above, these card collections now use three columns:
+- Formula cards.
+- Study-guide/topic cards.
+- Geometry poster cards.
+- Geometry category widgets.
+- Geometry shape tiles.
+- Biology cycle cards.
+- Expanded visual lesson sections.
 
-- Added a structured authored lesson for Newton’s three laws of motion.
-- Each law has an opening, foundational explanation, six narration stages, worked example, misconception, key takeaways and practice questions.
-- Extended the visual-learning renderer to use the authored structure while retaining the existing guide fallback for all other topics.
-- Added a readable transcript, active-stage highlighting, playback status, play/pause/resume/replay and playback-speed controls.
-- Browser voice playback is labelled **on-device voice**. This is not a neural AI voice service.
-- Curated lesson content is not labelled as teacher-approved unless a real review has taken place.
+At tablet widths, they reduce to two columns. At narrow phone widths, they use one column to avoid unusably narrow text.
 
-### 3. Secure AI narrative pilot
+### 3. Removed the slow read-out
 
-Files added/updated:
-- `supabase/functions/astra-narrative/index.ts`
-- `supabase/functions/astra-narrative/approved-sources.ts`
-- `supabase/config.toml`
-- `supabase/functions/.env.example`
-- `MK_IV_AI_NARRATIVE_MIGRATION.sql`
-- `ASTRA_NARRATIVE_EDGE_FUNCTION_SETUP.md`
-- Authenticated client bridge in `app.js`
-- AI supplement control and separate output panel in `astra-visual-learning.js`
+- Removed browser SpeechSynthesis and SpeechSynthesisUtterance usage from the visual-learning module.
+- Removed Play, Pause, Resume, Replay, playback-speed and spoken Geometry explanation controls.
+- Removed the corresponding event handlers and playback state.
+- Kept written curated lessons, transcripts, diagram views and optional written AI supplements.
+- Kept 2D/3D diagram switching.
 
-The pilot:
-- Requires a valid signed-in user JWT; `verify_jwt` is enabled for the new function.
-- Derives student grade from the signed-in user's own profile.
-- Accepts fixed source identifiers and a difficulty, not arbitrary lesson text from the browser.
-- Currently allowlists only the three Newton’s-laws sections for Grades 9–10.
-- Uses OpenAI Responses API Structured Outputs with a fixed schema and validates the response.
-- Returns metadata that labels the result `ai_supplement_unreviewed` and identifies the approved source.
-- Sets `store: false` for Responses so the response object is not stored by that API feature.
-- Applies account-level quotas of 3 requests/minute and 25 requests/day.
-- Stores quota timestamps only; prompts and generated lesson text are not written into the ASTRA quota table.
-- Does not send the student’s name, email, marks, attendance or messages to the model.
+### 4. Clearer Supabase task-sync diagnostics
 
-**Not live:** the AI quota migration has not been applied, no provider secret has been configured, and the Edge Function has not been deployed or called against the live project. The AI button will therefore report a setup/service error until an authorised project administrator completes setup. The browser TTS fallback remains separate from AI generation.
+- Added an explicit task-service mode signal: demo, cloud or offline.
+- Added a visible task sync label to the dashboard.
+- A successful read from the account-scoped task table is labelled `SUPABASE · ACCOUNT SYNCED`.
+- Demo data is labelled as not cloud-synchronised.
+- A missing table/schema-cache error is labelled `DATABASE MIGRATION REQUIRED`.
+- Other read failures are labelled `SUPABASE CONNECTION ERROR` and display the returned error message.
+- Existing account-scoped SELECT/INSERT/UPDATE/DELETE code remains in place.
+- New task writes do not use the old display-name-keyed localStorage key. Legacy entries remain read-only until the user explicitly confirms import.
 
-### 4. Account-scoped daily task persistence
+**Important backend limitation:** I have not accessed the live Supabase project in this turn. The database migration may still be unapplied; I cannot truthfully mark daily tasks as cloud-connected until a successful authenticated read/write against the actual project has been verified. Supabase connection was suggested so the project can be inspected and the migration applied safely.
 
-- Added `MK_IV_DAILY_TASKS_MIGRATION.sql` creating `public.astra_daily_tasks`.
-- Added owner-only SELECT, INSERT, UPDATE and DELETE RLS policies using `auth.uid() = user_id`.
-- Added a narrow task-only bridge in `app.js`; it does not expose the Supabase client, authentication methods or tokens.
-- Updated the MK–IV dashboard task widget to use that service for new reads and writes.
-- New task writes no longer use the old display-name-based localStorage key.
-- Existing browser-only task records are read-only and can be imported only after an explicit button action and confirmation.
+## Static checks
 
-**Not live:** the task migration has not been applied to Supabase. Until an administrator applies it and tests RLS, the task widget will show its setup/error state. Cross-device persistence is not verified.
+- JavaScript syntax parsing passed for `app.js`, `astra-mk4.js` and `astra-visual-learning.js`.
+- The visual-learning module contains no SpeechSynthesis or playback-control code.
+- The written AI supplement and 2D/3D view controls remain.
+- CSS braces and parentheses are balanced.
+- All six primary card collections and expanded visual lesson sections have three desktop columns, two tablet columns and one mobile column.
+- Cache-busting version strings were updated for the app, task widget, refinement stylesheet and visual-learning script.
+- Protected auth files match `main`: `config.js`, `index.ts`, `set-password.js`, `change-password.js`, and `god-password-manager.js`.
+- The login/logout block and app-initialisation block in `app.js` match the main-branch versions.
+- No Supabase migration was executed and no Edge Function was deployed.
 
-## Static verification performed
+## Remaining verification
 
-- JavaScript syntax parsing passed for:
-  - `app.js`
-  - `astra-mk4.js`
-  - `astra-visual-learning.js`
-  - `astra-narrative-lessons.js`
-- TypeScript edge-function/source syntax passed after removing TypeScript-only annotations/import lines for a JavaScript parser check. A full Deno type-check/build has not been run.
-- Stylesheet braces and parentheses are balanced.
-- Script load order places curated narrative data before the app, and the visual-learning renderer after it.
-- The exact navy and beige tokens are present, and no additional stylesheet link was introduced.
-- The task widget no longer writes new tasks to its legacy localStorage key.
-- Protected authentication files match `main`:
-  - `config.js`
-  - `index.ts`
-  - `set-password.js`
-  - `change-password.js`
-  - `god-password-manager.js`
-- The login/logout handler block and application initialisation block in `app.js` match the production baseline.
-
-## Not yet performed
-
-- Full Deno/TypeScript type-check or Edge Function local serve test.
-- Live browser rendering, interaction tests or screenshot review.
-- Desktop, tablet and mobile visual acceptance.
-- Applying either SQL migration to the live Supabase project.
-- Deploying the new Edge Function or configuring its provider secret.
-- Live provider generation test and actual voice pronunciation/playback test across devices.
-- Multi-account student/teacher/admin isolation tests.
-- Live GitHub Pages production verification.
-- Merge to `main` or deployment.
-
-## Next implementation sequence
-
-1. Have an authorised project administrator back up the correct Supabase project, apply the two migrations when approved, set the Edge Function secrets securely and deploy only `astra-narrative`.
-2. Test task ownership and narrative generation with authorised test accounts; verify quota, failure handling and profile-grade restrictions.
-3. Review the actual dashboard, Reference Library, Geometry and mobile layouts in a browser and correct screenshot-confirmed defects.
-4. Extend the reviewed source catalogue and curated narratives across Mathematics, Chemistry, Biology and Geometry.
-5. Add a separate secure speech-generation provider only after its privacy, cost and deployment settings have been approved.
-6. Continue modular architecture and remaining module refinement, then complete all five release gates.
+- Browser screenshots and visual review of every subject at desktop/tablet/mobile sizes.
+- Apply/verify `MK_IV_DAILY_TASKS_MIGRATION.sql` through an authorised Supabase connection.
+- Test task create, reload, complete, delete and cross-device persistence with two different student accounts.
+- Test teacher/admin permissions and RLS denial for another student's task rows.
+- Verify actual browser operation of 2D/3D Geometry and each Reference Library subject.
+- Complete release gates and obtain explicit approval before merging the latest changes to production.
 
 ## Release status
 
-**Development work in progress. Not approved for production.**
-
-No production merge, GitHub Pages deployment, SQL migration execution, provider-secret configuration, Edge Function deployment, account mutation or authentication change is recorded in this checkpoint.
+**The requested contrast, layout and read-out source changes are committed to the development branch. The daily-task code is prepared for Supabase, but its live database connection is not yet verified. These latest refinements are not yet merged to `main`.**
