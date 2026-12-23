@@ -281,6 +281,7 @@ Deno.serve(async (request: Request) => {
       },
       body: JSON.stringify({
         model,
+        store: false,
         input: [
           { role: "system", content: systemPrompt },
           { role: "user", content: userPrompt },
