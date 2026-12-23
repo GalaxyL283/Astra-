@@ -384,7 +384,7 @@
     async importLegacy(rows){
       const clean=(Array.isArray(rows)?rows:[]).slice(0,100).filter(row=>String(row?.title||'').trim()).map(row=>({
         user_id:isDemo?'demo-student':currentId(),title:String(row.title).trim().slice(0,180),
-        due_date:/^\\d{4}-\\d{2}-\\d{2}$/.test(row.due||'')?row.due:null,
+        due_date:/^\d{4}-\d{2}-\d{2}$/.test(row.due||'')?row.due:null,
         priority:['high','normal','low'].includes(row.priority)?row.priority:'normal',
         completed:!!row.done,completed_at:row.done?(row.completedAt||new Date().toISOString()):null
       }));
