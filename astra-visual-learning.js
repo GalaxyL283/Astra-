@@ -181,34 +181,44 @@ function narrationText(value){
   .replace(/\s*→\s*/g,' leads to ')
   .replace(/\s+/g,' ').trim();
 }
-function makeNarration(text){
+function makeNarration(text,rate=1){
  const u=new SpeechSynthesisUtterance(narrationText(text));
  const voice=preferredNarrationVoice();
  if(voice)u.voice=voice;
  u.lang=voice?.lang||'en-IN';
- u.rate=.94;
- u.pitch=1.1;
+ u.rate=Math.max(.75,Math.min(1.5,Number(rate)||1));
+ u.pitch=1.05;
  u.volume=1;
  return u;
 }
-function stop(el){
- const a=running.get(el);if(a?.timer)clearTimeout(a.timer);if(window.speechSynthesis)window.speechSynthesis.cancel();running.delete(el);
- const b=el?.querySelector('[data-a="play"]');if(b)b.innerHTML='▶ <b>Play explanation</b>';
+function updatePlaybackUi(el,status='ready'){
+ const playButton=el?.querySelector('[data-a="play"]'),pauseButton=el?.querySelector('[data-a="pause"]'),resumeButton=el?.querySelector('[data-a="resume"]'),statusNode=el?.querySelector('[data-playback-status]');
+ if(playButton)playButton.innerHTML=status==='playing'?'◌ <b>Playing narration…</b>':status==='complete'?'↻ <b>Play again</b>':'▶ <b>Play narration</b>';
+ if(pauseButton)pauseButton.disabled=status!=='playing';
+ if(resumeButton)resumeButton.disabled=status!=='paused';
+ if(statusNode)statusNode.textContent=({ready:'On-device voice',playing:'Narration playing · device voice',paused:'Narration paused',complete:'Narration complete · device voice',unavailable:'Voice playback unavailable · transcript available'})[status]||'On-device voice';
 }
-function play(el){
+function stop(el){
+ const a=running.get(el);if(a?.timer)clearTimeout(a.timer);if(window.speechSynthesis)window.speechSynthesis.cancel();running.delete(el);updatePlaybackUi(el,'ready');
+}
+function play(el,startAt=0){
  stop(el);const st=read(el);if(!st.length)return;
- const button=el.querySelector('[data-a="play"]'),state={i:0};running.set(el,state);if(button)button.innerHTML='◌ <b>Playing explanation…</b>';
+ if(!('speechSynthesis'in window)||typeof SpeechSynthesisUtterance==='undefined'){
+  updatePlaybackUi(el,'unavailable');const c=el.querySelector('[data-caption]');if(c)c.textContent='Voice playback is not available in this browser. The full written transcript is available below.';return;
+ }
+ const rate=Number(el.querySelector('[data-a="speed"]')?.value||1),state={i:Math.max(0,Math.min(startAt,st.length-1)),rate,status:'playing'};running.set(el,state);updatePlaybackUi(el,'playing');
  const next=()=>{
   if(running.get(el)!==state)return;
-  if(state.i>=st.length){if(button)button.innerHTML='↻ <b>Play again</b>';running.delete(el);return;}
+  if(state.i>=st.length){state.status='complete';running.delete(el);updatePlaybackUi(el,'complete');return;}
   highlight(el,state.i,st);
   const done=()=>{if(running.get(el)!==state)return;state.i++;next();},say=st[state.i].say||st[state.i].label;
-  if('speechSynthesis'in window&&typeof SpeechSynthesisUtterance!=='undefined'){
-   const u=makeNarration(say);u.onend=done;u.onerror=done;window.speechSynthesis.speak(u);
-  } else state.timer=setTimeout(done,Math.max(2200,Math.min(5500,say.length*48)));
+  const utterance=makeNarration(say,state.rate);state.utterance=utterance;utterance.onend=done;utterance.onerror=()=>{if(running.get(el)===state){running.delete(el);updatePlaybackUi(el,'unavailable');const c=el.querySelector('[data-caption]');if(c)c.textContent='The device voice stopped unexpectedly. Continue with the written transcript below.';}};window.speechSynthesis.speak(utterance);
  };
  next();
 }
+function pause(el){const state=running.get(el);if(!state||state.status!=='playing'||!('speechSynthesis'in window))return;window.speechSynthesis.pause();state.status='paused';updatePlaybackUi(el,'paused');}
+function resume(el){const state=running.get(el);if(!state||state.status!=='paused'||!('speechSynthesis'in window))return;window.speechSynthesis.resume();state.status='playing';updatePlaybackUi(el,'playing');}
+function changeSpeed(el){const state=running.get(el);if(!state)return;const index=state.i,wasPaused=state.status==='paused';play(el,index);if(wasPaused)pause(el);}
 function setView(el,v){
  stop(el);
  const g=guides().find(x=>x.title===el.dataset.astraTitle)||{title:el.dataset.astraTitle,subject:'Learning'};
@@ -237,8 +247,9 @@ function geometryControls(m){
 function scan(){root.querySelectorAll('.vault-guide-card').forEach(enhance);root.querySelectorAll('.vault-featured-machine').forEach(enhanceMachine);document.querySelectorAll('#modal-root .geometry-model-dialog').forEach(geometryControls);}
 root.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');
- if(b){const el=b.closest('.astra-visual-lesson');if(!el)return;if(b.dataset.a==='play'){play(el);return;}if(b.dataset.a==='view')setView(el,b.dataset.view);}
+ if(b){const el=b.closest('.astra-visual-lesson');if(!el)return;if(b.dataset.a==='play'){play(el);return;}if(b.dataset.a==='pause'){pause(el);return;}if(b.dataset.a==='resume'){resume(el);return;}if(b.dataset.a==='replay'){play(el,0);return;}if(b.dataset.a==='view')setView(el,b.dataset.view);}
 });
+root.addEventListener('change',e=>{if(e.target.matches('[data-a="speed"]')){const el=e.target.closest('.astra-visual-lesson');if(el)changeSpeed(el);}});
 root.addEventListener('toggle',e=>{
  const card=e.target.closest?.('.astra-lesson-card');
  if(!card)return;
