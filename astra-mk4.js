@@ -1,4 +1,4 @@
-/* ASTRA NØVA MK–IV foundation: local daily tasks + universal command palette.
+/* ASTRA NØVA MK–IV foundation: cloud-backed daily tasks + universal command palette.
    This enhancement is intentionally additive and does not alter Supabase/authentication. */
 (() => {
   'use strict';
@@ -7,25 +7,50 @@
   window.__ASTRA_MK4_FOUNDATION__ = true;
   const $ = (s, r=document) => r.querySelector(s);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  /* The old local key is read only for explicit migration; new task writes go through Supabase. */
   const userKey = () => {
     const name = ($('#top-user-name')?.textContent || 'student').trim().toLowerCase().replace(/[^a-z0-9_-]+/g,'-').slice(0,48) || 'student';
     return 'astra_mk4_tasks_v1_' + name;
   };
-  const readTasks = () => { try { const rows=JSON.parse(localStorage.getItem(userKey())||'[]'); return Array.isArray(rows)?rows.filter(x=>x&&typeof x.title==='string').slice(0,100):[]; } catch { return []; } };
-  const writeTasks = rows => { try { localStorage.setItem(userKey(),JSON.stringify(rows.slice(0,100))); return true; } catch { return false; } };
+  const readLegacyTasks = () => {
+    try {
+      const rows=JSON.parse(localStorage.getItem(userKey())||'[]');
+      return Array.isArray(rows)?rows.filter(x=>x&&typeof x.title==='string').slice(0,100):[];
+    } catch { return []; }
+  };
+  let taskCache=[];
   const today = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
   const prettyDate = value => { if(!value)return 'No due date'; const d=new Date(value+'T12:00:00'); return d.toLocaleDateString(undefined,{day:'numeric',month:'short'}); };
-  function renderTasks(){
+  async function renderTasks(){
     const list=$('#mk4-task-list'); if(!list)return;
-    const rows=readTasks().sort((a,b)=>Number(a.done)-Number(b.done)||(a.due||'9999').localeCompare(b.due||'9999'));
-    const done=rows.filter(x=>x.done).length;
-    const count=$('#mk4-task-count'); if(count)count.textContent=rows.length?done+' / '+rows.length+' completed':'YOUR PERSONAL TASK LIST';
-    const bar=$('#mk4-task-progress span'); if(bar)bar.style.width=(rows.length?done/rows.length*100:0)+'%';
-    const open=rows.filter(x=>!x.done), overdue=open.filter(x=>x.due&&x.due<today()).length, dueToday=open.filter(x=>x.due===today()).length;
-    const openCount=$('#mk4-open-count'); if(openCount)openCount.textContent=String(open.length);
-    const dueCount=$('#mk4-due-count'); if(dueCount)dueCount.textContent=String(dueToday);
-    const overdueCount=$('#mk4-overdue-count'); if(overdueCount)overdueCount.textContent=String(overdue);
-    list.innerHTML=rows.length?rows.map(task=>'<div class="mk4-task-row '+(task.done?'is-done':'')+'" data-task-id="'+esc(task.id)+'"><input type="checkbox" data-mk4-toggle="'+esc(task.id)+'" '+(task.done?'checked':'')+' aria-label="Mark '+esc(task.title)+' complete"><div class="mk4-task-copy"><div class="mk4-task-title">'+esc(task.title)+'</div><small class="mk4-task-meta">'+esc(prettyDate(task.due))+'</small></div><span class="mk4-task-priority" data-priority="'+esc(task.priority||'normal')+'">'+esc((task.priority||'normal').toUpperCase())+'</span><button class="mk4-task-delete" type="button" data-mk4-delete="'+esc(task.id)+'" aria-label="Delete task">×</button></div>').join(''):'<div class="mk4-empty">Your list is clear. Add a task to give your day a little structure.</div>';
+    list.innerHTML='<div class="mk4-empty" role="status">Loading your private task list…</div>';
+    try {
+      if(!window.ASTRA_MK4_TASKS?.list)throw new Error('The ASTRA task service is not available. Refresh the page and try again.');
+      const rows=await window.ASTRA_MK4_TASKS.list();
+      taskCache=(Array.isArray(rows)?rows:[]).slice(0,100)
+        .sort((a,b)=>Number(a.done)-Number(b.done)||(a.due||'9999').localeCompare(b.due||'9999'));
+      const done=taskCache.filter(x=>x.done).length;
+      const count=$('#mk4-task-count'); if(count)count.textContent=taskCache.length?done+' / '+taskCache.length+' completed':'YOUR PERSONAL TASK LIST';
+      const bar=$('#mk4-task-progress span'); if(bar)bar.style.width=(taskCache.length?done/taskCache.length*100:0)+'%';
+      const open=taskCache.filter(x=>!x.done), overdue=open.filter(x=>x.due&&x.due<today()).length, dueToday=open.filter(x=>x.due===today()).length;
+      const openCount=$('#mk4-open-count'); if(openCount)openCount.textContent=String(open.length);
+      const dueCount=$('#mk4-due-count'); if(dueCount)dueCount.textContent=String(dueToday);
+      const overdueCount=$('#mk4-overdue-count'); if(overdueCount)overdueCount.textContent=String(overdue);
+      const legacy=readLegacyTasks();
+      const importPanel=legacy.length
+        ?'<div class="mk4-legacy-import"><span>Found '+legacy.length+' browser-only task'+(legacy.length===1?'':'s')+'. They have not been moved to this account.</span><button type="button" data-mk4-import-legacy>Review & import</button></div>'
+        :'';
+      const taskRows=taskCache.length?taskCache.map(task=>'<div class="mk4-task-row '+(task.done?'is-done':'')+'" data-task-id="'+esc(task.id)+'"><input type="checkbox" data-mk4-toggle="'+esc(task.id)+'" '+(task.done?'checked':'')+' aria-label="Mark '+esc(task.title)+' complete"><div class="mk4-task-copy"><div class="mk4-task-title">'+esc(task.title)+'</div><small class="mk4-task-meta">'+esc(prettyDate(task.due))+'</small></div><span class="mk4-task-priority" data-priority="'+esc(task.priority||'normal')+'">'+esc((task.priority||'normal').toUpperCase())+'</span><button class="mk4-task-delete" type="button" data-mk4-delete="'+esc(task.id)+'" aria-label="Delete task">×</button></div>').join(''):'<div class="mk4-empty">Your list is clear. Add a task to give your day a little structure.</div>';
+      list.innerHTML=taskRows+importPanel;
+    } catch(err) {
+      taskCache=[];
+      const count=$('#mk4-task-count');if(count)count.textContent='CLOUD LIST UNAVAILABLE';
+      const bar=$('#mk4-task-progress span');if(bar)bar.style.width='0%';
+      const openCount=$('#mk4-open-count');if(openCount)openCount.textContent='—';
+      const dueCount=$('#mk4-due-count');if(dueCount)dueCount.textContent='—';
+      const overdueCount=$('#mk4-overdue-count');if(overdueCount)overdueCount.textContent='—';
+      list.innerHTML='<div class="mk4-task-error" role="alert"><b>Tasks could not be loaded.</b><span>'+esc(err?.message||'Check your connection and the MK–IV task-table setup.')+'</span><small>Cloud task storage is not active until the administrator applies MK_IV_DAILY_TASKS_MIGRATION.sql.</small><button type="button" data-mk4-retry>Retry</button></div>';
+    }
   }
   function ensureDashboard(){
     if(!root.querySelector('.dashboard-hero')||root.querySelector('#mk4-daily-board'))return;
@@ -39,24 +64,63 @@
     const stack=$('#toast-stack');
     if(stack){const item=document.createElement('div');item.className='toast';item.textContent=message;stack.appendChild(item);setTimeout(()=>item.remove(),2800);}
   }
-  document.addEventListener('submit',event=>{
+  document.addEventListener('submit',async event=>{
     if(event.target?.id!=='mk4-task-form')return;
     event.preventDefault();
     const input=$('#mk4-task-title'), title=(input?.value||'').trim(); if(!title)return;
-    const rows=readTasks(); if(rows.length>=100){showToast('Your task list has reached its 100-task limit.');return;}
-    rows.push({id:window.crypto?.randomUUID?.()||String(Date.now())+'-'+Math.random().toString(16).slice(2),title,due:$('#mk4-task-due')?.value||'',priority:$('#mk4-task-priority')?.value||'normal',done:false,createdAt:new Date().toISOString()});
-    if(!writeTasks(rows)){showToast('Storage is unavailable. Your task was not saved.');return;}
-    event.target.reset();renderTasks();input.focus();showToast('Task added to your daily list.');
+    if(taskCache.length>=100){showToast('Your task list has reached its 100-task limit.');return;}
+    try {
+      if(!window.ASTRA_MK4_TASKS?.add)throw new Error('The cloud task service is unavailable.');
+      await window.ASTRA_MK4_TASKS.add({
+        title,due:$('#mk4-task-due')?.value||'',
+        priority:$('#mk4-task-priority')?.value||'normal'
+      });
+      event.target.reset();await renderTasks();input.focus();showToast('Task saved to your account.');
+    } catch(err) {
+      showToast(err?.message||'The task could not be saved. Check the cloud task setup.');
+    }
   });
-  document.addEventListener('change',event=>{
+  document.addEventListener('change',async event=>{
     const id=event.target?.dataset?.mk4Toggle;if(!id)return;
-    const rows=readTasks().map(x=>x.id===id?{...x,done:!!event.target.checked,completedAt:event.target.checked?new Date().toISOString():null}:x);
-    writeTasks(rows);renderTasks();
+    const checkbox=event.target;
+    try {
+      if(!window.ASTRA_MK4_TASKS?.toggle)throw new Error('The cloud task service is unavailable.');
+      await window.ASTRA_MK4_TASKS.toggle(id,!!checkbox.checked);
+      await renderTasks();
+    } catch(err) {
+      showToast(err?.message||'The task could not be updated.');
+      await renderTasks();
+    }
   });
-  document.addEventListener('click',event=>{
+  document.addEventListener('click',async event=>{
+    if(event.target?.closest?.('[data-mk4-retry]')){await renderTasks();return;}
+    const importButton=event.target?.closest?.('[data-mk4-import-legacy]');
+    if(importButton){
+      const rows=readLegacyTasks();
+      if(!rows.length){showToast('No browser-only tasks were found.');await renderTasks();return;}
+      if(!window.confirm('Import '+rows.length+' tasks saved in this browser into the currently signed-in ASTRA account?'))return;
+      importButton.disabled=true;
+      try {
+        const count=await window.ASTRA_MK4_TASKS.importLegacy(rows);
+        localStorage.removeItem(userKey());
+        await renderTasks();
+        showToast(count+' previous task'+(count===1?'':'s')+' imported into this account.');
+      } catch(err) {
+        importButton.disabled=false;
+        showToast(err?.message||'The browser tasks could not be imported.');
+      }
+      return;
+    }
     const id=event.target?.closest?.('[data-mk4-delete]')?.dataset?.mk4Delete;
     if(!id)return;
-    writeTasks(readTasks().filter(x=>x.id!==id));renderTasks();showToast('Task removed.');
+    try {
+      if(!window.ASTRA_MK4_TASKS?.remove)throw new Error('The cloud task service is unavailable.');
+      await window.ASTRA_MK4_TASKS.remove(id);
+      await renderTasks();showToast('Task removed from your account.');
+    } catch(err) {
+      showToast(err?.message||'The task could not be removed.');
+      await renderTasks();
+    }
   });
   const pages=[
     ['Overview','dashboard','Workspace'],['Identity','identity','Workspace'],['ASTRA SCRIPT','notes','Workspace'],['Daily Logs','dailylogs','Workspace'],['VORTEX Monitor','vortex','Workspace'],['Settings','settings','Workspace'],
